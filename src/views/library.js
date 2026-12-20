@@ -48,15 +48,114 @@ export function renderLibraryView(data, state, uiState) {
 function renderDictionaryTab(data, state, uiState) {
   const lang = state.lang;
   const loc = LOCALE_MAP[lang] || 'ru-RU';
+  const mode = uiState.dictViewMode || 'lemmas'; // 'lemmas' | 'forms'
   const query = (uiState.dictQuery || '').trim();
+  const normQ = normalizeArabic(query);
+  const lowQ = query.toLowerCase();
+
+  const modeToggleHtml = `
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+      <button type="button" class="seg-btn" aria-pressed="${mode === 'lemmas'}" data-dict-view-mode="lemmas">${esc(t('dictModeLemmas', lang))}</button>
+      ${Array.isArray(data.wordforms) && data.wordforms.length > 0
+        ? `<button type="button" class="seg-btn" aria-pressed="${mode === 'forms'}" data-dict-view-mode="forms">${esc(t('dictModeForms', lang))}</button>`
+        : ''}
+    </div>
+  `;
+
+  if (mode === 'forms' && Array.isArray(data.wordforms)) {
+    const forms = data.wordforms;
+    const limit = uiState.dictLimit || 40;
+    const matches = [];
+    for (let i = 0; i < forms.length; i++) {
+      const wf = forms[i];
+      if (query) {
+        const wi = wf[2];
+        const parentW = wi >= 0 ? data.words[wi] : null;
+        const lemmaStr = parentW ? parentW[0] : wf[3];
+        const rootStr = parentW ? parentW[2] : wf[4];
+        const enStr = parentW ? parentW[5] : '';
+        const arMatch =
+          normQ &&
+          (normalizeArabic(wf[0]).includes(normQ) ||
+            normalizeArabic(lemmaStr).includes(normQ) ||
+            normalizeArabic(rootStr).includes(normQ));
+        const textMatch =
+          (wf[5] || '').toLowerCase().includes(lowQ) ||
+          (wf[6] || '').toLowerCase().includes(lowQ) ||
+          enStr.toLowerCase().includes(lowQ) ||
+          (wf[7] || '').includes(query) ||
+          rootStr.includes(query);
+        if (!arMatch && !textMatch) continue;
+      }
+      matches.push(i);
+    }
+
+    return `
+      <div class="card" style="margin-bottom:12px;">
+        <h2>${esc(t('libDict', lang))}</h2>
+        <p class="small-note" style="margin-bottom:10px;">${esc(t('honestCountCompact', lang))}</p>
+        ${modeToggleHtml}
+        <input type="search" class="input" data-dict-search="1" value="${esc(query)}" placeholder="${esc(t('dictFormsSearch', lang))}">
+        <p class="small-note" style="margin-top:8px;">${matches.length.toLocaleString(loc)} / ${forms.length.toLocaleString(loc)}</p>
+      </div>
+
+      ${matches.length === 0 ? `
+        <div class="card"><p class="muted">${esc(t('nothingFound', lang))}</p></div>
+      ` : `
+        <div>
+          ${matches
+            .slice(0, limit)
+            .map((fi) => {
+              const wf = forms[fi];
+              const [formAr, freq, wi, rawLemma, rawRoot, de, ru, ref] = wf;
+              const parentW = wi >= 0 ? data.words[wi] : null;
+              const lemmaAr = parentW ? parentW[0] : rawLemma;
+              const rootStr = parentW ? parentW[2] : rawRoot;
+              const primaryMeaning =
+                lang === 'de'
+                  ? de || (parentW ? parentW[4] : '')
+                  : lang === 'en'
+                  ? (parentW ? parentW[5] : '') || de || ru
+                  : ru || (parentW ? parentW[3] : '');
+              const clickableAttr = wi >= 0 ? `data-open-word="${wi}"` : `data-speak-word="${esc(formAr)}" data-speak-slow="0"`;
+              return `
+                <button type="button" class="word-row" ${clickableAttr}>
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:15px;">
+                      <span class="small-note" style="margin-right:6px;">#${fi + 1}</span>
+                      ${primaryMeaning ? esc(primaryMeaning) : '—'}
+                    </div>
+                    <div class="small-note">
+                      ${[
+                        lemmaAr ? `${t('lemmaLabel', lang)}: ${lemmaAr}` : '',
+                        rootStr ? `${t('rootLabel', lang)}: ${rootStr}` : '',
+                        `${freq}×`,
+                        ref || '',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </div>
+                  </div>
+                  <span class="ar ar-word-md" dir="rtl" style="flex-shrink:0;">${esc(formAr)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+        ${matches.length > limit ? `
+          <button type="button" class="btn btn-secondary btn-full" style="margin-top:12px;" data-dict-more="1">
+            ${esc(t('showMore', lang))} (${(matches.length - limit).toLocaleString(loc)})
+          </button>
+        ` : ''}
+      `}
+    `;
+  }
+
   const filter = uiState.dictFilter || 'all'; // 'all' | 'learned' | 'unlearned'
   const levelFilter = Number(uiState.dictLevel || 0); // 0 = all, 1..51
   const limit = uiState.dictLimit || 40;
   const total = data.words.length;
   const totalLevels = Math.ceil(total / 100);
-
-  const normQ = normalizeArabic(query);
-  const lowQ = query.toLowerCase();
 
   const matches = [];
   const start = levelFilter > 0 ? (levelFilter - 1) * 100 : 0;
@@ -92,7 +191,8 @@ function renderDictionaryTab(data, state, uiState) {
   return `
     <div class="card" style="margin-bottom:12px;">
       <h2>${esc(t('libDict', lang))}</h2>
-      <p class="small-note" style="margin-bottom:12px;">${esc(t('honestCountCompact', lang))}</p>
+      <p class="small-note" style="margin-bottom:10px;">${esc(t('honestCountCompact', lang))}</p>
+      ${modeToggleHtml}
 
       <input type="search" class="input" data-dict-search="1" value="${esc(query)}" placeholder="${esc(t('dictSearch', lang))}">
 

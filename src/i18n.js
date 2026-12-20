@@ -256,6 +256,11 @@ export const UI = {
 
   // Dictionary
   dictSearch: { ru: 'Поиск по арабскому, корню или значению…', de: 'Nach Arabisch, Wurzel oder Bedeutung suchen…', en: 'Search Arabic, root, or meaning…' },
+  dictFormsSearch: { ru: 'Поиск среди всех 18 993 словоформ Корана…', de: 'Alle 18.993 Wortformen des Korans durchsuchen…', en: 'Search all 18,993 Quranic word forms…' },
+  dictModeLemmas: { ru: 'Леммы (5 086)', de: 'Lemmata (5.086)', en: 'Lemmas (5,086)' },
+  dictModeForms: { ru: 'Словоформы (18 993)', de: 'Wortformen (18.993)', en: 'Word forms (18,993)' },
+  wordFormsInQuran: { ru: 'Словоформы в Коране', de: 'Wortformen im Koran', en: 'Word forms in the Quran' },
+  lemmaLabel: { ru: 'Лемма', de: 'Lemma', en: 'Lemma' },
   filterAll: { ru: 'Все', de: 'Alle', en: 'All' },
   filterLearned: { ru: 'Изученные', de: 'Gelernt', en: 'Learned' },
   filterUnlearned: { ru: 'Новые', de: 'Neu', en: 'New' },
@@ -365,19 +370,19 @@ export const UI = {
   secSources: { ru: 'Честно о цифрах и источниках', de: 'Ehrlich zu Zahlen & Quellen', en: 'Honest Numbers & Sources' },
   sourcesBody: {
     ru: [
-      'Проверенная база слов Корана: 4 823 слова. Таблица в этом файле содержит 5 086 записей (подсчёт по частям речи / леммам — поэтому одно арабское написание может встречаться в таблице несколько раз в разных частях речи). Всего словоформ в Коране: 18 993.',
-      'Перевод аятов на русский: Эльмир Кулиев. Перевод аятов на немецкий: Франк Бубенхайм и Надим Эльяс. Пословные английские значения: Quran.com. Корни и морфология: Quranic Arabic Corpus. Чтение аятов: шейх Махмуд Халиль аль-Хусари (EveryAyah).',
-      'Что честно оставлено пустым (не выдумано): английские переводы аятов имеются для 33 аятов (7 коротких сур), для остальных 2 963 аятов в таблице английский перевод аята отсутствует и не подменяется. Также у слова #454 (يَرْجُوا۟) отсутствует проверенное немецкое значение.',
+      'Проверенная база слов Корана: 4 823 слова. Учебная таблица содержит 5 086 записей (подсчёт по частям речи / леммам; RU/DE/EN заполнены полностью — 5 086 из 5 086). Все уникальные словоформы Корана в Словаре: 18 993 (покрывают все 77 429 токенов Корана из Quranic Arabic Corpus v0.4).',
+      'Перевод аятов на русский: Эльмир Кулиев. Перевод аятов на немецкий: Франк Бубенхайм и Надим Эльяс. Пословные английские значения: Quran.com. Корни, морфология и 18 993 словоформы: Quranic Arabic Corpus v0.4. Чтение аятов: шейх Махмуд Халиль аль-Хусари (EveryAyah).',
+      'Что честно оставлено пустым (не выдумано): английские переводы аятов имеются для 33 аятов (7 коротких сур), для остальных 2 963 аятов в таблице английский перевод аята пока отсутствует и не подменяется.',
     ],
     de: [
-      'Geprüfte Basis der Koran-Wörter: 4.823 Wörter. Die Tabelle in dieser Datei enthält 5.086 Einträge (gezählt nach Wortarten/Lemmata). Wortformen im Koran insgesamt: 18.993.',
-      'Russische Versübersetzung: Elmir Kuliev. Deutsche Versübersetzung: Frank Bubenheim & Nadeem Elyas. Englische Wortbedeutungen: Quran.com. Wurzeln & Morphologie: Quranic Arabic Corpus. Rezitation: Scheich Mahmud Chalil al-Husary (EveryAyah).',
-      'Bewusst leer gelassen (nicht erfunden): Englische Versübersetzungen liegen für 33 Verse (7 kurze Suren) vor; für die übrigen 2.963 Verse fehlt sie noch. Beim Wort #454 (يَرْجُوا۟) fehlt die geprüfte deutsche Bedeutung.',
+      'Geprüfte Basis der Koran-Wörter: 4.823 Wörter. Die Lerntabelle enthält 5.086 Einträge nach Wortarten/Lemmata (RU/DE/EN vollständig: 5.086 von 5.086). Im Wörterbuch sind zudem alle 18.993 einzigartigen Wortformen des Korans (77.429 Tokens, Quranic Arabic Corpus v0.4) durchsuchbar.',
+      'Russische Versübersetzung: Elmir Kuliev. Deutsche Versübersetzung: Frank Bubenheim & Nadeem Elyas. Englische Wortbedeutungen: Quran.com. Wurzeln, Morphologie & 18.993 Wortformen: Quranic Arabic Corpus v0.4. Rezitation: Scheich Mahmud Chalil al-Husary (EveryAyah).',
+      'Bewusst leer gelassen (nicht erfunden): Englische Versübersetzungen liegen für 33 Verse (7 kurze Suren) vor; für die übrigen 2.963 Verse fehlt sie noch.',
     ],
     en: [
-      'Verified Quranic word base: 4,823 words. This file’s table contains 5,086 entries (counted by part of speech / lemma). Total word forms in the Quran: 18,993.',
-      'Russian verse translation: Elmir Kuliev. German verse translation: Frank Bubenheim & Nadeem Elyas. English word meanings: Quran.com. Roots & morphology: Quranic Arabic Corpus. Recitation: Sheikh Mahmoud Khalil al-Husary (EveryAyah).',
-      'Intentionally left empty (never fabricated): English verse translations are currently verified for 33 ayahs (7 short surahs); the other 2,963 ayahs do not yet have a verified English verse translation. Entry #454 (يَرْجُوا۟) also has no verified German gloss yet.',
+      'Verified Quranic word base: 4,823 words. The study table has 5,086 entries by part of speech / lemma (RU/DE/EN complete: 5,086 of 5,086). All 18,993 unique Quranic word forms (77,429 tokens, Quranic Arabic Corpus v0.4) are also searchable in the Dictionary.',
+      'Russian verse translation: Elmir Kuliev. German verse translation: Frank Bubenheim & Nadeem Elyas. English word meanings: Quran.com. Roots, morphology & 18,993 word forms: Quranic Arabic Corpus v0.4. Recitation: Sheikh Mahmoud Khalil al-Husary (EveryAyah).',
+      'Intentionally left empty (never fabricated): English verse translations are currently verified for 33 ayahs (7 short surahs); the other 2,963 ayahs do not yet have a verified English verse translation.',
     ],
   },
 };

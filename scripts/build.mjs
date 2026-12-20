@@ -19,6 +19,7 @@ const wordsPayload = readJson('words.json');
 const bundleData = {
   meta: wordsPayload.meta,
   words: wordsPayload.words,
+  wordforms: readJson('wordforms.json'),
   ayahs: readJson('ayahs.json'),
   surahs: readJson('surahs.json'),
   contextAyahs: readJson('context_ayahs.json'),

@@ -168,6 +168,27 @@ export function renderAyahBlock(ref, data, state, opts = {}) {
   `;
 }
 
+let wordformsByLemmaCache = null;
+export function getWordFormsForLemma(data, wordIdx) {
+  if (!Array.isArray(data.wordforms)) return [];
+  if (!wordformsByLemmaCache) {
+    wordformsByLemmaCache = new Map();
+    for (let i = 0; i < data.wordforms.length; i++) {
+      const wf = data.wordforms[i];
+      const wi = wf[2];
+      if (wi >= 0) {
+        let arr = wordformsByLemmaCache.get(wi);
+        if (!arr) {
+          arr = [];
+          wordformsByLemmaCache.set(wi, arr);
+        }
+        arr.push(wf);
+      }
+    }
+  }
+  return wordformsByLemmaCache.get(wordIdx) || [];
+}
+
 /**
  * Full Word Detail Modal Sheet (opened from Dictionary, Context Reading, Roots, Surahs).
  */
@@ -181,13 +202,14 @@ export function renderWordSheet(wordIdx, data, state, uiState) {
   const ref = wordAyahRef(w);
   const isLearned = !!state.learned[String(wordIdx)];
   const tr = wordTranslit(w, lang);
+  const forms = getWordFormsForLemma(data, wordIdx);
 
   return `
-    <div class="sheet-backdrop" data-close-sheet="1" role="dialog" aria-modal="true">
-      <div class="sheet-panel" onclick="event.stopPropagation()">
+    <div class="sheet-backdrop" data-close-sheet="backdrop" role="dialog" aria-modal="true">
+      <div class="sheet-panel">
         <div class="sheet-header">
           <span class="chip">#${wordIdx + 1} / ${data.meta.tableEntries.toLocaleString(lang === 'ru' ? 'ru-RU' : lang === 'de' ? 'de-DE' : 'en-US')}</span>
-          <button type="button" class="icon-btn" data-close-sheet="1" aria-label="${esc(t('close', lang))}">${Icons.close(18)}</button>
+          <button type="button" class="icon-btn" data-close-sheet="button" aria-label="${esc(t('close', lang))}">${Icons.close(18)}</button>
         </div>
         <div class="sheet-body">
           <p class="ar ar-word-lg" dir="rtl" style="margin:4px 0 2px;">${esc(wordAr(w))}</p>
@@ -217,6 +239,23 @@ export function renderWordSheet(wordIdx, data, state, uiState) {
                 audioId: `sheet-ayah-${ref}`,
                 audioError: uiState.audioErrorId === `sheet-ayah-${ref}`,
               })}
+            </div>
+          ` : ''}
+
+          ${forms.length > 0 ? `
+            <div class="card-soft" style="margin-top:12px;">
+              <p class="eyebrow">${esc(t('wordFormsInQuran', lang))} (${forms.length})</p>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl;">
+                ${forms
+                  .slice(0, 18)
+                  .map((wf) => `
+                    <span class="chip" style="direction:ltr;">
+                      <span class="ar" style="font-size:21px;line-height:1.2;">${esc(wf[0])}</span>
+                      <span class="small-note">${wf[1]}×${wf[7] ? ` · ${esc(wf[7])}` : ''}</span>
+                    </span>
+                  `)
+                  .join('')}
+              </div>
             </div>
           ` : ''}
 

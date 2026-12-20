@@ -58,6 +58,7 @@ export function bootApp(data) {
     contextLimit: 8,
     rootQuery: '',
     selectedRoot: '',
+    dictViewMode: 'lemmas',
     dictQuery: '',
     dictFilter: 'all',
     dictLevel: 0,
@@ -236,12 +237,16 @@ export function bootApp(data) {
     const btn = ev.target.closest('button, [data-close-sheet]');
     if (!btn) return;
 
-    // Close word detail sheet
+    // Close word detail sheet (either Close button or clicking outside sheet-panel on backdrop)
     if (btn.hasAttribute('data-close-sheet')) {
-      stopAllAudio();
-      uiState.openWordIdx = null;
-      render();
-      return;
+      const kind = btn.getAttribute('data-close-sheet');
+      if (kind === 'button' || (kind === 'backdrop' && ev.target === btn)) {
+        stopAllAudio();
+        uiState.openWordIdx = null;
+        render();
+        return;
+      }
+      if (kind === 'backdrop') return;
     }
 
     // Navigation
@@ -554,6 +559,12 @@ export function bootApp(data) {
     if (btn.hasAttribute('data-library-tab')) {
       stopAllAudio();
       uiState.libraryTab = btn.getAttribute('data-library-tab');
+      render();
+      return;
+    }
+    if (btn.hasAttribute('data-dict-view-mode')) {
+      uiState.dictViewMode = btn.getAttribute('data-dict-view-mode');
+      uiState.dictLimit = 40;
       render();
       return;
     }
