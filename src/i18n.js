@@ -1,0 +1,580 @@
+/**
+ * Complete RU / DE / EN UI localization + Hijri date + Arabic helpers.
+ * Strictly UI text only — never invents Quranic translations.
+ */
+
+export const LOCALE_MAP = { ru: 'ru-RU', de: 'de-DE', en: 'en-US' };
+
+export const UI = {
+  appName: {
+    ru: 'Путь к пониманию Корана',
+    de: 'Weg zum Verständnis des Korans',
+    en: 'Path to Understanding the Quran',
+  },
+  appSubtitle: {
+    ru: 'Спокойное изучение слов Корана',
+    de: 'Ruhiges Lernen der Koran-Wörter',
+    en: 'Calm study of Quranic words',
+  },
+  greeting: {
+    ru: 'السلام عليكم',
+    de: 'السلام عليكم',
+    en: 'السلام عليكم',
+  },
+  navHome: { ru: 'Главная', de: 'Start', en: 'Home' },
+  navPath: { ru: 'Путь', de: 'Pfad', en: 'Path' },
+  navPractice: { ru: 'Практика', de: 'Üben', en: 'Practice' },
+  navLibrary: { ru: 'Библиотека', de: 'Bibliothek', en: 'Library' },
+  navSettings: { ru: 'Настройки', de: 'Einstellungen', en: 'Settings' },
+
+  continueBtn: { ru: 'Продолжить', de: 'Weiterlernen', en: 'Continue' },
+  startFirstLesson: { ru: 'Начать первый урок', de: 'Erste Lektion starten', en: 'Start first lesson' },
+  startLesson: { ru: 'Начать урок', de: 'Lektion starten', en: 'Start lesson' },
+  startReview: { ru: 'Повторить слова', de: 'Wörter wiederholen', en: 'Review words' },
+  dueWordsHint: {
+    ru: (n) => `${n} ${pluralRu(n, 'слово готово', 'слова готовы', 'слов готовы')} к спокойному повторению`,
+    de: (n) => `${n} ${n === 1 ? 'Wort ist' : 'Wörter sind'} bereit zur ruhigen Wiederholung`,
+    en: (n) => `${n} ${n === 1 ? 'word is' : 'words are'} ready for calm review`,
+  },
+  nextLessonHint: {
+    ru: (n, lvl) => `Уровень ${lvl} · ${n} новых слов · 4 спокойных шага`,
+    de: (n, lvl) => `Stufe ${lvl} · ${n} neue Wörter · 4 ruhige Schritte`,
+    en: (n, lvl) => `Level ${lvl} · ${n} new words · 4 calm steps`,
+  },
+  beginnerHint: {
+    ru: (done, total) => `Алфавит: изучено ${done} из ${total} букв · затем слова Корана`,
+    de: (done, total) => `Alphabet: ${done} von ${total} Buchstaben · danach Koran-Wörter`,
+    en: (done, total) => `Alphabet: ${done} of ${total} letters · then Quranic words`,
+  },
+
+  daysOnPath: { ru: 'Дней на пути', de: 'Tage auf dem Weg', en: 'Days on the path' },
+  coverageLabel: { ru: 'Покрытие Корана', de: 'Koran-Abdeckung', en: 'Quran coverage' },
+  learnedEntries: { ru: 'Изучено записей', de: 'Gelernte Einträge', en: 'Learned entries' },
+  honestCountShort: {
+    ru: (n, total) => `${n.toLocaleString('ru-RU')} из ${total.toLocaleString('ru-RU')} записей таблицы (подсчёт по частям речи; проверенная база — 4 823 слова, словоформ — 18 993)`,
+    de: (n, total) => `${n.toLocaleString('de-DE')} von ${total.toLocaleString('de-DE')} Tabelleneinträgen (nach Wortarten; geprüfte Basis: 4.823 Wörter, 18.993 Wortformen)`,
+    en: (n, total) => `${n.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} table entries (by part of speech; verified base: 4,823 words, 18,993 word forms)`,
+  },
+  honestCountCompact: {
+    ru: 'Таблица: 5 086 записей по частям речи · база: 4 823 слова · словоформ: 18 993',
+    de: 'Tabelle: 5.086 Einträge nach Wortarten · Basis: 4.823 Wörter · 18.993 Formen',
+    en: 'Table: 5,086 entries by part of speech · base: 4,823 words · 18,993 forms',
+  },
+
+  dailyGuidance: { ru: 'Наставление дня', de: 'Impuls des Tages', en: 'Daily guidance' },
+  dailyGuidanceSub: { ru: 'Проверенный аят перед учёбой', de: 'Geprüfter Vers vor dem Lernen', en: 'Verified verse before study' },
+  anotherAyah: { ru: 'Другой аят', de: 'Anderer Vers', en: 'Another verse' },
+
+  quickSrs: { ru: 'Повторение', de: 'Wiederholung', en: 'Review' },
+  quickDictation: { ru: 'Диктант', de: 'Diktat', en: 'Dictation' },
+  quickContext: { ru: 'Чтение в контексте', de: 'Lesen im Kontext', en: 'Context reading' },
+  quickRoots: { ru: 'Корни и семьи', de: 'Wurzeln & Familien', en: 'Roots & families' },
+
+  // Lesson 4 steps
+  stepNewWords: { ru: 'Новые слова', de: 'Neue Wörter', en: 'New words' },
+  stepContext: { ru: 'Чтение в контексте', de: 'Lesen im Kontext', en: 'Reading in context' },
+  stepPractice: { ru: 'Практика', de: 'Übung', en: 'Practice' },
+  stepReflection: { ru: 'Размышление', de: 'Nachdenken', en: 'Reflection' },
+  lessonComplete: { ru: 'Урок завершён', de: 'Lektion abgeschlossen', en: 'Lesson complete' },
+  lessonCompleteDesc: {
+    ru: (n) => `${n} ${pluralRu(n, 'слово добавлено', 'слова добавлены', 'слов добавлены')} в спокойное повторение. Прогресс сохранён в этом браузере.`,
+    de: (n) => `${n} ${n === 1 ? 'Wort wurde' : 'Wörter wurden'} zur ruhigen Wiederholung hinzugefügt. Der Fortschritt ist in diesem Browser gespeichert.`,
+    en: (n) => `${n} ${n === 1 ? 'word added' : 'words added'} to calm review. Progress is saved in this browser.`,
+  },
+  backHome: { ru: 'На главную', de: 'Zur Startseite', en: 'Back home' },
+  nextStep: { ru: 'Дальше', de: 'Weiter', en: 'Next' },
+  prevStep: { ru: 'Назад', de: 'Zurück', en: 'Back' },
+  finishLesson: { ru: 'Завершить урок', de: 'Lektion abschließen', en: 'Finish lesson' },
+  close: { ru: 'Закрыть', de: 'Schließen', en: 'Close' },
+
+  // Word metadata
+  rootLabel: { ru: 'Корень', de: 'Wurzel', en: 'Root' },
+  freqLabel: {
+    ru: (f) => `встречается ${f.toLocaleString('ru-RU')} раз`,
+    de: (f) => `kommt ${f.toLocaleString('de-DE')}-mal vor`,
+    en: (f) => `occurs ${f.toLocaleString('en-US')} times`,
+  },
+  inAyah: { ru: 'Пример из Корана', de: 'Beispiel aus dem Koran', en: 'Example from the Quran' },
+  learnedBadge: { ru: 'Изучено', de: 'Gelernt', en: 'Learned' },
+  markLearned: { ru: 'Отметить как изученное', de: 'Als gelernt markieren', en: 'Mark as learned' },
+  openRootFamily: { ru: 'Семья корня', de: 'Wurzelfamilie', en: 'Root family' },
+  noMeaningSource: {
+    ru: 'В проверенных исходных данных значения пока нет — поле оставлено пустым.',
+    de: 'In den geprüften Quelldaten fehlt diese Bedeutung noch — Feld bewusst leer gelassen.',
+    en: 'This meaning is not yet in the verified source data — left empty intentionally.',
+  },
+  noEnAyahSource: {
+    ru: 'Английский перевод этого аята пока отсутствует в проверенном источнике.',
+    de: 'Die englische Versübersetzung liegt für diesen Vers noch nicht in den geprüften Daten vor.',
+    en: 'Verified English verse translation is not yet included for this ayah — left empty rather than generated.',
+  },
+
+  // Audio
+  listenHusary: { ru: 'Слушать · Хусари', de: 'Anhören · Husary', en: 'Listen · Husary' },
+  pauseAudio: { ru: 'Пауза', de: 'Pause', en: 'Pause' },
+  loadingAudio: { ru: 'Загрузка…', de: 'Lädt…', en: 'Loading…' },
+  slowSpeed: { ru: '0.75× медленно', de: '0,75× langsam', en: '0.75× slow' },
+  normalSpeed: { ru: '1.0× обычно', de: '1,0× normal', en: '1.0× normal' },
+  openAudioTab: { ru: 'Открыть MP3', de: 'MP3 öffnen', en: 'Open MP3' },
+  listenWord: { ru: 'Слушать слово', de: 'Wort anhören', en: 'Listen to word' },
+  listenWordSlow: { ru: 'Медленно', de: 'Langsam', en: 'Slowly' },
+  teacherNote: {
+    ru: 'Произношение учат с учителем. Озвучка устройства — лишь ориентир; аяты читает чтец Махмуд Халиль аль-Хусари.',
+    de: 'Aussprache lernt man mit einem Lehrer. Die Gerätestimme ist nur eine Hilfe; Verse rezitiert Scheich Mahmud Chalil al-Husary.',
+    en: 'Pronunciation is learned with a teacher. Device voice is only a rough aid; verses are recited by Sheikh Mahmoud Khalil al-Husary.',
+  },
+  audioErrorHint: {
+    ru: 'Аудиофайл Хусари не загрузился в этом браузере. Проверьте интернет или откройте MP3 напрямую.',
+    de: 'Die Husary-Audiodatei konnte hier nicht geladen werden. Internet prüfen oder MP3 direkt öffnen.',
+    en: 'Husary audio could not load here. Check your connection or open the MP3 directly.',
+  },
+  ttsUnavailable: {
+    ru: 'Голос устройства недоступен в этом браузере — прочитай слово вслух сам.',
+    de: 'Gerätestimme in diesem Browser nicht verfügbar — lies das Wort laut selbst.',
+    en: 'Device speech is unavailable in this browser — read the word aloud yourself.',
+  },
+
+  // SRS
+  srsTitle: { ru: 'Повторение', de: 'Wiederholung', en: 'Review' },
+  srsDesc: {
+    ru: 'Вспомни значение слова, открой ответ и спокойно выбери одну из трёх кнопок. Интервалы подбираются автоматически.',
+    de: 'Erinnere dich an die Bedeutung, zeige die Antwort und wähle ruhig eine der drei Tasten. Die Abstände steuert die App im Hintergrund.',
+    en: 'Recall the word meaning, reveal the answer, and calmly choose one of three buttons. Intervals are scheduled silently.',
+  },
+  srsShowAnswer: { ru: 'Показать значение', de: 'Bedeutung zeigen', en: 'Show meaning' },
+  srsDontKnow: { ru: 'Не знаю', de: 'Weiß nicht', en: "Don't know" },
+  srsLearning: { ru: 'Изучаю', de: 'Lerne noch', en: 'Learning' },
+  srsKnow: { ru: 'Знаю', de: 'Weiß ich', en: 'Know' },
+  srsEmpty: {
+    ru: 'На сейчас повторять нечего — изученные слова вернутся сами, когда придёт их время.',
+    de: 'Gerade steht nichts an — gelernte Wörter kehren von selbst zurück, wenn es Zeit ist.',
+    en: 'Nothing due right now — learned words will return calmly when it is time.',
+  },
+  srsDone: {
+    ru: (n) => `Спокойное повторение завершено: пройдено ${n} ${pluralRu(n, 'слово', 'слова', 'слов')}.`,
+    de: (n) => `Ruhige Wiederholung beendet: ${n} ${n === 1 ? 'Wort' : 'Wörter'} wiederholt.`,
+    en: (n) => `Calm review complete: ${n} ${n === 1 ? 'word' : 'words'} reviewed.`,
+  },
+  srsPracticeAny: { ru: 'Повторить изученные вне очереди', de: 'Gelernte Wörter frei üben', en: 'Practice learned words anytime' },
+
+  // Dictation
+  dictTitle: { ru: 'Диктант по аятам', de: 'Diktat nach Versen', en: 'Verse Dictation' },
+  dictDesc: {
+    ru: 'Слушай аят в чтении Хусари и определи пропущенное слово: можно выбрать вариант или написать слово по-арабски.',
+    de: 'Höre den Vers in der Rezitation von Husary und ergänze das fehlende Wort: auswählen oder auf Arabisch schreiben.',
+    en: 'Listen to the verse recited by Husary and complete the missing word: choose an option or write the Arabic word.',
+  },
+  dictModeChoose: { ru: 'Выбрать слово', de: 'Wort wählen', en: 'Choose word' },
+  dictModeWrite: { ru: 'Написать слово', de: 'Wort schreiben', en: 'Write word' },
+  dictScopeLearned: { ru: 'Из изученных слов', de: 'Aus gelernten Wörtern', en: 'From learned words' },
+  dictScopeTop: { ru: 'Из частых слов', de: 'Aus häufigen Wörtern', en: 'From frequent words' },
+  dictInputPlaceholder: {
+    ru: 'Напиши арабское слово (огласовки не обязательны)',
+    de: 'Arabisches Wort eingeben (Vokalzeichen optional)',
+    en: 'Type the Arabic word (diacritics optional)',
+  },
+  dictCheck: { ru: 'Проверить', de: 'Prüfen', en: 'Check' },
+  dictShowHint: { ru: 'Подсказать значение', de: 'Bedeutung zeigen', en: 'Show meaning hint' },
+  dictCorrect: { ru: 'Верно! Слово найдено точно.', de: 'Richtig! Das Wort passt genau.', en: 'Correct! Exact match.' },
+  dictWrong: { ru: 'Правильное слово из аята:', de: 'Richtiges Wort im Vers:', en: 'Correct word in the verse:' },
+  dictNextAyah: { ru: 'Следующий аят', de: 'Nächster Vers', en: 'Next verse' },
+
+  // Context Reading
+  ctxTitle: { ru: 'Чтение в контексте', de: 'Lesen im Kontext', en: 'Reading in Context' },
+  ctxDesc: {
+    ru: (open, total) => `Показываем только проверенные аяты, где все ключевые слова уже изучены. Открыто: ${open} из ${total}.`,
+    de: (open, total) => `Es werden nur geprüfte Verse gezeigt, deren Schlüsselwörter alle gelernt sind. Offen: ${open} von ${total}.`,
+    en: (open, total) => `Only verified verses whose key words are all learned are shown. Unlocked: ${open} of ${total}.`,
+  },
+  ctxNearest: {
+    ru: (ref, have, total) => `Ближайший аят — ${ref}: изучено ${have} из ${total} слов.`,
+    de: (ref, have, total) => `Nächster Vers — ${ref}: ${have} von ${total} Wörtern gelernt.`,
+    en: (ref, have, total) => `Nearest verse — ${ref}: ${have} of ${total} words learned.`,
+  },
+  ctxNoneInLesson: {
+    ru: 'Для текущего набора слов пока нет проверенного короткого аята, где знакомы абсолютно все слова. Мы ничего не подменяем — как только все слова аята будут изучены, он откроется здесь.',
+    de: 'Für diese Wortgruppe gibt es noch keinen kurzen geprüften Vers, in dem alle Wörter bekannt sind. Wir erfinden nichts — sobald alle Wörter gelernt sind, öffnet sich der Vers hier.',
+    en: 'No verified short verse has all its words covered by your current set yet. We never substitute unverified text — once all words of a verse are learned, it unlocks here.',
+  },
+  reflectionPrompt: {
+    ru: 'Прочитай аят медленно, послушай чтение Хусари и найди в нём знакомые слова. Не торопись — понимание приходит со спокойным постоянством.',
+    de: 'Lies den Vers langsam, höre Husary zu und entdecke bekannte Wörter darin. Ohne Eile — Verständnis wächst durch ruhige Beständigkeit.',
+    en: 'Read the verse slowly, listen to Husary, and spot the familiar words. Take your time — understanding grows through calm consistency.',
+  },
+
+  // Roots
+  rootsTitle: { ru: 'Корни и семьи слов', de: 'Wurzeln und Wortfamilien', en: 'Roots & Word Families' },
+  rootsDesc: {
+    ru: 'В арабском языке один корень объединяет целую семью смыслов. Выбери корень или найди его в поиске (например, ك-ت-ب или ع-ل-م).',
+    de: 'Im Arabischen verbindet eine Wurzel eine ganze Wortfamilie. Wähle eine Wurzel oder suche danach (z. B. ك-ت-ب oder ع-ل-م).',
+    en: 'In Arabic, one root unites an entire family of meanings. Pick a root or search for one (e.g. ك-ت-ب or ع-ل-م).',
+  },
+  rootsSearch: { ru: 'Найти корень, слово или перевод…', de: 'Wurzel, Wort oder Bedeutung suchen…', en: 'Search root, word, or meaning…' },
+  rootsCount: {
+    ru: (n) => `Слов этого корня в таблице: ${n}`,
+    de: (n) => `Wörter dieser Wurzel in der Tabelle: ${n}`,
+    en: (n) => `Words of this root in the table: ${n}`,
+  },
+
+  // Path
+  pathTitle: { ru: 'Путь обучения', de: 'Lernpfad', en: 'Learning Path' },
+  pathChooseTitle: { ru: 'Ты умеешь читать по-арабски?', de: 'Kannst du Arabisch lesen?', en: 'Can you read Arabic?' },
+  pathChooseDesc: {
+    ru: 'Выбери спокойный маршрут под себя. В любой момент ветку можно сменить — весь прогресс сохранится.',
+    de: 'Wähle den passenden Weg. Du kannst jederzeit wechseln — dein gesamter Fortschritt bleibt erhalten.',
+    en: 'Choose the path that fits you. You can switch anytime — all progress stays intact.',
+  },
+  branchReader: { ru: 'Умею читать', de: 'Ich kann lesen', en: 'I can read' },
+  branchReaderDesc: {
+    ru: 'Сразу к 51 уровню слов Корана по частотности — справа налево.',
+    de: 'Direkt zu den 51 Stufen der Koran-Wörter nach Häufigkeit — von rechts nach links.',
+    en: 'Go straight to the 51 frequency-ordered levels — flowing right to left.',
+  },
+  branchBeginner: { ru: 'Не умею читать', de: 'Ich lerne erst lesen', en: 'I am learning to read' },
+  branchBeginnerDesc: {
+    ru: 'Сначала 29 букв алфавита с формами, слогами и голосом, затем первые суры и слова.',
+    de: 'Zuerst 29 Buchstaben mit Formen, Silben und Stimme, dann kurze Suren und Wörter.',
+    en: 'Start with 29 letters with forms, syllables, and audio, then short surahs and words.',
+  },
+  switchBranch: { ru: 'Сменить ветку', de: 'Pfad wechseln', en: 'Switch path' },
+  levelLabel: { ru: 'Уровень', de: 'Stufe', en: 'Level' },
+  gateLabel: { ru: 'Ворота', de: 'Tor', en: 'Gate' },
+  youAreHere: { ru: 'Ты здесь', de: 'Du bist hier', en: 'You are here' },
+  rtlSnakeHint: {
+    ru: 'Уровни идут змейкой справа налево — как читается арабский текст.',
+    de: 'Die Stufen verlaufen schlangenförmig von rechts nach links — wie Arabisch gelesen wird.',
+    en: 'Levels wind right-to-left — following Arabic reading direction.',
+  },
+
+  // Library tabs
+  libDict: { ru: 'Словарь', de: 'Wörterbuch', en: 'Dictionary' },
+  libAlphabet: { ru: 'Алфавит', de: 'Alphabet', en: 'Alphabet' },
+  libSurahs: { ru: '7 сур', de: '7 Suren', en: '7 Surahs' },
+  libTajwid: { ru: 'Таджвид', de: 'Tadschwīd', en: 'Tajwid' },
+  libGrammar: { ru: 'Грамматика', de: 'Grammatik', en: 'Grammar' },
+  libGarden: { ru: 'Мой сад', de: 'Mein Garten', en: 'My Garden' },
+
+  // Dictionary
+  dictSearch: { ru: 'Поиск по арабскому, корню или значению…', de: 'Nach Arabisch, Wurzel oder Bedeutung suchen…', en: 'Search Arabic, root, or meaning…' },
+  filterAll: { ru: 'Все', de: 'Alle', en: 'All' },
+  filterLearned: { ru: 'Изученные', de: 'Gelernt', en: 'Learned' },
+  filterUnlearned: { ru: 'Новые', de: 'Neu', en: 'New' },
+  allLevels: { ru: 'Все уровни (1–51)', de: 'Alle Stufen (1–51)', en: 'All levels (1–51)' },
+  nothingFound: { ru: 'По этому запросу ничего не найдено.', de: 'Für diese Suche wurde nichts gefunden.', en: 'Nothing matched this search.' },
+  showMore: { ru: 'Показать ещё', de: 'Mehr anzeigen', en: 'Show more' },
+
+  // Alphabet
+  alphaTitle: { ru: 'Арабский алфавит · 29 букв', de: 'Arabisches Alphabet · 29 Buchstaben', en: 'Arabic Alphabet · 29 Letters' },
+  alphaSub: {
+    ru: 'Нажми на букву, чтобы услышать голос, увидеть 4 формы написания и слоги с харакатами.',
+    de: 'Tippe auf einen Buchstaben für Stimme, 4 Schreibformen und Silben mit Vokalzeichen.',
+    en: 'Tap any letter to hear audio, inspect all 4 positional forms, and practice harakat syllables.',
+  },
+  formIsolated: { ru: 'Отдельно', de: 'Isoliert', en: 'Isolated' },
+  formInitial: { ru: 'В начале', de: 'Anfang', en: 'Initial' },
+  formMedial: { ru: 'В середине', de: 'Mitte', en: 'Medial' },
+  formFinal: { ru: 'В конце', de: 'Ende', en: 'Final' },
+  syllablesLabel: { ru: 'Слоги с харакатами', de: 'Silben mit Vokalzeichen', en: 'Harakat syllables' },
+  nonConnectorNote: {
+    ru: 'Эта буква не соединяется со следующей буквой слева.',
+    de: 'Dieser Buchstabe verbindet sich nicht mit dem nächsten Buchstaben links.',
+    en: 'This letter does not connect to the following letter on the left.',
+  },
+  letterLearned: { ru: 'Буква изучена', de: 'Buchstabe gelernt', en: 'Letter learned' },
+  markLetterLearned: { ru: 'Отметить букву изученной', de: 'Buchstabe als gelernt markieren', en: 'Mark letter learned' },
+
+  // Surahs
+  surahsTitle: { ru: '7 коротких сур', de: '7 kurze Suren', en: '7 Short Surahs' },
+  surahsSub: {
+    ru: 'Проверенные тексты с чтением Хусари и разбором слов из словаря.',
+    de: 'Geprüfte Texte mit Husary-Rezitation und Wortübersicht aus dem Wörterbuch.',
+    en: 'Verified surahs with Husary recitation and vocabulary breakdown.',
+  },
+  surahWordsInAyah: { ru: 'Слова этого аята в таблице', de: 'Wörter dieses Verses in der Tabelle', en: 'Words from this verse in table' },
+
+  // Tajwid
+  tajwidTitle: { ru: 'Таджвид · 13 уроков', de: 'Tadschwīd · 13 Lektionen', en: 'Tajwid · 13 Lessons' },
+  tajwidSub: {
+    ru: 'Основы правильного чтения Корана. Закрепляй произношение с живым учителем.',
+    de: 'Grundlagen der korrekten Koranrezitation. Aussprache immer mit einem Lehrer festigen.',
+    en: 'Foundations of Quranic recitation. Always verify pronunciation with a qualified teacher.',
+  },
+  tajGoal: { ru: 'Цель урока', de: 'Lernziel', en: 'Goal' },
+  tajRule: { ru: 'Правило', de: 'Regel', en: 'Rule' },
+  tajSteps: { ru: 'Пошагово', de: 'Schritt für Schritt', en: 'Step by step' },
+  tajExamples: { ru: 'Примеры из Корана', de: 'Beispiele aus dem Koran', en: 'Quranic examples' },
+  tajMistake: { ru: 'Частая ошибка', de: 'Häufiger Fehler', en: 'Common mistake' },
+  tajCheck: { ru: 'Самопроверка', de: 'Selbstcheck', en: 'Quick check' },
+  markDone: { ru: 'Отметить пройденным', de: 'Als erledigt markieren', en: 'Mark completed' },
+  completed: { ru: 'Пройдено', de: 'Abgeschlossen', en: 'Completed' },
+
+  // Grammar
+  grammarTitle: { ru: 'Грамматика · 7 основ', de: 'Grammatik · 7 Grundlagen', en: 'Grammar · 7 Foundations' },
+  grammarSub: {
+    ru: 'Спокойное знакомство со строем арабского языка на примерах проверенных сур.',
+    de: 'Ruhiger Einstieg in den Bau der arabischen Sprache anhand geprüfter Suren.',
+    en: 'Calm introduction to Arabic sentence and verb structure using verified surah examples.',
+  },
+
+  // Garden
+  gardenTitle: { ru: 'Мой сад', de: 'Mein Garten', en: 'My Garden' },
+  gardenSub: {
+    ru: 'Каждое изученное слово растёт спокойно — от семени к плоду по мере повторения, без гонок и таймеров.',
+    de: 'Jedes gelernte Wort wächst ruhig — vom Samen zur Frucht durch Wiederholung, ohne Druck und Timer.',
+    en: 'Every learned word grows calmly — from seed to fruit through review, without pressure or timers.',
+  },
+  gardenStages: {
+    ru: ['Семя', 'Росток', 'Листья', 'Бутон', 'Цветок', 'Плод'],
+    de: ['Samen', 'Keimling', 'Blätter', 'Knospe', 'Blüte', 'Frucht'],
+    en: ['Seed', 'Sprout', 'Leaves', 'Bud', 'Blossom', 'Fruit'],
+  },
+
+  // Settings
+  settingsTitle: { ru: 'Настройки', de: 'Einstellungen', en: 'Settings' },
+  secAppearance: { ru: 'Язык и оформление', de: 'Sprache & Darstellung', en: 'Language & Appearance' },
+  languageLabel: { ru: 'Язык интерфейса и значений', de: 'Sprache für Oberfläche & Bedeutungen', en: 'Interface & meaning language' },
+  themeLabel: { ru: 'Тема', de: 'Farbschema', en: 'Theme' },
+  themeDay: { ru: 'Светлая · Песок и Изумруд', de: 'Hell · Sand & Smaragd', en: 'Light · Sand & Emerald' },
+  themeNight: { ru: 'Тёмная · Ночной Изумруд', de: 'Dunkel · Nacht-Smaragd', en: 'Dark · Night Emerald' },
+  lessonSizeLabel: { ru: 'Слов в одном уроке', de: 'Wörter pro Lektion', en: 'Words per lesson' },
+  translitLabel: { ru: 'Показывать транскрипцию', de: 'Umschrift anzeigen', en: 'Show transliteration' },
+  secStorage: { ru: 'Хранение прогресса', de: 'Fortschrittsspeicher', en: 'Progress Storage' },
+  storageHonestNote: {
+    ru: 'Твой прогресс сохраняется локально в памяти этого браузера (localStorage) — на твоём устройстве, без серверов и аккаунтов. При очистке данных сайта браузер может стереть его, поэтому ниже можно в любой момент скачать резервную копию.',
+    de: 'Dein Fortschritt wird lokal in diesem Browser (localStorage) auf deinem Gerät gespeichert — ohne Server und Konto. Beim Löschen von Websitedaten kann er verloren gehen; unten kannst du jederzeit eine Sicherung speichern.',
+    en: 'Your progress is saved locally in this browser (localStorage) on your device — no servers or accounts. Clearing site data may erase it, so you can export a backup file anytime below.',
+  },
+  storageUnavailable: {
+    ru: 'Внимание: этот браузер ограничил localStorage (например, приватный режим). Прогресс работает в текущей сессии — используй экспорт JSON, чтобы сохранить его.',
+    de: 'Hinweis: Dieser Browser blockiert localStorage (z. B. Privatmodus). Nutze den JSON-Export, um deinen Fortschritt zu sichern.',
+    en: 'Notice: this browser restricts localStorage (e.g. private mode). Use JSON export below to keep a copy of your progress.',
+  },
+  exportBackup: { ru: 'Скачать резервную копию (.json)', de: 'Sicherung herunterladen (.json)', en: 'Download backup (.json)' },
+  importBackup: { ru: 'Восстановить из копии (.json)', de: 'Aus Sicherung wiederherstellen (.json)', en: 'Restore from backup (.json)' },
+  backupRestored: { ru: 'Прогресс успешно восстановлен.', de: 'Fortschritt erfolgreich wiederhergestellt.', en: 'Progress restored successfully.' },
+  backupInvalid: { ru: 'Файл не похож на резервную копию этого приложения.', de: 'Die Datei ist keine gültige Sicherung dieser App.', en: 'This file is not a valid backup for this app.' },
+  resetProgress: { ru: 'Сбросить прогресс', de: 'Fortschritt zurücksetzen', en: 'Reset progress' },
+  resetConfirm: {
+    ru: 'Точно сбросить весь сохранённый прогресс в этом браузере?',
+    de: 'Wirklich den gesamten gespeicherten Fortschritt in diesem Browser löschen?',
+    en: 'Are you sure you want to reset all saved progress in this browser?',
+  },
+  cancel: { ru: 'Отмена', de: 'Abbrechen', en: 'Cancel' },
+  confirmReset: { ru: 'Да, сбросить', de: 'Ja, zurücksetzen', en: 'Yes, reset' },
+
+  secSources: { ru: 'Честно о цифрах и источниках', de: 'Ehrlich zu Zahlen & Quellen', en: 'Honest Numbers & Sources' },
+  sourcesBody: {
+    ru: [
+      'Проверенная база слов Корана: 4 823 слова. Таблица в этом файле содержит 5 086 записей (подсчёт по частям речи / леммам — поэтому одно арабское написание может встречаться в таблице несколько раз в разных частях речи). Всего словоформ в Коране: 18 993.',
+      'Перевод аятов на русский: Эльмир Кулиев. Перевод аятов на немецкий: Франк Бубенхайм и Надим Эльяс. Пословные английские значения: Quran.com. Корни и морфология: Quranic Arabic Corpus. Чтение аятов: шейх Махмуд Халиль аль-Хусари (EveryAyah).',
+      'Что честно оставлено пустым (не выдумано): английские переводы аятов имеются для 33 аятов (7 коротких сур), для остальных 2 963 аятов в таблице английский перевод аята отсутствует и не подменяется. Также у слова #454 (يَرْجُوا۟) отсутствует проверенное немецкое значение.',
+    ],
+    de: [
+      'Geprüfte Basis der Koran-Wörter: 4.823 Wörter. Die Tabelle in dieser Datei enthält 5.086 Einträge (gezählt nach Wortarten/Lemmata). Wortformen im Koran insgesamt: 18.993.',
+      'Russische Versübersetzung: Elmir Kuliev. Deutsche Versübersetzung: Frank Bubenheim & Nadeem Elyas. Englische Wortbedeutungen: Quran.com. Wurzeln & Morphologie: Quranic Arabic Corpus. Rezitation: Scheich Mahmud Chalil al-Husary (EveryAyah).',
+      'Bewusst leer gelassen (nicht erfunden): Englische Versübersetzungen liegen für 33 Verse (7 kurze Suren) vor; für die übrigen 2.963 Verse fehlt sie noch. Beim Wort #454 (يَرْجُوا۟) fehlt die geprüfte deutsche Bedeutung.',
+    ],
+    en: [
+      'Verified Quranic word base: 4,823 words. This file’s table contains 5,086 entries (counted by part of speech / lemma). Total word forms in the Quran: 18,993.',
+      'Russian verse translation: Elmir Kuliev. German verse translation: Frank Bubenheim & Nadeem Elyas. English word meanings: Quran.com. Roots & morphology: Quranic Arabic Corpus. Recitation: Sheikh Mahmoud Khalil al-Husary (EveryAyah).',
+      'Intentionally left empty (never fabricated): English verse translations are currently verified for 33 ayahs (7 short surahs); the other 2,963 ayahs do not yet have a verified English verse translation. Entry #454 (يَرْجُوا۟) also has no verified German gloss yet.',
+    ],
+  },
+};
+
+export function t(key, lang, ...args) {
+  const entry = UI[key];
+  if (!entry) return key;
+  const val = entry[lang] ?? entry.ru;
+  return typeof val === 'function' ? val(...args) : val;
+}
+
+export function pluralRu(n, one, few, many) {
+  const abs = Math.abs(n) % 100;
+  const last = abs % 10;
+  if (abs >= 11 && abs <= 19) return many;
+  if (last === 1) return one;
+  if (last >= 2 && last <= 4) return few;
+  return many;
+}
+
+/**
+ * Clean Hijri date with a single, non-duplicated era suffix (fixes "г. AH г.х.").
+ */
+export function formatHijriDate(lang, date = new Date()) {
+  try {
+    const loc = LOCALE_MAP[lang] || 'ru-RU';
+    const raw = new Intl.DateTimeFormat(`${loc}-u-ca-islamic-umalqura`, {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    }).format(date);
+    // Strip any duplicate/mixed era markers generated by ICU (e.g. "г. AH", "AH", "г.х.", "n. H.")
+    const cleaned = raw
+      .replace(/\s*(г\.\s*AH|г\.\s*х\.|AH|A\.H\.|n\.\s*H\.|г\.)\s*/gi, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+    if (lang === 'ru') return `${cleaned} г.х.`;
+    if (lang === 'de') return `${cleaned} n. H.`;
+    return `${cleaned} AH`;
+  } catch {
+    return '';
+  }
+}
+
+export function formatSurahAyah(ref, lang) {
+  const [s, a] = String(ref || '').split(':');
+  if (!s || !a) return String(ref || '');
+  if (lang === 'de') return `Sure ${s}, Vers ${a} (${s}:${a})`;
+  if (lang === 'en') return `Surah ${s}, verse ${a} (${s}:${a})`;
+  return `Сура ${s}, аят ${a} (${s}:${a})`;
+}
+
+export function attributionForAyah(lang, hasEn) {
+  if (lang === 'ru') return 'Перевод: Кулиев';
+  if (lang === 'de') return 'Übersetzung: Bubenheim & Elyas';
+  return hasEn ? 'Verified English translation' : '';
+}
+
+/**
+ * Normalize Arabic text for matching (strips tashkeel/Uthmani marks, unifies alif/ya/ta marbuta).
+ */
+export function normalizeArabic(str) {
+  return String(str || '')
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/[ٱأإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/[^\u0621-\u064A\s]/g, '')
+    .trim();
+}
+
+/**
+ * Find the exact token index inside an ayah matching a target Arabic word.
+ * Fixes the bug where "مِن" matched inside "يُؤۡمِنُونَ".
+ * Priority: 1) exact normalized match, 2) prefix+word match (e.g. و/ف/ب/ل/ال + word), 3) suffix/inflected form match.
+ */
+export function findWordTokenIndex(ayahAr, targetWordAr) {
+  const tokens = String(ayahAr || '').split(/\s+/).filter(Boolean);
+  const target = normalizeArabic(targetWordAr);
+  if (!target || !tokens.length) return -1;
+
+  // 1. Exact normalized token match
+  for (let i = 0; i < tokens.length; i++) {
+    if (normalizeArabic(tokens[i]) === target) return i;
+  }
+
+  // 2. Common Arabic prefixes/proclitics (و، ف، ب، ل، ك، ال، وال، فال، بال، لل) + exact word
+  const prefixes = ['و', 'ف', 'ب', 'ل', 'ك', 'ال', 'وال', 'فال', 'بال', 'لل', 'س'];
+  for (let i = 0; i < tokens.length; i++) {
+    const nt = normalizeArabic(tokens[i]);
+    for (const p of prefixes) {
+      if (nt === p + target) return i;
+    }
+  }
+
+  // 3. Token starts with target + attached pronoun suffix (e.g. إِلَيۡكَ for إِلَىٰ, فِيهِ for فِى)
+  if (target.length >= 2) {
+    for (let i = 0; i < tokens.length; i++) {
+      const nt = normalizeArabic(tokens[i]);
+      if (nt.startsWith(target) && nt.length <= target.length + 3) return i;
+      for (const p of prefixes) {
+        if (nt.startsWith(p + target) && nt.length <= p.length + target.length + 3) return i;
+      }
+    }
+  }
+
+  // 4. Root-ish containment only for >= 3-letter content words (never 2-letter particles like مِن!)
+  if (target.length >= 3) {
+    for (let i = 0; i < tokens.length; i++) {
+      if (normalizeArabic(tokens[i]).includes(target)) return i;
+    }
+  }
+
+  return -1;
+}
+
+const RU_MAP = {
+  'ا': 'а', 'ب': 'б', 'ت': 'т', 'ث': 'с', 'ج': 'дж', 'ح': 'х', 'خ': 'х',
+  'د': 'д', 'ذ': 'з', 'ر': 'р', 'ز': 'з', 'س': 'с', 'ش': 'ш', 'ص': 'с',
+  'ض': 'д', 'ط': 'т', 'ظ': 'з', 'ع': '‘', 'غ': 'г', 'ف': 'ф', 'ق': 'к',
+  'ك': 'к', 'ل': 'л', 'م': 'м', 'ن': 'н', 'ه': 'х', 'و': 'в', 'ي': 'й',
+  'ة': 'а', 'ى': 'а', 'ء': '’', 'أ': 'а', 'إ': 'и', 'آ': 'а̄', 'ؤ': 'у',
+  'ئ': 'и', 'ٱ': 'а', 'ٰ': 'а̄', 'َ': 'а', 'ِ': 'и', 'ُ': 'у', 'ً': 'ан',
+  'ٍ': 'ин', 'ٌ': 'ун',
+};
+
+const LAT_MAP = {
+  'ا': 'ā', 'ب': 'b', 'ت': 't', 'ث': 'th', 'ج': 'j', 'ح': 'ḥ', 'خ': 'kh',
+  'د': 'd', 'ذ': 'dh', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 'sh', 'ص': 'ṣ',
+  'ض': 'ḍ', 'ط': 'ṭ', 'ظ': 'ẓ', 'ع': 'ʿ', 'غ': 'gh', 'ف': 'f', 'ق': 'q',
+  'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'و': 'w', 'ي': 'y',
+  'ة': 'a', 'ى': 'ā', 'ء': 'ʾ', 'أ': 'a', 'إ': 'i', 'آ': 'ā', 'ؤ': 'u',
+  'ئ': 'i', 'ٱ': 'a', 'ٰ': 'ā', 'َ': 'a', 'ِ': 'i', 'ُ': 'u', 'ً': 'an',
+  'ٍ': 'in', 'ٌ': 'un',
+};
+
+export function transliterateArabic(ar, lang) {
+  const map = lang === 'ru' ? RU_MAP : LAT_MAP;
+  const chars = Array.from(String(ar || ''));
+  let out = '';
+  let prev = '';
+  for (const ch of chars) {
+    if (ch === 'ّ') {
+      const last = out.slice(-2) === 'дж' ? 'дж' : out.slice(-1);
+      if (last && !'ауиauiā'.includes(last)) out += last;
+      prev = ch;
+      continue;
+    }
+    if ('ْٕ۪ۭٓٔۡۢۖۗۘۙۚۛۜ۟۠ۤۧۨ۫۬ـ'.includes(ch)) {
+      prev = ch;
+      continue;
+    }
+    if ((ch === 'ا' && prev === 'َ') || (ch === 'و' && prev === 'ُ') || (ch === 'ي' && prev === 'ِ')) {
+      prev = ch;
+      continue;
+    }
+    if (map[ch] !== undefined) out += map[ch];
+    prev = ch;
+  }
+  return out.replace(/(.)\1\1+/g, '$1$1');
+}
+
+export const GRAMMAR_I18N = [
+  {
+    ru: ['Именное и глагольное предложение', 'В арабском предложение строится иначе, чем в русском: оно может начинаться с имени (подлежащего) или с глагола.'],
+    de: ['Nominal- und Verbalsatz', 'Im Arabischen kann ein Satz mit einem Nomen (Nominalsatz) oder mit einem Verb (Verbalsatz) beginnen.'],
+    en: ['Nominal and Verbal Sentences', 'In Arabic, a sentence can begin with a noun (nominal sentence) or with a verb (verbal sentence).'],
+  },
+  {
+    ru: ['Идафа (притяжательная связка)', 'Два имени рядом образуют единый смысл: «имя Аллаха», «Господь миров». Первое слово без артикля ال, второе — в родительном падеже.'],
+    de: ['Idāfa (Genitivverbindung)', 'Zwei Nomen verbinden sich zu einer Einheit, z. B. „Name Allahs“, „Herr der Welten“. Das erste steht ohne Artikel ال.'],
+    en: ['Iḍāfah (Possessive Construct)', 'Two nouns combine into one phrase, e.g. “Name of Allah”, “Lord of the worlds”. The first noun drops ال.'],
+  },
+  {
+    ru: ['Местоимения и слитные окончания', 'Местоимения бывают отдельными («мы», «ты») и слитными — они присоединяются в конец слова («к Тебе», «наш Господь»).'],
+    de: ['Pronomen und angehängte Endungen', 'Pronomen stehen allein („wir“, „du“) oder hängen direkt am Wortende („Dir“, „unser Herr“).'],
+    en: ['Independent and Attached Pronouns', 'Pronouns can stand alone (“we”, “you”) or attach directly to the end of words (“You”, “our Lord”).'],
+  },
+  {
+    ru: ['Корень из трёх букв', 'Почти каждое арабское слово строится от корня из 3 согласных: меняя огласовки и приставки, корень рождает целую семью родственных слов.'],
+    de: ['Dreiradikalige Wortwurzeln', 'Fast jedes arabische Wort entsteht aus 3 Wurzelkonsonanten: über Vokale und Vorsilben wächst daraus eine ganze Wortfamilie.'],
+    en: ['Trilateral Roots', 'Most Arabic words grow from a 3-consonant root: shifting vowel patterns and prefixes creates a whole family of related words.'],
+  },
+  {
+    ru: ['Настоящее время глагола', 'У глагола настоящего времени приставка в начале показывает лицо: نَـ («мы»), يَـ («он»), تَـ («ты / она»), أَ («я»).'],
+    de: ['Gegenwartsform des Verbs', 'Vorsilben zeigen die Person im Präsens: نَـ („wir“), يَـ („er“), تَـ („du / sie“), أَ („ich“).'],
+    en: ['Present Tense Verbs', 'Prefixes mark the subject in present tense: نَـ (“we”), يَـ (“he”), تَـ (“you / she”), أَ (“I”).'],
+  },
+  {
+    ru: ['Прошедшее время глагола', 'В прошедшем времени лицо показывается окончанием в конце глагола — например, ـتَ («ты сделал»), ـوا («они сделали»).'],
+    de: ['Vergangenheitsform des Verbs', 'In der Vergangenheit zeigt die Endung am Verb die Person — z. B. ـتَ („du hast …“), ـوا („sie haben …“).'],
+    en: ['Past Tense Verbs', 'In past tense, suffixes at the end of the verb show who acted — e.g. ـتَ (“you”), ـوا (“they”).'],
+  },
+  {
+    ru: ['Повелительное наклонение (просьба / приказ)', 'Форма обращения и дуа: «веди нас» (ٱهْدِنَا), «скажи» (قُلْ). В Коране часто звучит и как обращение к человеку, и как молитва к Аллаху.'],
+    de: ['Imperativ (Bitte & Aufforderung)', 'Die Form der Anrede und des Bittgebets: „leite uns“ (ٱهْدِنَا), „sprich“ (قُلْ).'],
+    en: ['Imperative (Command & Supplication)', 'Used both for instruction and duʿāʾ: “guide us” (ٱهْدِنَا), “say” (قُلْ).'],
+  },
+];

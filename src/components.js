@@ -1,0 +1,234 @@
+/**
+ * Shared UI helpers, XSS escaping, word getters, and verified Ayah block with inline Husary player.
+ */
+
+import { Icons } from './icons.js';
+import {
+  t,
+  formatSurahAyah,
+  attributionForAyah,
+  findWordTokenIndex,
+  transliterateArabic,
+} from './i18n.js';
+import { getHusaryUrl, getAudioState } from './audio.js';
+
+export function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Word tuple: [ar, f, root, ru, de, en, ay, tr, pos_ru, pos_de, pos_en]
+export function wordAr(w) { return w ? w[0] : ''; }
+export function wordFreq(w) { return w ? Number(w[1]) || 0 : 0; }
+export function wordRoot(w) { return w ? w[2] : ''; }
+export function wordAyahRef(w) { return w ? w[6] : ''; }
+
+export function wordMeaning(w, lang) {
+  if (!w) return '';
+  if (lang === 'de') return w[4] || '';
+  if (lang === 'en') return w[5] || '';
+  return w[3] || '';
+}
+
+export function wordPos(w, lang) {
+  if (!w) return '';
+  if (lang === 'de') return w[9] || '';
+  if (lang === 'en') return w[10] || '';
+  return w[8] || '';
+}
+
+export function wordTranslit(w, lang) {
+  if (!w) return '';
+  if (lang !== 'ru' && w[7]) return w[7];
+  return transliterateArabic(w[0], lang);
+}
+
+/**
+ * Render an Arabic ayah with optional highlighted token OR blanked token (for Dictation).
+ */
+export function renderArabicAyahTokens(ayahAr, opts = {}) {
+  const { highlightWord = '', highlightIndex = -1, blankIndex = -1 } = opts;
+  const tokens = String(ayahAr || '').split(/\s+/).filter(Boolean);
+  let hl = highlightIndex;
+  if (hl < 0 && highlightWord) {
+    hl = findWordTokenIndex(ayahAr, highlightWord);
+  }
+  return tokens
+    .map((tok, i) => {
+      if (i === blankIndex) {
+        return `<span class="ar-blank" aria-label="___">_____</span>`;
+      }
+      if (i === hl) {
+        return `<span class="ar-highlight">${esc(tok)}</span>`;
+      }
+      return esc(tok);
+    })
+    .join(' ');
+}
+
+/**
+ * Render a verified Ayah card block with inline Husary <audio> controls and strict attribution.
+ */
+export function renderAyahBlock(ref, data, state, opts = {}) {
+  const ay = data.ayahs[ref];
+  if (!ay || !ay[0]) return '';
+  const lang = state.lang;
+  const [ar, ru, de, en = ''] = ay;
+  const {
+    highlightWord = '',
+    highlightIndex = -1,
+    blankIndex = -1,
+    hideTranslation = false,
+    showWords = null,
+    audioId = `ayah-${ref}`,
+    slow = false,
+    audioError = false,
+    onDark = false,
+  } = opts;
+
+  const audioState = getAudioState();
+  const isPlaying = audioState.id === audioId && audioState.state === 'playing';
+  const isLoading = audioState.id === audioId && audioState.state === 'loading';
+  const husaryUrl = getHusaryUrl(ref);
+
+  let translationHtml = '';
+  if (!hideTranslation) {
+    if (lang === 'ru') {
+      translationHtml = `<p style="margin:10px 0 4px;font-size:15px;line-height:1.55;">${esc(ru)}</p>`;
+    } else if (lang === 'de') {
+      translationHtml = `<p style="margin:10px 0 4px;font-size:15px;line-height:1.55;">${esc(de)}</p>`;
+    } else if (en) {
+      translationHtml = `<p style="margin:10px 0 4px;font-size:15px;line-height:1.55;">${esc(en)}</p>`;
+    } else {
+      translationHtml = `<p class="small-note" style="margin:10px 0 4px;font-style:italic;">${esc(t('noEnAyahSource', lang))}</p>`;
+    }
+  }
+
+  const attr = attributionForAyah(lang, !!en);
+  const metaLine = [formatSurahAyah(ref, lang), !hideTranslation ? attr : ''].filter(Boolean).join(' · ');
+
+  let wordsChipsHtml = '';
+  if (Array.isArray(showWords) && showWords.length > 0) {
+    wordsChipsHtml = `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">${showWords
+      .map((wi) => {
+        const w = data.words[wi];
+        if (!w) return '';
+        const isL = !!state.learned[String(wi)];
+        const m = wordMeaning(w, lang) || '—';
+        return `<button type="button" class="chip chip-clickable ${isL ? 'chip-emerald' : ''}" data-open-word="${wi}">
+          <span class="ar" style="font-size:20px;line-height:1.2;">${esc(wordAr(w))}</span>
+          <span>${esc(m)}${isL ? ' ✓' : ''}</span>
+        </button>`;
+      })
+      .join('')}</div>`;
+  }
+
+  const btnCls = onDark ? 'btn btn-outline btn-sm' : 'btn btn-secondary btn-sm';
+  const playLabel = isLoading
+    ? t('loadingAudio', lang)
+    : isPlaying
+    ? t('pauseAudio', lang)
+    : t('listenHusary', lang);
+
+  return `
+    <div class="ayah-block">
+      <p class="ar ar-ayah" dir="rtl" style="margin:0;">${renderArabicAyahTokens(ar, { highlightWord, highlightIndex, blankIndex })}</p>
+      ${translationHtml}
+      <p class="small-note" style="margin-top:4px;${onDark ? 'color:var(--on-emerald-muted);' : ''}">${esc(metaLine)}</p>
+      ${wordsChipsHtml}
+      <div class="audio-bar">
+        <button type="button" class="${onDark ? 'btn btn-hero btn-sm' : 'btn btn-primary btn-sm'}" style="${onDark ? 'width:auto;min-height:40px;padding:8px 16px;font-size:13px;' : ''}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(audioId)}" data-audio-rate="${slow ? '0.75' : '1'}">
+          ${isPlaying ? Icons.pause(15) : Icons.play(15)}
+          <span>${esc(playLabel)}</span>
+        </button>
+        <button type="button" class="${btnCls}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(audioId)}-slow" data-audio-rate="0.75">
+          ${Icons.tempo(15)}
+          <span>${esc(t('slowSpeed', lang))}</span>
+        </button>
+        <a href="${esc(husaryUrl)}" target="_blank" rel="noopener" class="${btnCls}" style="text-decoration:none;">
+          ${Icons.external(14)}
+          <span>${esc(t('openAudioTab', lang))}</span>
+        </a>
+      </div>
+      ${audioError ? `<p class="small-note" style="margin-top:8px;color:var(--danger);">${esc(t('audioErrorHint', lang))}</p>` : ''}
+    </div>
+  `;
+}
+
+/**
+ * Full Word Detail Modal Sheet (opened from Dictionary, Context Reading, Roots, Surahs).
+ */
+export function renderWordSheet(wordIdx, data, state, uiState) {
+  const w = data.words[wordIdx];
+  if (!w) return '';
+  const lang = state.lang;
+  const meaning = wordMeaning(w, lang);
+  const pos = wordPos(w, lang);
+  const root = wordRoot(w);
+  const ref = wordAyahRef(w);
+  const isLearned = !!state.learned[String(wordIdx)];
+  const tr = wordTranslit(w, lang);
+
+  return `
+    <div class="sheet-backdrop" data-close-sheet="1" role="dialog" aria-modal="true">
+      <div class="sheet-panel" onclick="event.stopPropagation()">
+        <div class="sheet-header">
+          <span class="chip">#${wordIdx + 1} / ${data.meta.tableEntries.toLocaleString(lang === 'ru' ? 'ru-RU' : lang === 'de' ? 'de-DE' : 'en-US')}</span>
+          <button type="button" class="icon-btn" data-close-sheet="1" aria-label="${esc(t('close', lang))}">${Icons.close(18)}</button>
+        </div>
+        <div class="sheet-body">
+          <p class="ar ar-word-lg" dir="rtl" style="margin:4px 0 2px;">${esc(wordAr(w))}</p>
+          ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;margin-bottom:8px;">${esc(tr)}</p>` : ''}
+          <p style="text-align:center;font-size:21px;font-weight:800;margin:4px 0 8px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px;">
+            ${pos ? `<span class="chip">${esc(pos)}</span>` : ''}
+            <span class="chip">${esc(t('freqLabel', lang, wordFreq(w)))}</span>
+            ${root ? `<button type="button" class="chip chip-clickable chip-emerald" data-open-root="${esc(root)}">${esc(t('rootLabel', lang))}: <span class="ar" style="font-size:18px;line-height:1.1;">${esc(root)}</span></button>` : ''}
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+            <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
+              ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
+              ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
+            </button>
+          </div>
+
+          ${ref && data.ayahs[ref] ? `
+            <div class="card-soft" style="margin-top:10px;">
+              <p class="eyebrow">${esc(t('inAyah', lang))}</p>
+              ${renderAyahBlock(ref, data, state, {
+                highlightWord: wordAr(w),
+                audioId: `sheet-ayah-${ref}`,
+                audioError: uiState.audioErrorId === `sheet-ayah-${ref}`,
+              })}
+            </div>
+          ` : ''}
+
+          <p class="small-note" style="margin-top:14px;">${esc(t('teacherNote', lang))}</p>
+        </div>
+        <div class="sheet-footer" style="display:flex;gap:10px;">
+          <button type="button" class="btn ${isLearned ? 'btn-secondary' : 'btn-primary'} btn-full" data-toggle-word-learned="${wordIdx}">
+            ${isLearned ? Icons.check(17) : ''}
+            <span>${esc(isLearned ? t('learnedBadge', lang) : t('markLearned', lang))}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
