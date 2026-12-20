@@ -67,21 +67,20 @@ const css = read(path.join(SRC, 'styles.css'));
 // Escape </script> safely inside embedded JSON/JS
 const safeDataJson = JSON.stringify(bundleData).replace(/<\/script/gi, '<\\/script');
 
-// Minimal clean emerald/gold geometric SVG favicon (no living creatures)
-const faviconSvg =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314532D' stroke='%23A67C2E' stroke-width='3'/%3E%3Cpath d='M16 24c6 0 12 2 16 6 4-4 10-6 16-6v20c-6 0-12 2-16 6-4-4-10-6-16-6V24z' fill='%23FAF7F0'/%3E%3C/svg%3E";
+const iconHref = bundleData.assets.appleTouchIcon || '';
 
 const html = `<!DOCTYPE html>
 <html lang="ru" data-theme="day">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0B1714" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0D3522" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#08130F" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Путь Корана">
   <title>Путь к пониманию Корана</title>
-  <link rel="icon" type="image/svg+xml" href="${faviconSvg}">
+  ${iconHref ? `<link rel="icon" type="image/png" href="${iconHref}">\n  <link rel="apple-touch-icon" sizes="180x180" href="${iconHref}">` : ''}
   <style>
 ${css}
   </style>
