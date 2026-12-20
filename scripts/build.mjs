@@ -43,7 +43,28 @@ if (isPreview) {
   for (const ref of neededRefs) {
     if (allAyahs[ref]) pAyahs[ref] = allAyahs[ref];
   }
-  const pWordforms = allWordforms.filter((wf) => wf[2] >= 0 && wf[2] < PREVIEW_WORDS).slice(0, 600);
+  const normSimple = (s) => String(s || '')
+    .replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '')
+    .replace(/[ٱأإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .trim();
+  const surahNorms = new Set();
+  for (const s of allSurahs) {
+    for (const a of s.ay) {
+      for (const tok of String(a.ar || '').split(/\s+/)) {
+        const n = normSimple(tok);
+        if (n) surahNorms.add(n);
+      }
+    }
+  }
+  const previewEligible = allWordforms.filter((wf) => wf[2] >= 0 && wf[2] < PREVIEW_WORDS);
+  const surahWf = previewEligible.filter((wf) => surahNorms.has(normSimple(wf[0])));
+  const surahWfSet = new Set(surahWf);
+  const pWordforms = [...surahWf];
+  for (const wf of previewEligible) {
+    if (pWordforms.length >= 600) break;
+    if (!surahWfSet.has(wf)) pWordforms.push(wf);
+  }
   bundleData = {
     meta: {
       ...wordsPayload.meta,

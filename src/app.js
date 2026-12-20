@@ -775,6 +775,9 @@ export function bootApp(data) {
       uiState.dictLevel = Number(el.value) || 0;
       uiState.dictLimit = 40;
       render();
+    } else if (el.hasAttribute('data-select-tajwid-select')) {
+      uiState.tajwidIdx = Number(el.value) || 0;
+      render();
     } else if (el.hasAttribute('data-import-backup')) {
       const file = el.files?.[0];
       if (!file) return;

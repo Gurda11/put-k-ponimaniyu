@@ -313,15 +313,31 @@ export const UI = {
 
   // Dictionary
   dictSearch: { ru: 'Поиск слова, корня или смысла…', de: 'Wort, Wurzel oder Bedeutung…', en: 'Search word, root, meaning…' },
-  dictFormsSearch: { ru: 'Поиск среди 18 993 словоформ…', de: '18.993 Wortformen durchsuchen…', en: 'Search 18,993 word forms…' },
-  dictModeLemmas: { ru: 'Леммы (5 086)', de: 'Lemmata (5.086)', en: 'Lemmas (5,086)' },
-  dictModeForms: { ru: 'Словоформы (18 993)', de: 'Wortformen (18.993)', en: 'Word forms (18,993)' },
+  dictFormsSearch: {
+    ru: (n) => `Поиск среди ${Number(n || 18993).toLocaleString('ru-RU')} словоформ…`,
+    de: (n) => `${Number(n || 18993).toLocaleString('de-DE')} Wortformen durchsuchen…`,
+    en: (n) => `Search ${Number(n || 18993).toLocaleString('en-US')} word forms…`,
+  },
+  dictModeLemmas: {
+    ru: (n) => `Леммы (${Number(n || 5086).toLocaleString('ru-RU')})`,
+    de: (n) => `Lemmata (${Number(n || 5086).toLocaleString('de-DE')})`,
+    en: (n) => `Lemmas (${Number(n || 5086).toLocaleString('en-US')})`,
+  },
+  dictModeForms: {
+    ru: (n) => `Словоформы (${Number(n || 18993).toLocaleString('ru-RU')})`,
+    de: (n) => `Wortformen (${Number(n || 18993).toLocaleString('de-DE')})`,
+    en: (n) => `Word forms (${Number(n || 18993).toLocaleString('en-US')})`,
+  },
   wordFormsInQuran: { ru: 'Словоформы в Коране', de: 'Wortformen im Koran', en: 'Word forms in the Quran' },
   lemmaLabel: { ru: 'Лемма', de: 'Lemma', en: 'Lemma' },
   filterAll: { ru: 'Все', de: 'Alle', en: 'All' },
   filterLearned: { ru: 'Изученные', de: 'Gelernt', en: 'Learned' },
   filterUnlearned: { ru: 'Новые', de: 'Neu', en: 'New' },
-  allLevels: { ru: 'Все уровни (1–51)', de: 'Alle Stufen (1–51)', en: 'All levels (1–51)' },
+  allLevels: {
+    ru: (max) => `Все уровни (1–${max || 51})`,
+    de: (max) => `Alle Stufen (1–${max || 51})`,
+    en: (max) => `All levels (1–${max || 51})`,
+  },
   nothingFound: { ru: 'По этому запросу ничего не найдено.', de: 'Für diese Suche wurde nichts gefunden.', en: 'Nothing matched this search.' },
   showMore: { ru: 'Показать ещё', de: 'Mehr anzeigen', en: 'Show more' },
 
@@ -400,6 +416,13 @@ export const UI = {
   themeNight: { ru: 'Тёмная · Ночной Изумруд', de: 'Dunkel · Nacht-Smaragd', en: 'Dark · Night Emerald' },
   lessonSizeLabel: { ru: 'Слов в одном уроке', de: 'Wörter pro Lektion', en: 'Words per lesson' },
   translitLabel: { ru: 'Показывать транскрипцию', de: 'Umschrift anzeigen', en: 'Show transliteration' },
+  onLabel: { ru: 'Вкл', de: 'Ein', en: 'On' },
+  offLabel: { ru: 'Выкл', de: 'Aus', en: 'Off' },
+  previewBanner: {
+    ru: 'Это облегчённое превью для чата (первые 300 слов). Полная версия на 5 086 записей — в файле index.html проекта и на GitHub.',
+    de: 'Dies ist eine leichte Chat-Vorschau (erste 300 Wörter). Die Vollversion mit 5.086 Einträgen liegt in index.html im Projekt und auf GitHub.',
+    en: 'This is a lightweight chat preview (first 300 words). The full 5,086-entry version is in the project index.html and on GitHub.',
+  },
   secStorage: { ru: 'Хранение прогресса', de: 'Fortschrittsspeicher', en: 'Progress Storage' },
   storageHonestNote: {
     ru: 'Твой прогресс сохраняется локально в памяти этого браузера (localStorage) — на твоём устройстве, без серверов и аккаунтов. При очистке данных сайта браузер может стереть его, поэтому ниже можно в любой момент скачать резервную копию.',
@@ -562,8 +585,8 @@ const RU_MAP = {
   'د': 'д', 'ذ': 'з', 'ر': 'р', 'ز': 'з', 'س': 'с', 'ش': 'ш', 'ص': 'с',
   'ض': 'д', 'ط': 'т', 'ظ': 'з', 'ع': '‘', 'غ': 'г', 'ف': 'ф', 'ق': 'к',
   'ك': 'к', 'ل': 'л', 'م': 'м', 'ن': 'н', 'ه': 'х', 'و': 'в', 'ي': 'й',
-  'ة': 'а', 'ى': 'а', 'ء': '’', 'أ': 'а', 'إ': 'и', 'آ': 'а̄', 'ؤ': 'у',
-  'ئ': 'и', 'ٱ': 'а', 'ٰ': 'а̄', 'َ': 'а', 'ِ': 'и', 'ُ': 'у', 'ً': 'ан',
+  'ة': 'а', 'ى': 'а', 'ء': '’', 'أ': 'а', 'إ': 'и', 'آ': 'а', 'ؤ': 'у',
+  'ئ': 'и', 'ٱ': 'а', 'ٰ': 'а', 'َ': 'а', 'ِ': 'и', 'ُ': 'у', 'ً': 'ан',
   'ٍ': 'ин', 'ٌ': 'ун',
 };
 
@@ -582,7 +605,9 @@ export function transliterateArabic(ar, lang) {
   const chars = Array.from(String(ar || ''));
   let out = '';
   let prev = '';
-  for (const ch of chars) {
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    const next = chars[i + 1] || '';
     if (ch === 'ّ') {
       const last = out.slice(-2) === 'дж' ? 'дж' : out.slice(-1);
       if (last && !'ауиauiā'.includes(last)) out += last;
@@ -593,12 +618,66 @@ export function transliterateArabic(ar, lang) {
       prev = ch;
       continue;
     }
+    // Leading hamza before a vowel (e.g. ءَامَنَ -> амана, ءَايَة -> айа)
+    if (ch === 'ء' && i === 0 && 'َُِ'.includes(next)) {
+      prev = ch;
+      continue;
+    }
+    // Alif/alif-wasla carrying damma or kasra (e.g. أُنزِلَ -> унзила)
+    if ((ch === 'أ' || ch === 'ٱ') && (next === 'ُ' || next === 'ِ')) {
+      prev = ch;
+      continue;
+    }
     // Skip redundant vowel mark right after hamza-bearing alif/waw/ya (e.g. أَ -> а, إِ -> и, أُ -> у)
     if ((ch === 'َ' && (prev === 'أ' || prev === 'ٱ' || prev === 'آ')) || (ch === 'ِ' && prev === 'إ') || (ch === 'ُ' && prev === 'ؤ')) {
       prev = ch;
       continue;
     }
     if ((ch === 'ا' && prev === 'َ') || (ch === 'و' && prev === 'ُ') || (ch === 'ي' && prev === 'ِ')) {
+      prev = ch;
+      continue;
+    }
+    // Dotless ya / alif maqsura
+    if (ch === 'ى') {
+      if (prev === 'ِ') {
+        prev = ch;
+        continue;
+      }
+      if (next === 'ْ' || next === 'ۡ') {
+        out += lang === 'ru' ? 'й' : 'y';
+        prev = ch;
+        continue;
+      }
+      if (prev === 'َ') {
+        prev = ch;
+        continue;
+      }
+      out += map['ى'];
+      prev = ch;
+      continue;
+    }
+    // Dagger alif
+    if (ch === 'ٰ') {
+      if (out.endsWith('а') || out.endsWith('ā')) {
+        prev = ch;
+        continue;
+      }
+      if (out.endsWith('a')) {
+        if (lang !== 'ru') out = out.slice(0, -1) + 'ā';
+        prev = ch;
+        continue;
+      }
+      out += map['ٰ'];
+      prev = ch;
+      continue;
+    }
+    // Ta marbuta
+    if (ch === 'ة') {
+      if (next && 'ًٌٍَُِ'.includes(next)) {
+        out += lang === 'ru' ? 'т' : 't';
+      } else if (prev !== 'َ') {
+        out += map['ة'];
+      }
       prev = ch;
       continue;
     }

@@ -48,31 +48,96 @@ export function countUnlockedContextAyahs(state, data) {
   return count;
 }
 
+function softNormArabic(s) {
+  return String(s || '')
+    .replace(/([\u064B-\u0650])\u0651/g, '\u0651$1') // canonical shadda before vowel
+    .replace(/[\u06D6-\u06ED\u0640\u0652\u06E1\u0653\u0654\u0655\u06DF\u06E0]/g, '')
+    .replace(/[ٱأإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .trim();
+}
+
+let tokenIndexCache = null;
+let tokenIndexDataRef = null;
+function getTokenIndex(data) {
+  if (tokenIndexCache && tokenIndexDataRef === data) return tokenIndexCache;
+  const wfExact = new Map();
+  const wfSoft = new Map();
+  const wfPlain = new Map();
+  if (Array.isArray(data.wordforms)) {
+    for (const wf of data.wordforms) {
+      if (!wf || wf[2] < 0) continue;
+      const raw = String(wf[0] || '').replace(/[\u06D6-\u06DC\u06DE-\u06ED]/g, '').trim();
+      if (raw && !wfExact.has(raw)) wfExact.set(raw, wf[2]);
+      const sn = softNormArabic(wf[0]);
+      if (sn && !wfSoft.has(sn)) wfSoft.set(sn, wf[2]);
+      const pn = normalizeArabic(wf[0]);
+      if (pn && !wfPlain.has(pn)) wfPlain.set(pn, wf[2]);
+    }
+  }
+  const wSoft = new Map();
+  const wPlain = new Map();
+  data.words.forEach((w, idx) => {
+    const sn = softNormArabic(w[0]);
+    if (sn) {
+      if (!wSoft.has(sn)) wSoft.set(sn, idx);
+      const snNoCase = sn.replace(/[\u064B-\u0650]$/, '');
+      if (snNoCase && !wSoft.has(snNoCase)) wSoft.set(snNoCase, idx);
+    }
+    const pn = normalizeArabic(w[0]);
+    if (pn && !wPlain.has(pn)) wPlain.set(pn, idx);
+  });
+  tokenIndexDataRef = data;
+  tokenIndexCache = { wfExact, wfSoft, wfPlain, wSoft, wPlain };
+  return tokenIndexCache;
+}
+
+const VOCALIZED_PREFIXES = ['وَال', 'فَال', 'بِال', 'لِل', 'ال', 'وَ', 'فَ', 'بِ', 'لِ'];
+
+/**
+ * Resolve an Arabic ayah token to a verified word index in data.words.
+ * Prefers exact vocalized wordforms, then vocalized lemmas (keeping harakat to prevent
+ * collisions like بِسْمِ vs سَمّ or قُلْ vs قَلَّ or مَلِكِ vs مَلَك or جِنَّة vs جَنَّة).
+ */
+export function resolveAyahTokenWordIdx(tok, data) {
+  if (!tok || !data) return undefined;
+  const { wfExact, wfSoft, wfPlain, wSoft, wPlain } = getTokenIndex(data);
+  const raw = String(tok).replace(/[\u06D6-\u06DC\u06DE-\u06ED]/g, '').trim();
+  if (raw && wfExact.has(raw)) return wfExact.get(raw);
+
+  const sn = softNormArabic(tok);
+  if (sn && wfSoft.has(sn)) return wfSoft.get(sn);
+
+  const snNoCase = sn.replace(/[\u064B-\u0650]$/, '');
+  if (sn && wSoft.has(sn)) return wSoft.get(sn);
+  if (snNoCase && wSoft.has(snNoCase)) return wSoft.get(snNoCase);
+
+  for (const p of VOCALIZED_PREFIXES) {
+    if (snNoCase.startsWith(p)) {
+      const rest = snNoCase.slice(p.length);
+      if (normalizeArabic(rest).length < 3) continue;
+      if (wSoft.has(rest)) return wSoft.get(rest);
+      const restNoLeadingShadda = rest.replace(/^(.)\u0651/, '$1');
+      if (wSoft.has(restNoLeadingShadda)) return wSoft.get(restNoLeadingShadda);
+    }
+  }
+
+  const pn = normalizeArabic(tok);
+  if (pn && wfPlain.has(pn)) return wfPlain.get(pn);
+  if (pn && wPlain.has(pn)) return wPlain.get(pn);
+  return undefined;
+}
+
 let surahWordIndexCache = null;
+let surahWordIndexDataRef = null;
 export function getSurahWordStats(state, data) {
-  if (!surahWordIndexCache) {
-    const arMap = new Map();
-    data.words.forEach((w, idx) => {
-      const n = normalizeArabic(w[0]);
-      if (n && !arMap.has(n)) arMap.set(n, idx);
-    });
-    const lookupToken = (tok) => {
-      const n = normalizeArabic(tok);
-      if (!n) return undefined;
-      if (arMap.has(n)) return arMap.get(n);
-      for (const p of ['ال', 'وال', 'فال', 'بال', 'لل', 'و', 'ف', 'ب', 'ل']) {
-        if (n.startsWith(p) && n.length > p.length + 1) {
-          const stripped = n.slice(p.length);
-          if (arMap.has(stripped)) return arMap.get(stripped);
-        }
-      }
-      return undefined;
-    };
+  if (!surahWordIndexCache || surahWordIndexDataRef !== data) {
+    surahWordIndexDataRef = data;
     surahWordIndexCache = data.surahs.map((s) => {
       const wordSet = new Set();
       for (const a of s.ay || []) {
         for (const tok of String(a.ar || '').split(/\s+/)) {
-          const wi = lookupToken(tok);
+          const wi = resolveAyahTokenWordIdx(tok, data);
           if (wi !== undefined) wordSet.add(wi);
         }
       }

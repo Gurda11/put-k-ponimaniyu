@@ -58,7 +58,7 @@ export function renderSettingsView(data, state, uiState) {
       <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
         <span style="font-size:15px;font-weight:600;">${esc(t('translitLabel', lang))}</span>
         <button type="button" class="seg-btn" aria-pressed="${state.showTranslit}" data-toggle-translit="1">
-          ${state.showTranslit ? 'ON' : 'OFF'}
+          ${esc(state.showTranslit ? t('onLabel', lang) : t('offLabel', lang))}
         </button>
       </div>
     </div>

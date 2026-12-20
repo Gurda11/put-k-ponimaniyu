@@ -906,10 +906,30 @@ h3, .h3 {
   margin-bottom: 12px;
 }
 
+.segmented-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 480px) {
+  .segmented-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.segmented-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
 .seg-btn {
   flex: 1 1 auto;
   min-height: 38px;
-  padding: 7px 12px;
+  padding: 7px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -934,14 +954,16 @@ h3, .h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   margin-top: 12px;
 }
 
 .audio-bar .btn-sm {
   min-height: 36px;
-  padding: 6px 12px;
-  font-size: 13px;
+  min-width: 0;
+  padding: 6px 9px;
+  gap: 5px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -1292,13 +1314,13 @@ select.input option {
   justify-content: center;
   gap: 2px;
   min-height: 50px;
-  padding: 6px 2px;
+  padding: 5px 2px;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 16px;
   background: transparent;
   color: var(--ink-secondary);
   font-family: var(--font-ui);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   cursor: pointer;
   transition: color 0.16s ease, background-color 0.16s ease;
@@ -1763,15 +1785,31 @@ const UI = {
 
   // Dictionary
   dictSearch: { ru: 'Поиск слова, корня или смысла…', de: 'Wort, Wurzel oder Bedeutung…', en: 'Search word, root, meaning…' },
-  dictFormsSearch: { ru: 'Поиск среди 18 993 словоформ…', de: '18.993 Wortformen durchsuchen…', en: 'Search 18,993 word forms…' },
-  dictModeLemmas: { ru: 'Леммы (5 086)', de: 'Lemmata (5.086)', en: 'Lemmas (5,086)' },
-  dictModeForms: { ru: 'Словоформы (18 993)', de: 'Wortformen (18.993)', en: 'Word forms (18,993)' },
+  dictFormsSearch: {
+    ru: (n) => `Поиск среди ${Number(n || 18993).toLocaleString('ru-RU')} словоформ…`,
+    de: (n) => `${Number(n || 18993).toLocaleString('de-DE')} Wortformen durchsuchen…`,
+    en: (n) => `Search ${Number(n || 18993).toLocaleString('en-US')} word forms…`,
+  },
+  dictModeLemmas: {
+    ru: (n) => `Леммы (${Number(n || 5086).toLocaleString('ru-RU')})`,
+    de: (n) => `Lemmata (${Number(n || 5086).toLocaleString('de-DE')})`,
+    en: (n) => `Lemmas (${Number(n || 5086).toLocaleString('en-US')})`,
+  },
+  dictModeForms: {
+    ru: (n) => `Словоформы (${Number(n || 18993).toLocaleString('ru-RU')})`,
+    de: (n) => `Wortformen (${Number(n || 18993).toLocaleString('de-DE')})`,
+    en: (n) => `Word forms (${Number(n || 18993).toLocaleString('en-US')})`,
+  },
   wordFormsInQuran: { ru: 'Словоформы в Коране', de: 'Wortformen im Koran', en: 'Word forms in the Quran' },
   lemmaLabel: { ru: 'Лемма', de: 'Lemma', en: 'Lemma' },
   filterAll: { ru: 'Все', de: 'Alle', en: 'All' },
   filterLearned: { ru: 'Изученные', de: 'Gelernt', en: 'Learned' },
   filterUnlearned: { ru: 'Новые', de: 'Neu', en: 'New' },
-  allLevels: { ru: 'Все уровни (1–51)', de: 'Alle Stufen (1–51)', en: 'All levels (1–51)' },
+  allLevels: {
+    ru: (max) => `Все уровни (1–${max || 51})`,
+    de: (max) => `Alle Stufen (1–${max || 51})`,
+    en: (max) => `All levels (1–${max || 51})`,
+  },
   nothingFound: { ru: 'По этому запросу ничего не найдено.', de: 'Für diese Suche wurde nichts gefunden.', en: 'Nothing matched this search.' },
   showMore: { ru: 'Показать ещё', de: 'Mehr anzeigen', en: 'Show more' },
 
@@ -1850,6 +1888,13 @@ const UI = {
   themeNight: { ru: 'Тёмная · Ночной Изумруд', de: 'Dunkel · Nacht-Smaragd', en: 'Dark · Night Emerald' },
   lessonSizeLabel: { ru: 'Слов в одном уроке', de: 'Wörter pro Lektion', en: 'Words per lesson' },
   translitLabel: { ru: 'Показывать транскрипцию', de: 'Umschrift anzeigen', en: 'Show transliteration' },
+  onLabel: { ru: 'Вкл', de: 'Ein', en: 'On' },
+  offLabel: { ru: 'Выкл', de: 'Aus', en: 'Off' },
+  previewBanner: {
+    ru: 'Это облегчённое превью для чата (первые 300 слов). Полная версия на 5 086 записей — в файле index.html проекта и на GitHub.',
+    de: 'Dies ist eine leichte Chat-Vorschau (erste 300 Wörter). Die Vollversion mit 5.086 Einträgen liegt in index.html im Projekt und auf GitHub.',
+    en: 'This is a lightweight chat preview (first 300 words). The full 5,086-entry version is in the project index.html and on GitHub.',
+  },
   secStorage: { ru: 'Хранение прогресса', de: 'Fortschrittsspeicher', en: 'Progress Storage' },
   storageHonestNote: {
     ru: 'Твой прогресс сохраняется локально в памяти этого браузера (localStorage) — на твоём устройстве, без серверов и аккаунтов. При очистке данных сайта браузер может стереть его, поэтому ниже можно в любой момент скачать резервную копию.',
@@ -2012,8 +2057,8 @@ const RU_MAP = {
   'د': 'д', 'ذ': 'з', 'ر': 'р', 'ز': 'з', 'س': 'с', 'ش': 'ш', 'ص': 'с',
   'ض': 'д', 'ط': 'т', 'ظ': 'з', 'ع': '‘', 'غ': 'г', 'ف': 'ф', 'ق': 'к',
   'ك': 'к', 'ل': 'л', 'م': 'м', 'ن': 'н', 'ه': 'х', 'و': 'в', 'ي': 'й',
-  'ة': 'а', 'ى': 'а', 'ء': '’', 'أ': 'а', 'إ': 'и', 'آ': 'а̄', 'ؤ': 'у',
-  'ئ': 'и', 'ٱ': 'а', 'ٰ': 'а̄', 'َ': 'а', 'ِ': 'и', 'ُ': 'у', 'ً': 'ан',
+  'ة': 'а', 'ى': 'а', 'ء': '’', 'أ': 'а', 'إ': 'и', 'آ': 'а', 'ؤ': 'у',
+  'ئ': 'и', 'ٱ': 'а', 'ٰ': 'а', 'َ': 'а', 'ِ': 'и', 'ُ': 'у', 'ً': 'ан',
   'ٍ': 'ин', 'ٌ': 'ун',
 };
 
@@ -2032,7 +2077,9 @@ function transliterateArabic(ar, lang) {
   const chars = Array.from(String(ar || ''));
   let out = '';
   let prev = '';
-  for (const ch of chars) {
+  for (let i = 0; i < chars.length; i++) {
+    const ch = chars[i];
+    const next = chars[i + 1] || '';
     if (ch === 'ّ') {
       const last = out.slice(-2) === 'дж' ? 'дж' : out.slice(-1);
       if (last && !'ауиauiā'.includes(last)) out += last;
@@ -2043,12 +2090,66 @@ function transliterateArabic(ar, lang) {
       prev = ch;
       continue;
     }
+    // Leading hamza before a vowel (e.g. ءَامَنَ -> амана, ءَايَة -> айа)
+    if (ch === 'ء' && i === 0 && 'َُِ'.includes(next)) {
+      prev = ch;
+      continue;
+    }
+    // Alif/alif-wasla carrying damma or kasra (e.g. أُنزِلَ -> унзила)
+    if ((ch === 'أ' || ch === 'ٱ') && (next === 'ُ' || next === 'ِ')) {
+      prev = ch;
+      continue;
+    }
     // Skip redundant vowel mark right after hamza-bearing alif/waw/ya (e.g. أَ -> а, إِ -> и, أُ -> у)
     if ((ch === 'َ' && (prev === 'أ' || prev === 'ٱ' || prev === 'آ')) || (ch === 'ِ' && prev === 'إ') || (ch === 'ُ' && prev === 'ؤ')) {
       prev = ch;
       continue;
     }
     if ((ch === 'ا' && prev === 'َ') || (ch === 'و' && prev === 'ُ') || (ch === 'ي' && prev === 'ِ')) {
+      prev = ch;
+      continue;
+    }
+    // Dotless ya / alif maqsura
+    if (ch === 'ى') {
+      if (prev === 'ِ') {
+        prev = ch;
+        continue;
+      }
+      if (next === 'ْ' || next === 'ۡ') {
+        out += lang === 'ru' ? 'й' : 'y';
+        prev = ch;
+        continue;
+      }
+      if (prev === 'َ') {
+        prev = ch;
+        continue;
+      }
+      out += map['ى'];
+      prev = ch;
+      continue;
+    }
+    // Dagger alif
+    if (ch === 'ٰ') {
+      if (out.endsWith('а') || out.endsWith('ā')) {
+        prev = ch;
+        continue;
+      }
+      if (out.endsWith('a')) {
+        if (lang !== 'ru') out = out.slice(0, -1) + 'ā';
+        prev = ch;
+        continue;
+      }
+      out += map['ٰ'];
+      prev = ch;
+      continue;
+    }
+    // Ta marbuta
+    if (ch === 'ة') {
+      if (next && 'ًٌٍَُِ'.includes(next)) {
+        out += lang === 'ru' ? 'т' : 't';
+      } else if (prev !== 'َ') {
+        out += map['ة'];
+      }
       prev = ch;
       continue;
     }
@@ -2467,31 +2568,96 @@ function countUnlockedContextAyahs(state, data) {
   return count;
 }
 
+function softNormArabic(s) {
+  return String(s || '')
+    .replace(/([\u064B-\u0650])\u0651/g, '\u0651$1') // canonical shadda before vowel
+    .replace(/[\u06D6-\u06ED\u0640\u0652\u06E1\u0653\u0654\u0655\u06DF\u06E0]/g, '')
+    .replace(/[ٱأإآ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .trim();
+}
+
+let tokenIndexCache = null;
+let tokenIndexDataRef = null;
+function getTokenIndex(data) {
+  if (tokenIndexCache && tokenIndexDataRef === data) return tokenIndexCache;
+  const wfExact = new Map();
+  const wfSoft = new Map();
+  const wfPlain = new Map();
+  if (Array.isArray(data.wordforms)) {
+    for (const wf of data.wordforms) {
+      if (!wf || wf[2] < 0) continue;
+      const raw = String(wf[0] || '').replace(/[\u06D6-\u06DC\u06DE-\u06ED]/g, '').trim();
+      if (raw && !wfExact.has(raw)) wfExact.set(raw, wf[2]);
+      const sn = softNormArabic(wf[0]);
+      if (sn && !wfSoft.has(sn)) wfSoft.set(sn, wf[2]);
+      const pn = normalizeArabic(wf[0]);
+      if (pn && !wfPlain.has(pn)) wfPlain.set(pn, wf[2]);
+    }
+  }
+  const wSoft = new Map();
+  const wPlain = new Map();
+  data.words.forEach((w, idx) => {
+    const sn = softNormArabic(w[0]);
+    if (sn) {
+      if (!wSoft.has(sn)) wSoft.set(sn, idx);
+      const snNoCase = sn.replace(/[\u064B-\u0650]$/, '');
+      if (snNoCase && !wSoft.has(snNoCase)) wSoft.set(snNoCase, idx);
+    }
+    const pn = normalizeArabic(w[0]);
+    if (pn && !wPlain.has(pn)) wPlain.set(pn, idx);
+  });
+  tokenIndexDataRef = data;
+  tokenIndexCache = { wfExact, wfSoft, wfPlain, wSoft, wPlain };
+  return tokenIndexCache;
+}
+
+const VOCALIZED_PREFIXES = ['وَال', 'فَال', 'بِال', 'لِل', 'ال', 'وَ', 'فَ', 'بِ', 'لِ'];
+
+/**
+ * Resolve an Arabic ayah token to a verified word index in data.words.
+ * Prefers exact vocalized wordforms, then vocalized lemmas (keeping harakat to prevent
+ * collisions like بِسْمِ vs سَمّ or قُلْ vs قَلَّ or مَلِكِ vs مَلَك or جِنَّة vs جَنَّة).
+ */
+function resolveAyahTokenWordIdx(tok, data) {
+  if (!tok || !data) return undefined;
+  const { wfExact, wfSoft, wfPlain, wSoft, wPlain } = getTokenIndex(data);
+  const raw = String(tok).replace(/[\u06D6-\u06DC\u06DE-\u06ED]/g, '').trim();
+  if (raw && wfExact.has(raw)) return wfExact.get(raw);
+
+  const sn = softNormArabic(tok);
+  if (sn && wfSoft.has(sn)) return wfSoft.get(sn);
+
+  const snNoCase = sn.replace(/[\u064B-\u0650]$/, '');
+  if (sn && wSoft.has(sn)) return wSoft.get(sn);
+  if (snNoCase && wSoft.has(snNoCase)) return wSoft.get(snNoCase);
+
+  for (const p of VOCALIZED_PREFIXES) {
+    if (snNoCase.startsWith(p)) {
+      const rest = snNoCase.slice(p.length);
+      if (normalizeArabic(rest).length < 3) continue;
+      if (wSoft.has(rest)) return wSoft.get(rest);
+      const restNoLeadingShadda = rest.replace(/^(.)\u0651/, '$1');
+      if (wSoft.has(restNoLeadingShadda)) return wSoft.get(restNoLeadingShadda);
+    }
+  }
+
+  const pn = normalizeArabic(tok);
+  if (pn && wfPlain.has(pn)) return wfPlain.get(pn);
+  if (pn && wPlain.has(pn)) return wPlain.get(pn);
+  return undefined;
+}
+
 let surahWordIndexCache = null;
+let surahWordIndexDataRef = null;
 function getSurahWordStats(state, data) {
-  if (!surahWordIndexCache) {
-    const arMap = new Map();
-    data.words.forEach((w, idx) => {
-      const n = normalizeArabic(w[0]);
-      if (n && !arMap.has(n)) arMap.set(n, idx);
-    });
-    const lookupToken = (tok) => {
-      const n = normalizeArabic(tok);
-      if (!n) return undefined;
-      if (arMap.has(n)) return arMap.get(n);
-      for (const p of ['ال', 'وال', 'فال', 'بال', 'لل', 'و', 'ف', 'ب', 'ل']) {
-        if (n.startsWith(p) && n.length > p.length + 1) {
-          const stripped = n.slice(p.length);
-          if (arMap.has(stripped)) return arMap.get(stripped);
-        }
-      }
-      return undefined;
-    };
+  if (!surahWordIndexCache || surahWordIndexDataRef !== data) {
+    surahWordIndexDataRef = data;
     surahWordIndexCache = data.surahs.map((s) => {
       const wordSet = new Set();
       for (const a of s.ay || []) {
         for (const tok of String(a.ar || '').split(/\s+/)) {
-          const wi = lookupToken(tok);
+          const wi = resolveAyahTokenWordIdx(tok, data);
           if (wi !== undefined) wordSet.add(wi);
         }
       }
@@ -3021,13 +3187,13 @@ function renderAyahBlock(ref, data, state, opts = {}) {
           ${isPlaying ? Icons.pause(15) : Icons.play(15)}
           <span>${esc(playLabel)}</span>
         </button>
-        <button type="button" class="btn btn-secondary btn-sm ${isSlowPlaying || isSlowLoading ? 'audio-btn-active' : ''}" aria-pressed="${isSlowPlaying}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(slowId)}" data-audio-rate="0.75">
+        <button type="button" class="btn btn-secondary btn-sm ${isSlowPlaying || isSlowLoading ? 'audio-btn-active' : ''}" aria-pressed="${isSlowPlaying}" aria-label="${esc(t('slowSpeed', lang))}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(slowId)}" data-audio-rate="0.75">
           ${isSlowPlaying ? Icons.pause(14) : Icons.tempo(14)}
-          <span>${esc(t('slowSpeed', lang))}</span>
+          <span>0.75×</span>
         </button>
-        <a href="${esc(husaryUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="text-decoration:none;">
+        <a href="${esc(husaryUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="text-decoration:none;" aria-label="${esc(t('openAudioTab', lang))}">
           ${Icons.external(14)}
-          <span>${esc(t('openAudioTab', lang))}</span>
+          <span>MP3</span>
         </a>
       </div>
       ${audioError ? `<p class="small-note" style="margin-top:8px;color:var(--danger);">${esc(t('audioErrorHint', lang))}</p>` : ''}
@@ -3253,6 +3419,12 @@ function renderHomeView(data, state, uiState) {
       </div>
     ` : ''}
 
+    ${data.meta.previewSlice ? `
+      <div class="card-soft" style="margin-bottom:12px;border-color:var(--gold-border);">
+        <p class="small-note">${esc(t('previewBanner', lang))}</p>
+      </div>
+    ` : ''}
+
     <!-- LIVING GARDEN & PRIMARY CONTINUE HERO -->
     <section class="card rise" aria-label="${esc(t('continueBtn', lang))}">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
@@ -3303,7 +3475,7 @@ function renderHomeView(data, state, uiState) {
             <span class="small-note">${esc(t('coverageLabel', lang))}</span>
           </div>
           <p class="small-note" style="margin-top:2px;">
-            ${learnedCount.toLocaleString(loc)} / ${totalEntries.toLocaleString(loc)} · ${esc(t('levelLabel', lang))} ${currentLvl} · ${esc(t('daysOnPath', lang))}: <strong>${daysCount.toLocaleString(loc)}</strong>
+            ${learnedCount.toLocaleString(loc)} / ${totalEntries.toLocaleString(loc)} · ${esc(t('levelLabel', lang))} ${currentLvl} · <span style="white-space:nowrap;">${esc(t('daysOnPath', lang))}: <strong>${daysCount.toLocaleString(loc)}</strong></span>
           </p>
         </div>
       </div>
@@ -3435,7 +3607,7 @@ function renderHomeView(data, state, uiState) {
           </div>
           <div>
             <div class="sec-tile-title">${esc(t('quickRoots', lang))}</div>
-            <div class="sec-tile-sub">18 993</div>
+            <div class="sec-tile-sub">${(Array.isArray(data.wordforms) ? data.wordforms.length : 0).toLocaleString(loc)}</div>
           </div>
         </button>
 
@@ -3928,7 +4100,7 @@ function renderPracticeView(data, state, uiState) {
   const tab = uiState.practiceTab || 'srs';
 
   const tabsHtml = `
-    <div class="segmented" role="tablist">
+    <div class="segmented-grid-4" role="tablist">
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'srs'}" data-practice-tab="srs">${esc(t('quickSrs', lang))}</button>
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'dictation'}" data-practice-tab="dictation">${esc(t('quickDictation', lang))}</button>
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'context'}" data-practice-tab="context">${esc(t('quickContext', lang))}</button>
@@ -3945,8 +4117,9 @@ function renderPracticeView(data, state, uiState) {
 function renderSrsTab(data, state, uiState) {
   const lang = state.lang;
   const due = getDueWordIndices(state, 30);
-  const allLearned = getAllLearnedIndices(state);
-  const queue = uiState.srsQueue && uiState.srsQueue.length ? uiState.srsQueue : due;
+  const allLearned = getAllLearnedIndices(state).filter((wi) => !!data.words[wi]);
+  const rawQueue = uiState.srsQueue && uiState.srsQueue.length ? uiState.srsQueue : due;
+  const queue = rawQueue.filter((wi) => !!data.words[wi]);
   const pos = uiState.srsPos || 0;
   const reviewed = uiState.srsReviewed || 0;
 
@@ -4012,12 +4185,6 @@ function renderSrsTab(data, state, uiState) {
         <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">${Icons.volume(15)} <span>${esc(t('listenWord', lang))}</span></button>
         <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span></button>
       </div>
-
-      ${!revealed ? `
-        <button type="button" class="btn btn-outline btn-full" style="margin-top:10px;" data-srs-reveal="1">
-          ${esc(t('srsShowAnswer', lang))}
-        </button>
-      ` : ''}
 
       <!-- 3 CALM SRS BUTTONS, INTERVALS COMPLETELY HIDDEN -->
       <div class="srs-grid">
@@ -4422,6 +4589,7 @@ function renderPathView(data, state, uiState) {
 
 
 
+
 const RU_SHORT_LETTER_LABELS = {
   'أ': 'алиф', 'ب': 'ба', 'ت': 'та', 'ث': 'са мяг.', 'ج': 'джим',
   'ح': 'ха гор.', 'خ': 'ха хр.', 'د': 'даль', 'ذ': 'заль', 'ر': 'ра',
@@ -4436,7 +4604,7 @@ function renderLibraryView(data, state, uiState) {
   const tab = uiState.libraryTab || 'dict';
 
   const tabsHtml = `
-    <div class="segmented" role="tablist">
+    <div class="segmented-grid-3" role="tablist">
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'dict'}" data-library-tab="dict">${esc(t('libDict', lang))}</button>
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'alphabet'}" data-library-tab="alphabet">${esc(t('libAlphabet', lang))}</button>
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'surahs'}" data-library-tab="surahs">${esc(t('libSurahs', lang))}</button>
@@ -4462,11 +4630,12 @@ function renderDictionaryTab(data, state, uiState) {
   const normQ = normalizeArabic(query);
   const lowQ = query.toLowerCase();
 
+  const formsCount = Array.isArray(data.wordforms) ? data.wordforms.length : 0;
   const modeToggleHtml = `
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-      <button type="button" class="seg-btn" aria-pressed="${mode === 'lemmas'}" data-dict-view-mode="lemmas">${esc(t('dictModeLemmas', lang))}</button>
-      ${Array.isArray(data.wordforms) && data.wordforms.length > 0
-        ? `<button type="button" class="seg-btn" aria-pressed="${mode === 'forms'}" data-dict-view-mode="forms">${esc(t('dictModeForms', lang))}</button>`
+      <button type="button" class="seg-btn" aria-pressed="${mode === 'lemmas'}" data-dict-view-mode="lemmas">${esc(t('dictModeLemmas', lang, data.words.length))}</button>
+      ${formsCount > 0
+        ? `<button type="button" class="seg-btn" aria-pressed="${mode === 'forms'}" data-dict-view-mode="forms">${esc(t('dictModeForms', lang, formsCount))}</button>`
         : ''}
     </div>
   `;
@@ -4504,7 +4673,7 @@ function renderDictionaryTab(data, state, uiState) {
         <h2>${esc(t('libDict', lang))}</h2>
         <p class="small-note" style="margin-bottom:10px;">${esc(t('honestCountCompact', lang))}</p>
         ${modeToggleHtml}
-        <input type="search" class="input" data-dict-search="1" value="${esc(query)}" placeholder="${esc(t('dictFormsSearch', lang))}">
+        <input type="search" class="input" data-dict-search="1" value="${esc(query)}" placeholder="${esc(t('dictFormsSearch', lang, forms.length))}">
         <p class="small-note" style="margin-top:8px;">${matches.length.toLocaleString(loc)} / ${forms.length.toLocaleString(loc)}</p>
       </div>
 
@@ -4587,7 +4756,7 @@ function renderDictionaryTab(data, state, uiState) {
   }
 
   const levelOptions = [
-    `<option value="0" ${levelFilter === 0 ? 'selected' : ''}>${esc(t('allLevels', lang))}</option>`,
+    `<option value="0" ${levelFilter === 0 ? 'selected' : ''}>${esc(t('allLevels', lang, totalLevels))}</option>`,
     ...Array.from({ length: totalLevels }, (_, k) => {
       const n = k + 1;
       return `<option value="${n}" ${levelFilter === n ? 'selected' : ''}>${esc(t('levelLabel', lang))} ${n}</option>`;
@@ -4762,26 +4931,6 @@ function renderSurahsTab(data, state, uiState) {
   const selIdx = Number.isInteger(uiState.surahIdx) ? uiState.surahIdx : 0;
   const surah = data.surahs[selIdx] || data.surahs[0];
 
-  // Build normalized Arabic -> wordIdx map with al- & proclitic matching
-  const arLookup = new Map();
-  data.words.forEach((w, idx) => {
-    const n = normalizeArabic(wordAr(w));
-    if (n && !arLookup.has(n)) arLookup.set(n, idx);
-  });
-
-  function resolveToken(tok) {
-    const n = normalizeArabic(tok);
-    if (!n) return undefined;
-    if (arLookup.has(n)) return arLookup.get(n);
-    if (n.startsWith('ال') && n.length > 3 && arLookup.has(n.slice(2))) return arLookup.get(n.slice(2));
-    if (/^[وفبل]/.test(n) && n.length > 2) {
-      const rest = n.slice(1);
-      if (arLookup.has(rest)) return arLookup.get(rest);
-      if (rest.startsWith('ال') && rest.length > 3 && arLookup.has(rest.slice(2))) return arLookup.get(rest.slice(2));
-    }
-    return undefined;
-  }
-
   return `
     <div class="card" style="margin-bottom:12px;">
       <h2>${esc(t('surahsTitle', lang))}</h2>
@@ -4801,7 +4950,7 @@ function renderSurahsTab(data, state, uiState) {
         const matchedWordIndices = [];
         const seen = new Set();
         for (const tok of a.ar.split(/\s+/)) {
-          const wi = resolveToken(tok);
+          const wi = resolveAyahTokenWordIdx(tok, data);
           if (wi !== undefined && !seen.has(wi)) {
             seen.add(wi);
             matchedWordIndices.push(wi);
@@ -4837,13 +4986,17 @@ function renderTajwidTab(data, state, uiState) {
       </div>
       <p class="small-note" style="margin-bottom:12px;">${esc(t('tajwidSub', lang))}</p>
 
-      <div class="segmented" style="margin-bottom:0;">
-        ${data.tajwid
-          .map((item, idx) => {
-            const done = state.tajDone.includes(idx);
-            return `<button type="button" class="seg-btn" aria-pressed="${idx === openIdx}" data-select-tajwid="${idx}">${idx + 1}. ${esc(item.title[li])}${done ? ' ✓' : ''}</button>`;
-          })
-          .join('')}
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="btn btn-secondary btn-sm" data-select-tajwid="${Math.max(0, openIdx - 1)}" ${openIdx <= 0 ? 'disabled' : ''} aria-label="${esc(t('prevStep', lang))}">${Icons.arrowLeft(16)}</button>
+        <select class="input" data-select-tajwid-select="1" style="flex:1;min-width:0;min-height:42px;padding:8px 12px;font-size:14px;" aria-label="${esc(t('tajwidTitle', lang))}">
+          ${data.tajwid
+            .map((item, idx) => {
+              const done = state.tajDone.includes(idx);
+              return `<option value="${idx}" ${idx === openIdx ? 'selected' : ''}>${idx + 1}. ${esc(item.title[li])}${done ? ' ✓' : ''}</option>`;
+            })
+            .join('')}
+        </select>
+        <button type="button" class="btn btn-secondary btn-sm" data-select-tajwid="${Math.min(data.tajwid.length - 1, openIdx + 1)}" ${openIdx >= data.tajwid.length - 1 ? 'disabled' : ''} aria-label="${esc(t('nextStep', lang))}">${Icons.arrowRight(16)}</button>
       </div>
     </div>
 
@@ -5079,7 +5232,7 @@ function renderSettingsView(data, state, uiState) {
       <div style="margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
         <span style="font-size:15px;font-weight:600;">${esc(t('translitLabel', lang))}</span>
         <button type="button" class="seg-btn" aria-pressed="${state.showTranslit}" data-toggle-translit="1">
-          ${state.showTranslit ? 'ON' : 'OFF'}
+          ${esc(state.showTranslit ? t('onLabel', lang) : t('offLabel', lang))}
         </button>
       </div>
     </div>
@@ -5880,6 +6033,9 @@ function bootApp(data) {
     if (el.hasAttribute('data-dict-level')) {
       uiState.dictLevel = Number(el.value) || 0;
       uiState.dictLimit = 40;
+      render();
+    } else if (el.hasAttribute('data-select-tajwid-select')) {
+      uiState.tajwidIdx = Number(el.value) || 0;
       render();
     } else if (el.hasAttribute('data-import-backup')) {
       const file = el.files?.[0];

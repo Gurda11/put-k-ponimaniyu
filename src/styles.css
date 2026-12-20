@@ -892,10 +892,30 @@ h3, .h3 {
   margin-bottom: 12px;
 }
 
+.segmented-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 480px) {
+  .segmented-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.segmented-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
 .seg-btn {
   flex: 1 1 auto;
   min-height: 38px;
-  padding: 7px 12px;
+  padding: 7px 10px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -920,14 +940,16 @@ h3, .h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   margin-top: 12px;
 }
 
 .audio-bar .btn-sm {
   min-height: 36px;
-  padding: 6px 12px;
-  font-size: 13px;
+  min-width: 0;
+  padding: 6px 9px;
+  gap: 5px;
+  font-size: 12px;
   white-space: nowrap;
 }
 
@@ -1278,13 +1300,13 @@ select.input option {
   justify-content: center;
   gap: 2px;
   min-height: 50px;
-  padding: 6px 2px;
+  padding: 5px 2px;
   border: none;
-  border-radius: var(--radius-pill);
+  border-radius: 16px;
   background: transparent;
   color: var(--ink-secondary);
   font-family: var(--font-ui);
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 800;
   cursor: pointer;
   transition: color 0.16s ease, background-color 0.16s ease;

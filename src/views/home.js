@@ -87,6 +87,12 @@ export function renderHomeView(data, state, uiState) {
       </div>
     ` : ''}
 
+    ${data.meta.previewSlice ? `
+      <div class="card-soft" style="margin-bottom:12px;border-color:var(--gold-border);">
+        <p class="small-note">${esc(t('previewBanner', lang))}</p>
+      </div>
+    ` : ''}
+
     <!-- LIVING GARDEN & PRIMARY CONTINUE HERO -->
     <section class="card rise" aria-label="${esc(t('continueBtn', lang))}">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
@@ -137,7 +143,7 @@ export function renderHomeView(data, state, uiState) {
             <span class="small-note">${esc(t('coverageLabel', lang))}</span>
           </div>
           <p class="small-note" style="margin-top:2px;">
-            ${learnedCount.toLocaleString(loc)} / ${totalEntries.toLocaleString(loc)} · ${esc(t('levelLabel', lang))} ${currentLvl} · ${esc(t('daysOnPath', lang))}: <strong>${daysCount.toLocaleString(loc)}</strong>
+            ${learnedCount.toLocaleString(loc)} / ${totalEntries.toLocaleString(loc)} · ${esc(t('levelLabel', lang))} ${currentLvl} · <span style="white-space:nowrap;">${esc(t('daysOnPath', lang))}: <strong>${daysCount.toLocaleString(loc)}</strong></span>
           </p>
         </div>
       </div>
@@ -269,7 +275,7 @@ export function renderHomeView(data, state, uiState) {
           </div>
           <div>
             <div class="sec-tile-title">${esc(t('quickRoots', lang))}</div>
-            <div class="sec-tile-sub">18 993</div>
+            <div class="sec-tile-sub">${(Array.isArray(data.wordforms) ? data.wordforms.length : 0).toLocaleString(loc)}</div>
           </div>
         </button>
 

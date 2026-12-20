@@ -97,7 +97,7 @@ export function renderPracticeView(data, state, uiState) {
   const tab = uiState.practiceTab || 'srs';
 
   const tabsHtml = `
-    <div class="segmented" role="tablist">
+    <div class="segmented-grid-4" role="tablist">
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'srs'}" data-practice-tab="srs">${esc(t('quickSrs', lang))}</button>
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'dictation'}" data-practice-tab="dictation">${esc(t('quickDictation', lang))}</button>
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'context'}" data-practice-tab="context">${esc(t('quickContext', lang))}</button>
@@ -114,8 +114,9 @@ export function renderPracticeView(data, state, uiState) {
 function renderSrsTab(data, state, uiState) {
   const lang = state.lang;
   const due = getDueWordIndices(state, 30);
-  const allLearned = getAllLearnedIndices(state);
-  const queue = uiState.srsQueue && uiState.srsQueue.length ? uiState.srsQueue : due;
+  const allLearned = getAllLearnedIndices(state).filter((wi) => !!data.words[wi]);
+  const rawQueue = uiState.srsQueue && uiState.srsQueue.length ? uiState.srsQueue : due;
+  const queue = rawQueue.filter((wi) => !!data.words[wi]);
   const pos = uiState.srsPos || 0;
   const reviewed = uiState.srsReviewed || 0;
 
@@ -181,12 +182,6 @@ function renderSrsTab(data, state, uiState) {
         <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">${Icons.volume(15)} <span>${esc(t('listenWord', lang))}</span></button>
         <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span></button>
       </div>
-
-      ${!revealed ? `
-        <button type="button" class="btn btn-outline btn-full" style="margin-top:10px;" data-srs-reveal="1">
-          ${esc(t('srsShowAnswer', lang))}
-        </button>
-      ` : ''}
 
       <!-- 3 CALM SRS BUTTONS, INTERVALS COMPLETELY HIDDEN -->
       <div class="srs-grid">

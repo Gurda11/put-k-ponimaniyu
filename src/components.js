@@ -166,13 +166,13 @@ export function renderAyahBlock(ref, data, state, opts = {}) {
           ${isPlaying ? Icons.pause(15) : Icons.play(15)}
           <span>${esc(playLabel)}</span>
         </button>
-        <button type="button" class="btn btn-secondary btn-sm ${isSlowPlaying || isSlowLoading ? 'audio-btn-active' : ''}" aria-pressed="${isSlowPlaying}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(slowId)}" data-audio-rate="0.75">
+        <button type="button" class="btn btn-secondary btn-sm ${isSlowPlaying || isSlowLoading ? 'audio-btn-active' : ''}" aria-pressed="${isSlowPlaying}" aria-label="${esc(t('slowSpeed', lang))}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(slowId)}" data-audio-rate="0.75">
           ${isSlowPlaying ? Icons.pause(14) : Icons.tempo(14)}
-          <span>${esc(t('slowSpeed', lang))}</span>
+          <span>0.75×</span>
         </button>
-        <a href="${esc(husaryUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="text-decoration:none;">
+        <a href="${esc(husaryUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="text-decoration:none;" aria-label="${esc(t('openAudioTab', lang))}">
           ${Icons.external(14)}
-          <span>${esc(t('openAudioTab', lang))}</span>
+          <span>MP3</span>
         </a>
       </div>
       ${audioError ? `<p class="small-note" style="margin-top:8px;color:var(--danger);">${esc(t('audioErrorHint', lang))}</p>` : ''}

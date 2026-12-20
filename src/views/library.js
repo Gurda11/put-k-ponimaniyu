@@ -22,6 +22,7 @@ import {
   renderAyahBlock,
 } from '../components.js';
 import { getAudioState } from '../audio.js';
+import { resolveAyahTokenWordIdx } from '../algorithms.js';
 
 const RU_SHORT_LETTER_LABELS = {
   'أ': 'алиф', 'ب': 'ба', 'ت': 'та', 'ث': 'са мяг.', 'ج': 'джим',
@@ -37,7 +38,7 @@ export function renderLibraryView(data, state, uiState) {
   const tab = uiState.libraryTab || 'dict';
 
   const tabsHtml = `
-    <div class="segmented" role="tablist">
+    <div class="segmented-grid-3" role="tablist">
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'dict'}" data-library-tab="dict">${esc(t('libDict', lang))}</button>
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'alphabet'}" data-library-tab="alphabet">${esc(t('libAlphabet', lang))}</button>
       <button type="button" class="seg-btn" role="tab" aria-selected="${tab === 'surahs'}" data-library-tab="surahs">${esc(t('libSurahs', lang))}</button>
@@ -63,11 +64,12 @@ function renderDictionaryTab(data, state, uiState) {
   const normQ = normalizeArabic(query);
   const lowQ = query.toLowerCase();
 
+  const formsCount = Array.isArray(data.wordforms) ? data.wordforms.length : 0;
   const modeToggleHtml = `
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-      <button type="button" class="seg-btn" aria-pressed="${mode === 'lemmas'}" data-dict-view-mode="lemmas">${esc(t('dictModeLemmas', lang))}</button>
-      ${Array.isArray(data.wordforms) && data.wordforms.length > 0
-        ? `<button type="button" class="seg-btn" aria-pressed="${mode === 'forms'}" data-dict-view-mode="forms">${esc(t('dictModeForms', lang))}</button>`
+      <button type="button" class="seg-btn" aria-pressed="${mode === 'lemmas'}" data-dict-view-mode="lemmas">${esc(t('dictModeLemmas', lang, data.words.length))}</button>
+      ${formsCount > 0
+        ? `<button type="button" class="seg-btn" aria-pressed="${mode === 'forms'}" data-dict-view-mode="forms">${esc(t('dictModeForms', lang, formsCount))}</button>`
         : ''}
     </div>
   `;
@@ -105,7 +107,7 @@ function renderDictionaryTab(data, state, uiState) {
         <h2>${esc(t('libDict', lang))}</h2>
         <p class="small-note" style="margin-bottom:10px;">${esc(t('honestCountCompact', lang))}</p>
         ${modeToggleHtml}
-        <input type="search" class="input" data-dict-search="1" value="${esc(query)}" placeholder="${esc(t('dictFormsSearch', lang))}">
+        <input type="search" class="input" data-dict-search="1" value="${esc(query)}" placeholder="${esc(t('dictFormsSearch', lang, forms.length))}">
         <p class="small-note" style="margin-top:8px;">${matches.length.toLocaleString(loc)} / ${forms.length.toLocaleString(loc)}</p>
       </div>
 
@@ -188,7 +190,7 @@ function renderDictionaryTab(data, state, uiState) {
   }
 
   const levelOptions = [
-    `<option value="0" ${levelFilter === 0 ? 'selected' : ''}>${esc(t('allLevels', lang))}</option>`,
+    `<option value="0" ${levelFilter === 0 ? 'selected' : ''}>${esc(t('allLevels', lang, totalLevels))}</option>`,
     ...Array.from({ length: totalLevels }, (_, k) => {
       const n = k + 1;
       return `<option value="${n}" ${levelFilter === n ? 'selected' : ''}>${esc(t('levelLabel', lang))} ${n}</option>`;
@@ -363,26 +365,6 @@ function renderSurahsTab(data, state, uiState) {
   const selIdx = Number.isInteger(uiState.surahIdx) ? uiState.surahIdx : 0;
   const surah = data.surahs[selIdx] || data.surahs[0];
 
-  // Build normalized Arabic -> wordIdx map with al- & proclitic matching
-  const arLookup = new Map();
-  data.words.forEach((w, idx) => {
-    const n = normalizeArabic(wordAr(w));
-    if (n && !arLookup.has(n)) arLookup.set(n, idx);
-  });
-
-  function resolveToken(tok) {
-    const n = normalizeArabic(tok);
-    if (!n) return undefined;
-    if (arLookup.has(n)) return arLookup.get(n);
-    if (n.startsWith('ال') && n.length > 3 && arLookup.has(n.slice(2))) return arLookup.get(n.slice(2));
-    if (/^[وفبل]/.test(n) && n.length > 2) {
-      const rest = n.slice(1);
-      if (arLookup.has(rest)) return arLookup.get(rest);
-      if (rest.startsWith('ال') && rest.length > 3 && arLookup.has(rest.slice(2))) return arLookup.get(rest.slice(2));
-    }
-    return undefined;
-  }
-
   return `
     <div class="card" style="margin-bottom:12px;">
       <h2>${esc(t('surahsTitle', lang))}</h2>
@@ -402,7 +384,7 @@ function renderSurahsTab(data, state, uiState) {
         const matchedWordIndices = [];
         const seen = new Set();
         for (const tok of a.ar.split(/\s+/)) {
-          const wi = resolveToken(tok);
+          const wi = resolveAyahTokenWordIdx(tok, data);
           if (wi !== undefined && !seen.has(wi)) {
             seen.add(wi);
             matchedWordIndices.push(wi);
@@ -438,13 +420,17 @@ function renderTajwidTab(data, state, uiState) {
       </div>
       <p class="small-note" style="margin-bottom:12px;">${esc(t('tajwidSub', lang))}</p>
 
-      <div class="segmented" style="margin-bottom:0;">
-        ${data.tajwid
-          .map((item, idx) => {
-            const done = state.tajDone.includes(idx);
-            return `<button type="button" class="seg-btn" aria-pressed="${idx === openIdx}" data-select-tajwid="${idx}">${idx + 1}. ${esc(item.title[li])}${done ? ' ✓' : ''}</button>`;
-          })
-          .join('')}
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="btn btn-secondary btn-sm" data-select-tajwid="${Math.max(0, openIdx - 1)}" ${openIdx <= 0 ? 'disabled' : ''} aria-label="${esc(t('prevStep', lang))}">${Icons.arrowLeft(16)}</button>
+        <select class="input" data-select-tajwid-select="1" style="flex:1;min-width:0;min-height:42px;padding:8px 12px;font-size:14px;" aria-label="${esc(t('tajwidTitle', lang))}">
+          ${data.tajwid
+            .map((item, idx) => {
+              const done = state.tajDone.includes(idx);
+              return `<option value="${idx}" ${idx === openIdx ? 'selected' : ''}>${idx + 1}. ${esc(item.title[li])}${done ? ' ✓' : ''}</option>`;
+            })
+            .join('')}
+        </select>
+        <button type="button" class="btn btn-secondary btn-sm" data-select-tajwid="${Math.min(data.tajwid.length - 1, openIdx + 1)}" ${openIdx >= data.tajwid.length - 1 ? 'disabled' : ''} aria-label="${esc(t('nextStep', lang))}">${Icons.arrowRight(16)}</button>
       </div>
     </div>
 
