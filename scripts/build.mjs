@@ -36,6 +36,7 @@ const moduleOrder = [
   'i18n.js',
   'storage.js',
   'srs.js',
+  'algorithms.js',
   'audio.js',
   'components.js',
   'views/home.js',

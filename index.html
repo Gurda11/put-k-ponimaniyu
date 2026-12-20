@@ -13,27 +13,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --bg: #FAF7F0;
-  --surface: #FFFFFF;
-  --surface-soft: #F3EDE0;
-  --surface-elevated: rgba(255, 255, 255, 0.88);
+  /* Living Emerald Sanctuary (Day default — inspired by emerald arch + #FAF7F0 parchment + #14532D + #A67C2E) */
+  --bg: #0D3522;
+  --bg-deep: #092518;
+  --surface: rgba(14, 52, 35, 0.86);
+  --surface-solid: #113C29;
+  --surface-soft: rgba(250, 247, 240, 0.08);
+  --surface-elevated: rgba(10, 38, 26, 0.90);
+  --parchment: #FAF7F0;
+  --parchment-soft: #F3EDE0;
+  --parchment-ink: #16221C;
+  --parchment-sec: #46544D;
+  --parchment-border: rgba(166, 124, 46, 0.34);
+
   --emerald: #14532D;
-  --emerald-deep: #0E3D21;
-  --emerald-soft: rgba(20, 83, 45, 0.08);
-  --emerald-border: rgba(20, 83, 45, 0.18);
+  --emerald-bright: #1D7545;
+  --emerald-soft: rgba(20, 83, 45, 0.14);
+  --emerald-border: rgba(212, 175, 106, 0.38);
+
   --gold: #A67C2E;
-  --gold-soft: rgba(166, 124, 46, 0.14);
-  --gold-border: rgba(166, 124, 46, 0.34);
-  --ink: #16221C;
-  --ink-secondary: #46544D;
-  --ink-muted: #55635C;
+  --gold-fill: #D4AF6A;
+  --gold-fill-hover: #DFBE7E;
+  --gold-soft: rgba(212, 175, 106, 0.18);
+  --gold-border: rgba(212, 175, 106, 0.48);
+
+  --ink: #FAF7F0;
+  --ink-secondary: #D4E3DA;
+  --ink-muted: #B9CEC2;
+  --on-gold: #14201F;
   --on-emerald: #FAF7F0;
   --on-emerald-muted: #D8E6DC;
-  --border: rgba(22, 34, 28, 0.10);
-  --shadow-sm: 0 1px 3px rgba(20, 83, 45, 0.06), 0 6px 18px rgba(20, 83, 45, 0.04);
-  --shadow-md: 0 4px 16px rgba(20, 83, 45, 0.08), 0 12px 32px rgba(20, 83, 45, 0.06);
-  --danger: #9B2C2C;
-  --danger-soft: rgba(155, 44, 44, 0.08);
+  --border: rgba(212, 175, 106, 0.32);
+
+  --shadow-sm: 0 6px 20px rgba(4, 18, 12, 0.22);
+  --shadow-md: 0 12px 34px rgba(4, 18, 12, 0.34);
+  --danger: #F2A3A3;
+  --danger-soft: rgba(242, 163, 163, 0.15);
   --radius-xl: 24px;
   --radius-lg: 18px;
   --radius-md: 14px;
@@ -43,27 +58,23 @@
 }
 
 [data-theme="night"] {
-  --bg: #0B1714;
-  --surface: #122620;
-  --surface-soft: #173028;
-  --surface-elevated: rgba(18, 38, 32, 0.90);
-  --emerald: #1B6B3A;
-  --emerald-deep: #14532D;
-  --emerald-soft: rgba(27, 107, 58, 0.22);
-  --emerald-border: rgba(184, 214, 196, 0.22);
-  --gold: #C8A15A;
-  --gold-soft: rgba(200, 161, 90, 0.16);
-  --gold-border: rgba(200, 161, 90, 0.36);
-  --ink: #F4EFE4;
-  --ink-secondary: #C4D2C9;
-  --ink-muted: #AABBB1;
-  --on-emerald: #FAF7F0;
-  --on-emerald-muted: #DCE8E0;
-  --border: rgba(244, 239, 228, 0.12);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.26);
-  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.36);
-  --danger: #F29B9B;
-  --danger-soft: rgba(242, 155, 155, 0.14);
+  --bg: #08130F;
+  --bg-deep: #050D0A;
+  --surface: rgba(14, 30, 24, 0.90);
+  --surface-solid: #10241D;
+  --surface-soft: rgba(250, 247, 240, 0.06);
+  --surface-elevated: rgba(11, 23, 19, 0.93);
+  --parchment: #FAF7F0;
+  --parchment-soft: #F3EDE0;
+  --parchment-ink: #16221C;
+  --parchment-sec: #46544D;
+  --emerald: #196439;
+  --emerald-bright: #258350;
+  --gold: #A67C2E;
+  --gold-fill: #CCA660;
+  --gold-fill-hover: #D9B674;
+  --gold-border: rgba(204, 166, 96, 0.40);
+  --border: rgba(204, 166, 96, 0.24);
 }
 
 *, *::before, *::after {
@@ -90,13 +101,14 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle serene arch watermark */
+/* Living emerald arch backdrop */
 .app-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background: var(--bg);
 }
 
 .app-backdrop img {
@@ -104,13 +116,24 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  opacity: 0.06;
-  filter: saturate(0.7);
+  opacity: 0.58;
+  transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
 [data-theme="night"] .app-backdrop img {
-  opacity: 0.18;
-  filter: brightness(0.65);
+  opacity: 0.22;
+  filter: brightness(0.55);
+}
+
+.app-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 30, 20, 0.26) 0%, rgba(8, 30, 20, 0.42) 45%, rgba(6, 22, 15, 0.78) 100%);
+}
+
+[data-theme="night"] .app-backdrop::after {
+  background: linear-gradient(180deg, rgba(8, 19, 15, 0.50) 0%, rgba(8, 19, 15, 0.76) 55%, rgba(5, 13, 10, 0.94) 100%);
 }
 
 .app-shell {
@@ -121,31 +144,36 @@ body {
   flex-direction: column;
 }
 
-/* Top bar */
+/* Floating Pill Topbar */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 30;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
-  background: var(--surface-elevated);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-  border-bottom: 1px solid var(--border);
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 6px;
+  background: transparent;
 }
 
 .topbar-inner {
-  max-width: 540px;
+  max-width: 520px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  background: var(--surface-elevated);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid var(--gold-border);
+  border-radius: var(--radius-pill);
+  padding: 5px 7px 5px 6px;
+  min-height: 56px;
+  box-shadow: var(--shadow-sm);
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   min-width: 0;
   border: none;
   background: transparent;
@@ -156,8 +184,8 @@ body {
 }
 
 .brand-emblem {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
@@ -165,27 +193,42 @@ body {
   background: var(--emerald);
 }
 
-.brand-title {
-  font-size: 15px;
+.brand-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-kicker {
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  line-height: 1.2;
+}
+
+.brand-title {
+  font-size: 13.5px;
+  font-weight: 800;
   color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  line-height: 1.25;
 }
 
 .topbar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-shrink: 0;
 }
 
 .lang-group {
   display: inline-flex;
-  background: var(--surface-soft);
-  border: 1px solid var(--border);
+  background: rgba(250, 247, 240, 0.08);
+  border: 1px solid var(--gold-border);
   border-radius: var(--radius-pill);
   padding: 2px;
 }
@@ -196,28 +239,28 @@ body {
   color: var(--ink-secondary);
   font-family: var(--font-ui);
   font-size: 12px;
-  font-weight: 700;
-  min-width: 32px;
-  height: 32px;
+  font-weight: 800;
+  min-width: 31px;
+  height: 31px;
   border-radius: var(--radius-pill);
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 .lang-btn[aria-pressed="true"] {
-  background: var(--emerald);
-  color: var(--on-emerald);
+  background: var(--gold-fill);
+  color: var(--on-gold);
 }
 
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 37px;
+  height: 37px;
   border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--surface-soft);
+  border: 1px solid var(--gold-border);
+  background: rgba(250, 247, 240, 0.08);
   color: var(--ink);
   cursor: pointer;
   flex-shrink: 0;
@@ -225,16 +268,41 @@ body {
 }
 
 .icon-btn:active {
-  transform: scale(0.95);
+  transform: scale(0.94);
 }
 
-/* Main content */
+/* Main Content */
 .main-content {
   width: 100%;
-  max-width: 540px;
+  max-width: 520px;
   margin: 0 auto;
-  padding: 18px 16px calc(104px + env(safe-area-inset-bottom, 0px));
+  padding: 12px 14px calc(108px + env(safe-area-inset-bottom, 0px));
   flex: 1;
+}
+
+/* Animations */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+.rise {
+  animation: riseIn 0.32s ease both;
+}
+
+.plant-sway {
+  display: inline-flex;
+  transform-origin: bottom center;
+  animation: gentleSway 4.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .plant-sway { animation: none !important; }
 }
 
 /* Typography & Strict RTL Arabic */
@@ -247,49 +315,43 @@ body {
   overflow-wrap: anywhere;
 }
 
-.ar-hero {
-  font-size: clamp(36px, 9vw, 48px);
-  line-height: 1.85;
-  text-align: center;
-}
-
 .ar-ayah {
   font-size: clamp(24px, 6.2vw, 31px);
   line-height: 2.15;
-  text-align: right;
+  text-align: center;
 }
 
 .ar-word-lg {
-  font-size: clamp(42px, 11vw, 54px);
+  font-size: clamp(44px, 11.5vw, 56px);
   line-height: 1.7;
   text-align: center;
 }
 
 .ar-word-md {
   font-size: 28px;
-  line-height: 1.75;
+  line-height: 1.7;
+}
+
+.greeting-block {
+  text-align: center;
+  margin: 6px 0 10px;
 }
 
 .greeting-ar {
-  font-size: 28px;
+  font-size: 32px;
   line-height: 1.5;
   margin: 0;
-  text-align: right;
-  color: var(--emerald);
-}
-
-[data-theme="night"] .greeting-ar {
-  color: #D8E6DC;
+  text-align: center;
+  color: #FAF7F0;
 }
 
 .ar-highlight {
   display: inline-block;
-  padding: 0 8px;
+  padding: 0 9px;
   margin: 0 2px;
   border-radius: 10px;
-  background: var(--gold-soft);
-  border-bottom: 2px solid var(--gold);
-  color: var(--ink);
+  background: var(--gold-fill);
+  color: var(--on-gold);
 }
 
 .ar-blank {
@@ -298,97 +360,171 @@ body {
   padding: 0 10px;
   margin: 0 4px;
   border-radius: 10px;
-  background: var(--emerald-soft);
-  border-bottom: 2.5px dashed var(--emerald);
+  background: var(--gold-soft);
+  border-bottom: 2.5px dashed var(--gold-fill);
   text-align: center;
-  color: var(--emerald);
+  color: var(--ink);
 }
 
-[data-theme="night"] .ar-blank {
-  color: var(--on-emerald);
-  border-bottom-color: var(--gold);
+/* Minimal geometric diamond divider (no fake ornaments) */
+.diamond-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 12px 0 14px;
+  color: var(--gold-fill);
 }
 
-/* Hairline divider (clean architectural gold line — no fake ornaments) */
+.diamond-divider::before,
+.diamond-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-border));
+}
+
+.diamond-divider::after {
+  background: linear-gradient(90deg, var(--gold-border), transparent);
+}
+
 .hairline {
   height: 1px;
   width: 100%;
   background: linear-gradient(90deg, transparent 0%, var(--gold-border) 22%, var(--gold-border) 78%, transparent 100%);
-  margin: 18px 0;
+  margin: 16px 0;
 }
 
-/* Cards */
+/* Frosted Emerald Glass Cards */
 .card {
   background: var(--surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 20px;
+  padding: 18px;
   box-shadow: var(--shadow-sm);
 }
 
 .card + .card {
-  margin-top: 14px;
-}
-
-.card-hero {
-  background: linear-gradient(155deg, #14532D 0%, #0D3B20 100%);
-  color: var(--on-emerald);
-  border: 1px solid var(--gold-border);
-  border-radius: var(--radius-xl);
-  padding: 24px 20px;
-  box-shadow: var(--shadow-md);
-  position: relative;
-  overflow: hidden;
-}
-
-[data-theme="night"] .card-hero {
-  background: linear-gradient(155deg, #17492C 0%, #0E2B1C 100%);
-}
-
-.card-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  border-radius: inherit;
-  box-shadow: inset 0 1px 0 rgba(250, 247, 240, 0.14);
+  margin-top: 12px;
 }
 
 .card-soft {
   background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 16px;
+  padding: 14px;
+}
+
+/* Warm Sand Parchment Card (#FAF7F0) for Word of the Day, Lesson Cards & Sheets */
+.card-parchment {
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  border: 1.5px solid var(--gold-border);
+  border-radius: var(--radius-xl);
+  padding: 20px 18px;
+  box-shadow: var(--shadow-md);
+}
+
+.card-parchment .muted,
+.card-parchment .small-note,
+.card-parchment .eyebrow {
+  color: var(--parchment-sec);
+}
+
+.card-parchment .card-soft {
+  background: var(--parchment-soft);
+  border-color: var(--parchment-border);
+  color: var(--parchment-ink);
+}
+
+.card-parchment .chip {
+  background: var(--parchment-soft);
+  color: var(--parchment-ink);
+  border-color: var(--parchment-border);
+}
+
+.card-parchment .chip-emerald {
+  background: rgba(20, 83, 45, 0.10);
+  color: #14532D;
+  border-color: rgba(20, 83, 45, 0.24);
+}
+
+.card-parchment .btn-secondary {
+  background: var(--parchment-soft);
+  color: var(--parchment-ink);
+  border-color: var(--parchment-border);
+}
+
+.card-parchment .btn-outline {
+  color: var(--parchment-ink);
+  border-color: var(--gold);
+}
+
+.card-parchment .option-btn {
+  background: var(--parchment-soft);
+  color: var(--parchment-ink);
+  border-color: var(--parchment-border);
+}
+
+.card-parchment .option-btn.is-correct {
+  background: rgba(20, 83, 45, 0.14);
+  border-color: #14532D;
+}
+
+.card-parchment .option-btn.is-wrong {
+  background: rgba(155, 44, 44, 0.10);
+  border-color: #9B2C2C;
+}
+
+/* Root Letter Tiles (like IMG_4175) */
+.root-tiles {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  direction: rtl;
+}
+
+.root-tile {
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 36px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--parchment-soft);
+  border: 1.5px solid var(--gold-border);
+  font-family: var(--font-ar);
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--parchment-ink);
 }
 
 /* Headings & labels (NEVER gold on small text!) */
 .eyebrow {
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.07em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-secondary);
   margin: 0 0 6px;
 }
 
-.card-hero .eyebrow {
-  color: var(--on-emerald-muted);
-}
-
 h1, .h1 {
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.25;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 h2, .h2 {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: -0.015em;
   line-height: 1.3;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
 h3, .h3 {
@@ -402,10 +538,6 @@ h3, .h3 {
   color: var(--ink-secondary);
   font-size: 14px;
   margin: 0;
-}
-
-.card-hero .muted {
-  color: var(--on-emerald-muted);
 }
 
 .small-note {
@@ -426,51 +558,39 @@ h3, .h3 {
   border-radius: var(--radius-pill);
   font-family: var(--font-ui);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.3;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: 1.5px solid transparent;
   text-decoration: none;
   transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
 }
 
-.btn:active:not(:disabled) {
-  transform: scale(0.98);
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.46; cursor: not-allowed; }
+
+.btn-primary,
+.btn-gold {
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  box-shadow: 0 6px 18px rgba(4, 18, 12, 0.24);
 }
 
-.btn:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
+.btn-primary:hover:not(:disabled),
+.btn-gold:hover:not(:disabled) {
+  background: var(--gold-fill-hover);
 }
 
-.btn-primary {
+.btn-emerald {
   background: var(--emerald);
   color: var(--on-emerald);
-  box-shadow: 0 4px 14px rgba(20, 83, 45, 0.22);
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--emerald-deep);
-}
-
-.btn-hero {
-  background: #FAF7F0;
-  color: #14532D;
-  width: 100%;
-  min-height: 54px;
-  font-size: 16px;
-  font-weight: 800;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
-}
-
-.btn-hero:hover:not(:disabled) {
-  background: #FFFFFF;
+  border-color: var(--gold-border);
 }
 
 .btn-secondary {
-  background: var(--surface-soft);
+  background: rgba(250, 247, 240, 0.10);
   color: var(--ink);
-  border-color: var(--border);
+  border-color: var(--gold-border);
 }
 
 .btn-outline {
@@ -479,36 +599,24 @@ h3, .h3 {
   border-color: var(--gold-border);
 }
 
-.card-hero .btn-outline {
-  color: var(--on-emerald);
-  border-color: rgba(250, 247, 240, 0.35);
-}
-
 .btn-ghost {
   background: transparent;
   color: var(--ink-secondary);
-  min-height: 40px;
-  padding: 8px 12px;
-  font-size: 14px;
+  min-height: 38px;
+  padding: 6px 12px;
+  font-size: 13px;
 }
 
 .btn-danger {
   background: var(--danger-soft);
   color: var(--danger);
-  border-color: rgba(155, 44, 44, 0.28);
+  border-color: rgba(242, 163, 163, 0.35);
 }
 
-.btn-full {
-  width: 100%;
-}
+.btn-full { width: 100%; }
+.btn-sm { min-height: 40px; padding: 8px 14px; font-size: 13.5px; }
 
-.btn-sm {
-  min-height: 40px;
-  padding: 8px 14px;
-  font-size: 13px;
-}
-
-/* Chips & Badges */
+/* Chips */
 .chip {
   display: inline-flex;
   align-items: center;
@@ -516,123 +624,185 @@ h3, .h3 {
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   font-size: 13px;
-  font-weight: 600;
-  background: var(--surface-soft);
+  font-weight: 700;
+  background: rgba(250, 247, 240, 0.09);
   color: var(--ink);
   border: 1px solid var(--border);
 }
 
 .chip-emerald {
-  background: var(--emerald-soft);
-  color: var(--emerald);
-  border-color: var(--emerald-border);
+  background: rgba(29, 117, 69, 0.28);
+  color: #E2F4EA;
+  border-color: rgba(140, 212, 173, 0.35);
 }
 
-[data-theme="night"] .chip-emerald {
-  color: #B7E4C7;
+.chip-clickable { cursor: pointer; }
+
+/* Circular Coverage Ring + Weekly Rhythm */
+.ring-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 
-.chip-clickable {
-  cursor: pointer;
-}
-
-/* Progress metrics grid */
-.stats-grid {
+.week-strip {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
   margin-top: 14px;
 }
 
-.stat-tile {
-  background: var(--surface);
-  border: 1px solid var(--border);
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.week-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--border);
+  background: rgba(250, 247, 240, 0.05);
+  color: var(--on-gold);
+}
+
+.week-dot.is-done {
+  background: var(--gold-fill);
+  border-color: var(--gold-fill);
+}
+
+.week-dot.is-today:not(.is-done) {
+  border-color: var(--gold-fill);
+}
+
+/* Word of the Day Parchment Banner (like IMG_4181) */
+.wotd-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
   border-radius: var(--radius-lg);
-  padding: 14px 10px;
-  text-align: center;
+  background: var(--parchment);
+  color: var(--parchment-ink);
+  border: 1.5px solid var(--gold-border);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-ui);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s ease;
+}
+
+.wotd-btn:active { transform: scale(0.985); }
+
+/* Jewel-toned Section Hub Cards (like IMG_4180, fixed wrapping!) */
+.section-banner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 16px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, rgba(24, 108, 69, 0.92), rgba(16, 74, 48, 0.94));
+  border: 1.5px solid var(--gold-border);
+  color: #FAF7F0;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-ui);
+  margin-bottom: 10px;
   box-shadow: var(--shadow-sm);
 }
 
-.stat-value {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-}
-
-.stat-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-secondary);
-  margin-top: 4px;
-  line-height: 1.3;
-}
-
-.progress-track {
-  width: 100%;
-  height: 7px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-soft);
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--emerald) 0%, var(--gold) 100%);
-  transition: width 0.35s ease;
-}
-
-/* Quick links grid */
-.quick-grid {
+.sections-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 10px;
-  margin-top: 14px;
 }
 
-.quick-tile {
+.sec-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 15px 14px;
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(250, 247, 240, 0.18);
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-ui);
+  min-height: 112px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.14s ease;
+}
+
+.sec-tile:active { transform: scale(0.975); }
+
+.sec-tile-emerald { background: linear-gradient(145deg, #16593A, #0E3F29); color: #FAF7F0; }
+.sec-tile-gold    { background: linear-gradient(145deg, #E2C27E, #C9A355); color: #16221C; border-color: rgba(20, 32, 31, 0.15); }
+.sec-tile-teal    { background: linear-gradient(145deg, #16687A, #0F4B59); color: #FAF7F0; }
+.sec-tile-plum    { background: linear-gradient(145deg, #624678, #463059); color: #FAF7F0; }
+.sec-tile-sapphire{ background: linear-gradient(145deg, #244B6E, #18344E); color: #FAF7F0; }
+.sec-tile-forest  { background: linear-gradient(145deg, #1E6B47, #134A31); color: #FAF7F0; }
+
+.sec-tile-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 14px;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--ink);
-  font-family: var(--font-ui);
-  font-size: 14px;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  min-height: 60px;
-  transition: transform 0.14s ease, border-color 0.18s ease;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.quick-tile:hover {
-  border-color: var(--gold-border);
-}
-
-.quick-tile:active {
-  transform: scale(0.98);
-}
-
-.quick-icon {
-  width: 38px;
-  height: 38px;
+.sec-tile-icon {
+  width: 36px;
+  height: 36px;
   border-radius: 12px;
-  background: var(--emerald-soft);
-  color: var(--emerald);
+  background: rgba(255, 255, 255, 0.14);
   display: grid;
   place-items: center;
   flex-shrink: 0;
 }
 
-[data-theme="night"] .quick-icon {
-  color: #B7E4C7;
+.sec-tile-gold .sec-tile-icon {
+  background: rgba(20, 32, 31, 0.12);
+}
+
+.sec-tile-title {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: normal;
+  word-break: keep-all;
+}
+
+.sec-tile-sub {
+  font-size: 12.5px;
+  line-height: 1.35;
+  opacity: 0.90;
+  margin-top: 2px;
+}
+
+/* Progress track */
+.progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: rgba(250, 247, 240, 0.12);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #3FA37C 0%, var(--gold-fill) 100%);
+  transition: width 0.35s ease;
 }
 
 /* Segmented pills */
@@ -641,13 +811,11 @@ h3, .h3 {
   gap: 6px;
   overflow-x: auto;
   padding-bottom: 4px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   scrollbar-width: none;
 }
 
-.segmented::-webkit-scrollbar {
-  display: none;
-}
+.segmented::-webkit-scrollbar { display: none; }
 
 .seg-btn {
   flex: 0 0 auto;
@@ -658,7 +826,7 @@ h3, .h3 {
   background: var(--surface);
   color: var(--ink-secondary);
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -666,9 +834,9 @@ h3, .h3 {
 
 .seg-btn[aria-selected="true"],
 .seg-btn[aria-pressed="true"] {
-  background: var(--emerald);
-  color: var(--on-emerald);
-  border-color: var(--emerald);
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  border-color: var(--gold-fill);
 }
 
 /* Audio bar */
@@ -687,31 +855,31 @@ h3, .h3 {
   padding: 11px 16px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
-  background: var(--surface);
+  background: rgba(250, 247, 240, 0.08);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 16px;
   outline: none;
-  transition: border-color 0.18s ease;
 }
 
-.input:focus {
-  border-color: var(--emerald);
+.input::placeholder { color: var(--ink-muted); }
+.input:focus { border-color: var(--gold-fill); }
+
+select.input option {
+  background: #113C29;
+  color: #FAF7F0;
 }
 
 .input-ar {
   font-family: var(--font-ar);
-  font-size: 26px;
+  font-size: 28px;
   direction: rtl;
   text-align: center;
   min-height: 58px;
 }
 
-/* Option buttons (Practice / Dictation / Tajwid quiz) */
-.option-list {
-  display: grid;
-  gap: 10px;
-}
+/* Option buttons */
+.option-list { display: grid; gap: 10px; }
 
 .option-btn {
   width: 100%;
@@ -719,19 +887,18 @@ h3, .h3 {
   padding: 13px 16px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
-  background: var(--surface);
+  background: rgba(250, 247, 240, 0.07);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 700;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .option-btn.is-correct {
-  border-color: var(--emerald);
-  background: var(--emerald-soft);
+  border-color: #5EC296;
+  background: rgba(63, 163, 124, 0.22);
 }
 
 .option-btn.is-wrong {
@@ -753,24 +920,20 @@ h3, .h3 {
   border-radius: var(--radius-md);
   font-family: var(--font-ui);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
   border: 1.5px solid var(--border);
-  background: var(--surface-soft);
+  background: rgba(250, 247, 240, 0.09);
   color: var(--ink);
-  transition: transform 0.12s ease, opacity 0.15s ease;
 }
 
 .srs-btn.srs-know {
-  background: var(--emerald);
-  color: var(--on-emerald);
-  border-color: var(--emerald);
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  border-color: var(--gold-fill);
 }
 
-.srs-btn:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
+.srs-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
 /* RTL Snake Roadmap */
 .snake-row {
@@ -780,13 +943,8 @@ h3, .h3 {
   margin-bottom: 10px;
 }
 
-.snake-row.rtl {
-  direction: rtl;
-}
-
-.snake-row.ltr {
-  direction: ltr;
-}
+.snake-row.rtl { direction: rtl; }
+.snake-row.ltr { direction: ltr; }
 
 .level-node {
   direction: ltr;
@@ -798,26 +956,26 @@ h3, .h3 {
   cursor: pointer;
   color: var(--ink);
   font-family: var(--font-ui);
-  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  min-height: 92px;
+  gap: 5px;
+  min-height: 94px;
   justify-content: center;
+  box-shadow: var(--shadow-sm);
 }
 
 .level-node.is-current {
-  border-color: var(--gold);
+  border-color: var(--gold-fill);
   box-shadow: 0 0 0 3px var(--gold-soft);
 }
 
 .level-node.is-done {
-  background: var(--emerald-soft);
-  border-color: var(--emerald-border);
+  background: rgba(29, 117, 69, 0.42);
+  border-color: #5EC296;
 }
 
-/* Alphabet grid */
+/* Alphabet Grid */
 .alpha-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
@@ -826,7 +984,7 @@ h3, .h3 {
 }
 
 .alpha-cell {
-  background: var(--surface);
+  background: rgba(250, 247, 240, 0.07);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   padding: 10px 4px;
@@ -839,13 +997,13 @@ h3, .h3 {
 }
 
 .alpha-cell.is-active {
-  border-color: var(--gold);
+  border-color: var(--gold-fill);
   background: var(--gold-soft);
 }
 
 .alpha-cell.is-done {
-  border-color: var(--emerald);
-  background: var(--emerald-soft);
+  border-color: #5EC296;
+  background: rgba(63, 163, 124, 0.24);
 }
 
 .forms-grid {
@@ -857,21 +1015,21 @@ h3, .h3 {
 }
 
 .form-box {
-  background: var(--surface-soft);
+  background: rgba(250, 247, 240, 0.08);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   padding: 10px 6px;
   text-align: center;
 }
 
-/* Word list rows */
+/* Word List Rows */
 .word-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  padding: 14px 16px;
+  padding: 13px 15px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -881,53 +1039,55 @@ h3, .h3 {
   font-family: var(--font-ui);
 }
 
-.word-row + .word-row {
-  margin-top: 8px;
+.word-row + .word-row { margin-top: 8px; }
+.word-row:hover { border-color: var(--gold-fill); }
+
+/* Milestone Row */
+.milestone-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
 }
 
-.word-row:hover {
-  border-color: var(--gold-border);
-}
+.milestone-row + .milestone-row { margin-top: 8px; }
 
-/* Modal / Sheet (single clean scroll container, no double scrollbars) */
+/* Modal / Sheet (Deep Emerald frame with Parchment content card inside!) */
 .sheet-backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(11, 23, 20, 0.56);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(6, 20, 14, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
 
 @media (min-width: 600px) {
-  .sheet-backdrop {
-    align-items: center;
-    padding: 20px;
-  }
+  .sheet-backdrop { align-items: center; padding: 18px; }
 }
 
 .sheet-panel {
   width: 100%;
-  max-width: 540px;
-  max-height: 92dvh;
-  background: var(--bg);
+  max-width: 520px;
+  max-height: 94dvh;
+  background: var(--bg-deep);
   color: var(--ink);
   border-radius: 26px 26px 0 0;
-  border-top: 1px solid var(--gold-border);
+  border-top: 1.5px solid var(--gold-border);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.44);
 }
 
 @media (min-width: 600px) {
-  .sheet-panel {
-    border-radius: 26px;
-    border: 1px solid var(--gold-border);
-  }
+  .sheet-panel { border-radius: 26px; border: 1.5px solid var(--gold-border); }
 }
 
 .sheet-header {
@@ -935,46 +1095,50 @@ h3, .h3 {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 14px 18px;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-solid);
   flex-shrink: 0;
 }
 
 .sheet-body {
-  padding: 18px;
+  padding: 16px;
   overflow-y: auto;
   overscroll-behavior: contain;
   flex: 1;
 }
 
 .sheet-footer {
-  padding: 14px 18px calc(14px + env(safe-area-inset-bottom, 0px));
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-solid);
   flex-shrink: 0;
 }
 
-/* Bottom frosted Apple navigation bar */
+/* Floating Pill Bottom Dock (like IMG_4178 / IMG_4179) */
 .bottom-nav {
   position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 12px;
+  right: 12px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
-  background: var(--surface-elevated);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
-  border-top: 1px solid var(--border);
-  padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+  pointer-events: none;
 }
 
 .bottom-nav-inner {
-  max-width: 540px;
+  pointer-events: auto;
+  max-width: 500px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 2px;
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid var(--gold-border);
+  box-shadow: 0 12px 32px rgba(3, 14, 10, 0.44);
 }
 
 .nav-item {
@@ -982,44 +1146,23 @@ h3, .h3 {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-height: 52px;
+  gap: 2px;
+  min-height: 50px;
   padding: 6px 2px;
   border: none;
-  border-radius: 14px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ink-secondary);
   font-family: var(--font-ui);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10.5px;
+  font-weight: 800;
   cursor: pointer;
   transition: color 0.16s ease, background-color 0.16s ease;
 }
 
 .nav-item[aria-current="page"] {
-  color: var(--emerald);
-  background: var(--emerald-soft);
-}
-
-[data-theme="night"] .nav-item[aria-current="page"] {
-  color: #B7E4C7;
-}
-
-/* Toast banner */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-  transform: translateX(-50%);
-  z-index: 80;
-  max-width: calc(100vw - 32px);
-  padding: 12px 18px;
-  border-radius: var(--radius-pill);
-  background: var(--emerald);
-  color: var(--on-emerald);
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: var(--shadow-md);
+  background: var(--gold-fill);
+  color: var(--on-gold);
 }
 
 /* Step pills inside Lesson */
@@ -1027,49 +1170,62 @@ h3, .h3 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .step-pill {
   text-align: center;
-  padding: 7px 4px;
+  padding: 6px 4px;
   border-radius: 10px;
   font-size: 11px;
-  font-weight: 700;
-  background: var(--surface-soft);
+  font-weight: 800;
+  background: rgba(250, 247, 240, 0.08);
   color: var(--ink-secondary);
   border: 1px solid var(--border);
 }
 
 .step-pill.is-active {
-  background: var(--emerald);
-  color: var(--on-emerald);
-  border-color: var(--emerald);
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  border-color: var(--gold-fill);
 }
 
 .step-pill.is-done {
-  background: var(--emerald-soft);
-  color: var(--emerald);
-  border-color: var(--emerald-border);
+  background: rgba(63, 163, 124, 0.25);
+  color: #DDF5E8;
+  border-color: #5EC296;
 }
 
-[data-theme="night"] .step-pill.is-done {
-  color: #B7E4C7;
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 80;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-fill);
+  color: var(--on-gold);
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: var(--shadow-md);
 }
 
-/* Small screens tuning */
 @media (max-width: 390px) {
   .main-content {
-    padding: 14px 12px calc(100px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 12px calc(104px + env(safe-area-inset-bottom, 0px));
   }
-  .card, .card-hero {
-    padding: 18px 16px;
+  .card, .card-parchment {
+    padding: 16px 14px;
   }
-  .stats-grid {
-    gap: 8px;
+  .sec-tile {
+    padding: 13px 12px;
+    min-height: 104px;
   }
-  .stat-value {
-    font-size: 18px;
+  .sec-tile-title {
+    font-size: 14px;
   }
 }
 
@@ -1209,6 +1365,44 @@ const UI = {
   dailyGuidance: { ru: 'Наставление дня', de: 'Impuls des Tages', en: 'Daily guidance' },
   dailyGuidanceSub: { ru: 'Проверенный аят перед учёбой', de: 'Geprüfter Vers vor dem Lernen', en: 'Verified verse before study' },
   anotherAyah: { ru: 'Другой аят', de: 'Anderer Vers', en: 'Another verse' },
+
+  wordOfDay: { ru: 'Слово дня', de: 'Wort des Tages', en: 'Word of the day' },
+  gardenPlantsCount: {
+    ru: (n) => `Растений слов: ${n}`,
+    de: (n) => `Wortpflanzen: ${n}`,
+    en: (n) => `Word plants: ${n}`,
+  },
+  gardenEmptyHint: {
+    ru: 'Первые семена уже ждут в земле',
+    de: 'Die ersten Samen warten schon in der Erde',
+    en: 'Your first seeds are ready to grow',
+  },
+  unlockAyahTitle: {
+    ru: (ref, n) => `Ещё ${n} ${pluralRu(n, 'слово', 'слова', 'слов')} — и откроется аят ${ref}`,
+    de: (ref, n) => `Noch ${n} ${n === 1 ? 'Wort' : 'Wörter'} — dann öffnet sich Vers ${ref}`,
+    en: (ref, n) => `${n} more ${n === 1 ? 'word' : 'words'} to unlock verse ${ref}`,
+  },
+  unlockAyahBtn: { ru: 'Выучить слова аята', de: 'Wörter des Verses lernen', en: 'Learn verse words' },
+  surahGoalLine: {
+    ru: (name, have, total) => `Цель этапа: ${name} по словам · знакомо ${have} из ${total}`,
+    de: (name, have, total) => `Etappenziel: ${name} Wort für Wort · ${have} von ${total}`,
+    en: (name, have, total) => `Stage goal: ${name} word by word · ${have} of ${total}`,
+  },
+  openSurahBtn: { ru: 'Открыть суру', de: 'Sure öffnen', en: 'Open surah' },
+  sectionsTitle: { ru: 'Разделы', de: 'Bereiche', en: 'Sections' },
+  milestonesTitle: { ru: 'Вехи пути', de: 'Meilensteine', en: 'Milestones' },
+  weeklyRhythm: { ru: 'Ритм этой недели (без серий и штрафов)', de: 'Rhythmus dieser Woche (ohne Druck)', en: 'This week’s rhythm (no streaks or penalties)' },
+  formsBoostHint: {
+    ru: (n) => `Это слово встречается в Коране в ${n} ${pluralRu(n, 'форме', 'формах', 'формах')}`,
+    de: (n) => `Kommt im Koran in ${n} Wortformen vor`,
+    en: (n) => `Appears in the Quran in ${n} word forms`,
+  },
+  understoodNext: { ru: 'Понятно, дальше', de: 'Verstanden, weiter', en: 'Got it, next' },
+  gateInsight: {
+    ru: (toGate, nextGate) => `До ворот (${nextGate} слов) осталось ${toGate} · 500 частых слов покрывают ~80% текста Корана`,
+    de: (toGate, nextGate) => `Noch ${toGate} bis Tor ${nextGate} · 500 häufige Wörter decken ~80% des Textes ab`,
+    en: (toGate, nextGate) => `${toGate} words to Gate ${nextGate} · 500 frequent words cover ~80% of the Quran`,
+  },
 
   quickSrs: { ru: 'Повторение', de: 'Wiederholung', en: 'Review' },
   quickDictation: { ru: 'Диктант', de: 'Diktat', en: 'Dictation' },
@@ -1899,13 +2093,13 @@ function touchStudyDay(state) {
 
 // --- srs.js ---
 /**
- * Calm Spaced Repetition System (SRS).
+ * Adaptive Spaced Repetition System (SM-2 / FSRS-lite inspired).
  * 3 calm buttons: "dont" (Не знаю) | "learning" (Изучаю) | "know" (Знаю).
- * Expanding intervals are managed strictly in the background and NEVER displayed.
+ * Ease factor, stability, and intervals are managed silently in the background —
+ * NEVER exposed as stressful countdowns or numbers on buttons.
  */
 
-// Hidden expanding intervals (days) for boxes 1..6
-const BOX_INTERVALS = [1, 3, 7, 14, 30, 60];
+const BASE_INTERVALS = [1, 3, 7, 15, 32, 68];
 
 function markWordsLearned(state, wordIndices) {
   const nowDay = todayEpochDay();
@@ -1918,6 +2112,8 @@ function markWordsLearned(state, wordIndices) {
         due: nowDay + 1,
         reviews: 1,
         lastDay: nowDay,
+        ef: 2.3,
+        lapses: 0,
       };
     }
   }
@@ -1927,22 +2123,27 @@ function markWordsLearned(state, wordIndices) {
 function gradeWord(state, wordIdx, grade) {
   const nowDay = todayEpochDay();
   const key = String(wordIdx);
-  const prev = state.learned[key] || { box: 1, due: nowDay, reviews: 0, lastDay: nowDay };
-
-  let nextBox = prev.box;
+  const prev = state.learned[key] || { box: 1, due: nowDay, reviews: 0, lastDay: nowDay, ef: 2.3, lapses: 0 };
+  let ef = Number(prev.ef) || 2.3;
+  let lapses = Number(prev.lapses) || 0;
+  let nextBox = prev.box || 1;
   let nextDue = nowDay + 1;
 
   if (grade === 'dont') {
     nextBox = 1;
-    // Returns again calmly tomorrow (and stays in current session queue if needed)
-    nextDue = nowDay;
+    ef = Math.max(1.4, ef - 0.25);
+    lapses += 1;
+    nextDue = nowDay; // surfaces calmly again soon
   } else if (grade === 'learning') {
-    nextBox = Math.max(1, Math.min(2, prev.box));
+    nextBox = Math.max(1, Math.min(2, nextBox));
+    ef = Math.max(1.5, ef - 0.08);
     nextDue = nowDay + 1;
   } else if (grade === 'know') {
-    nextBox = Math.min(6, prev.box + 1);
-    const days = BOX_INTERVALS[nextBox - 1] || 30;
-    nextDue = nowDay + days;
+    nextBox = Math.min(6, nextBox + 1);
+    ef = Math.min(2.8, ef + 0.12);
+    const base = BASE_INTERVALS[nextBox - 1] || 30;
+    const scaled = Math.max(1, Math.round(base * (ef / 2.3)));
+    nextDue = nowDay + scaled;
   }
 
   return touchStudyDay({
@@ -1952,23 +2153,42 @@ function gradeWord(state, wordIdx, grade) {
       [key]: {
         box: nextBox,
         due: nextDue,
-        reviews: prev.reviews + 1,
+        reviews: (prev.reviews || 0) + 1,
         lastDay: nowDay,
+        ef: Number(ef.toFixed(2)),
+        lapses,
       },
     },
   });
 }
 
+/**
+ * Prioritize due words intelligently:
+ * 1) Weakest / most lapsed words first, 2) overdue longest, 3) highest Quran frequency.
+ */
 function getDueWordIndices(state, limit = 20) {
   const nowDay = todayEpochDay();
   const due = [];
   for (const [k, info] of Object.entries(state.learned)) {
-    if (info.due <= nowDay) {
-      due.push({ idx: Number(k), due: info.due, box: info.box });
+    if ((info.due || 0) <= nowDay) {
+      due.push({
+        idx: Number(k),
+        due: info.due || 0,
+        box: info.box || 1,
+        lapses: info.lapses || 0,
+      });
     }
   }
-  due.sort((a, b) => a.box - b.box || a.due - b.due || a.idx - b.idx);
+  due.sort((a, b) => a.box - b.box || b.lapses - a.lapses || a.due - b.due || a.idx - b.idx);
   return due.slice(0, limit).map((x) => x.idx);
+}
+
+function getWeakWordIndices(state, limit = 10) {
+  return Object.entries(state.learned)
+    .filter(([, info]) => (info.lapses || 0) > 0 || (info.box || 1) === 1)
+    .sort((a, b) => (b[1].lapses || 0) - (a[1].lapses || 0) || (a[1].box || 1) - (b[1].box || 1))
+    .slice(0, limit)
+    .map(([k]) => Number(k));
 }
 
 function getAllLearnedIndices(state) {
@@ -2023,6 +2243,314 @@ function getCurrentLevel(state, totalWords) {
     if (done < end - start) return lvl;
   }
   return totalLevels;
+}
+
+// --- algorithms.js ---
+/**
+ * Smart Pedagogical Algorithms (zero AI, 100% deterministic & verified data):
+ * 1. Smart Ayah-Unlock Recommender: finds verified context ayahs that are 1–3 words
+ *    away from being 100% readable so learners get immediate "Aha!" moments.
+ * 2. Surah Comprehension Analyzer: computes real learned word coverage for each of the 7 surahs.
+ * 3. Word of the Day Selector: deterministic meaningful daily word from high-frequency corpus.
+ * 4. Smart POS-Matched Distractor Picker: selects pedagogically realistic quiz choices.
+ * 5. Calm Milestones & Weekly Rhythm (zero streaks, zero penalties, pure quiet encouragement).
+ */
+
+
+
+/**
+ * Find the nearest locked verified context ayah (missing 1..5 words)
+ * so the app can offer a targeted "Unlock this ayah" mini-lesson!
+ */
+function findNextUnlockableAyah(state, data) {
+  const known = new Set(Object.keys(state.learned).map(Number));
+  let best = null;
+  for (const [ref, idxs] of data.contextAyahs) {
+    if (!idxs || !idxs.length) continue;
+    const missing = idxs.filter((i) => !known.has(i));
+    if (missing.length === 0) continue;
+    if (!best || missing.length < best.missing.length || (missing.length === best.missing.length && idxs.length > best.total)) {
+      best = {
+        ref,
+        total: idxs.length,
+        have: idxs.length - missing.length,
+        missing,
+        allWords: idxs,
+      };
+    }
+  }
+  return best;
+}
+
+/**
+ * Count how many verified context ayahs are currently 100% unlocked.
+ */
+function countUnlockedContextAyahs(state, data) {
+  const known = new Set(Object.keys(state.learned).map(Number));
+  let count = 0;
+  for (const [, idxs] of data.contextAyahs) {
+    if (idxs.length > 0 && idxs.every((i) => known.has(i))) count++;
+  }
+  return count;
+}
+
+let surahWordIndexCache = null;
+function getSurahWordStats(state, data) {
+  if (!surahWordIndexCache) {
+    const arMap = new Map();
+    data.words.forEach((w, idx) => {
+      const n = normalizeArabic(w[0]);
+      if (n && !arMap.has(n)) arMap.set(n, idx);
+    });
+    surahWordIndexCache = data.surahs.map((s) => {
+      const wordSet = new Set();
+      for (const a of s.ay || []) {
+        for (const tok of String(a.ar || '').split(/\s+/)) {
+          const wi = arMap.get(normalizeArabic(tok));
+          if (wi !== undefined) wordSet.add(wi);
+        }
+      }
+      return Array.from(wordSet);
+    });
+  }
+
+  return data.surahs.map((s, idx) => {
+    const all = surahWordIndexCache[idx] || [];
+    const learned = all.filter((wi) => !!state.learned[String(wi)]);
+    const missing = all.filter((wi) => !state.learned[String(wi)]);
+    return {
+      surahIdx: idx,
+      num: s.num,
+      ru: s.ru,
+      de: s.de,
+      en: s.en,
+      totalWords: all.length,
+      learnedWords: learned.length,
+      missingWords: missing,
+      pct: all.length ? Math.round((learned.length / all.length) * 100) : 0,
+    };
+  });
+}
+
+/**
+ * Deterministic "Word of the Day" from rich content words (with root + ayah) in top 400.
+ */
+function getWordOfTheDayIdx(data, date = new Date()) {
+  const pool = [];
+  const limit = Math.min(450, data.words.length);
+  for (let i = 0; i < limit; i++) {
+    const w = data.words[i];
+    if (w && w[2] && w[6] && data.ayahs[w[6]] && w[3] && w[4] && w[5]) {
+      pool.push(i);
+    }
+  }
+  if (!pool.length) return 1;
+  const dayNum = Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86400000);
+  return pool[dayNum % pool.length];
+}
+
+/**
+ * Compute calm weekly rhythm (Mon..Sun of current week) — NO streak penalty, just calm presence dots.
+ */
+function getWeeklyRhythm(state, lang, now = new Date()) {
+  const labels = {
+    ru: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+    de: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'],
+    en: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+  }[lang] || ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+  const monOffset = (now.getDay() + 6) % 7;
+  const monday = new Date(now);
+  monday.setDate(now.getDate() - monOffset);
+  const today = todayKey(now);
+  const studiedSet = new Set(state.studyDays || []);
+
+  return labels.map((label, idx) => {
+    const d = new Date(monday);
+    d.setDate(monday.getDate() + idx);
+    const key = todayKey(d);
+    return {
+      label,
+      key,
+      done: studiedSet.has(key),
+      isToday: key === today,
+    };
+  });
+}
+
+/**
+ * Smart POS-matched distractor picker for quizzes & dictation.
+ */
+function pickSmartDistractors(targetIdx, data, lang, count = 3) {
+  const target = data.words[targetIdx];
+  const targetPos = target?.[10] || '';
+  const targetMeaning = lang === 'de' ? target?.[4] : lang === 'en' ? target?.[5] : target?.[3];
+  const usedMeanings = new Set([String(targetMeaning || '').toLowerCase()]);
+  const out = [];
+
+  // Search nearby frequency band with matching POS first
+  const bandStart = Math.max(0, targetIdx - 80);
+  const bandEnd = Math.min(data.words.length, targetIdx + 120);
+  const samePos = [];
+  const fallback = [];
+
+  for (let i = bandStart; i < bandEnd; i++) {
+    if (i === targetIdx) continue;
+    const w = data.words[i];
+    const m = lang === 'de' ? w[4] : lang === 'en' ? w[5] : w[3];
+    if (!m || usedMeanings.has(m.toLowerCase())) continue;
+    if (w[10] === targetPos) samePos.push({ idx: i, m });
+    else fallback.push({ idx: i, m });
+  }
+
+  const shuffleLocal = (arr) => [...arr].sort(() => Math.random() - 0.5);
+  for (const cand of [...shuffleLocal(samePos), ...shuffleLocal(fallback)]) {
+    if (out.length >= count) break;
+    const low = cand.m.toLowerCase();
+    if (!usedMeanings.has(low)) {
+      usedMeanings.add(low);
+      out.push(cand);
+    }
+  }
+  return out;
+}
+
+/**
+ * Garden overall stage (0..5) based on learned count & average box strength.
+ */
+function getGardenOverview(state) {
+  const entries = Object.values(state.learned);
+  const count = entries.length;
+  if (count === 0) return { stage: 0, count: 0, blooming: 0 };
+  const blooming = entries.filter((x) => (x.box || 1) >= 4).length;
+  let stage = 1;
+  if (count >= 100 || blooming >= 20) stage = 5;
+  else if (count >= 50 || blooming >= 10) stage = 4;
+  else if (count >= 25) stage = 3;
+  else if (count >= 10) stage = 2;
+  return { stage, count, blooming };
+}
+
+/**
+ * Calm, meaningful milestones (no guilt, no countdowns, pure encouragement).
+ */
+function computeMilestones(state, data) {
+  const learnedCount = Object.keys(state.learned).length;
+  const cov = computeCoverage(state, data.words, data.meta.freqSum);
+  const unlockedCtx = countUnlockedContextAyahs(state, data);
+  const fatiha = getSurahWordStats(state, data)[0] || { learnedWords: 0, totalWords: 19 };
+  const days = (state.studyDays || []).length;
+  const alpha = (state.alphaDone || []).length;
+  const taj = (state.tajDone || []).length;
+
+  const defs = [
+    {
+      id: 'first-5',
+      cur: learnedCount,
+      target: 5,
+      ru: ['Первая пятёрка', 'Изучить первые 5 слов'],
+      de: ['Die ersten fünf', 'Die ersten 5 Wörter lernen'],
+      en: ['First five', 'Learn your first 5 words'],
+    },
+    {
+      id: 'gate-20',
+      cur: learnedCount,
+      target: 20,
+      ru: ['Первые ворота', 'Пройти первые 20 слов'],
+      de: ['Erstes Tor', 'Die ersten 20 Wörter meistern'],
+      en: ['First gate', 'Master the first 20 words'],
+    },
+    {
+      id: 'first-ctx',
+      cur: unlockedCtx,
+      target: 1,
+      ru: ['Первый аят целиком', 'Открыть 1 аят в контекстном чтении'],
+      de: ['Erster ganzer Vers', '1 Vers im Kontextlesen öffnen'],
+      en: ['First full ayah', 'Unlock 1 ayah in context reading'],
+    },
+    {
+      id: 'fatiha',
+      cur: fatiha.learnedWords,
+      target: Math.max(1, fatiha.totalWords),
+      ru: ['Аль-Фатиха по словам', `Понимать слова первой суры (${fatiha.totalWords})`],
+      de: ['Al-Fatiha Wort für Wort', `Wörter der ersten Sure (${fatiha.totalWords})`],
+      en: ['Al-Fatiha word by word', `Understand Surah 1 words (${fatiha.totalWords})`],
+    },
+    {
+      id: 'hundred',
+      cur: learnedCount,
+      target: 100,
+      ru: ['Сто ключей', 'Изучить 100 записей таблицы'],
+      de: ['Hundert Schlüssel', '100 Einträge lernen'],
+      en: ['One hundred keys', 'Learn 100 table entries'],
+    },
+    {
+      id: 'cov-50',
+      cur: Math.floor(cov),
+      target: 50,
+      ru: ['Половина текста Корана', 'Достичь 50% покрытия по частотности'],
+      de: ['Hälfte des Korantextes', '50% Häufigkeits-Abdeckung erreichen'],
+      en: ['Half the Quran text', 'Reach 50% frequency coverage'],
+    },
+    {
+      id: 'tajwid-3',
+      cur: taj,
+      target: 3,
+      ru: ['Красивое чтение', 'Пройти 3 урока Таджвида'],
+      de: ['Schöne Rezitation', '3 Tadschwīd-Lektionen abschließen'],
+      en: ['Beautiful recitation', 'Complete 3 Tajwid lessons'],
+    },
+    {
+      id: 'alpha-all',
+      cur: alpha,
+      target: 29,
+      ru: ['Алфавит освоен', 'Изучить все 29 арабских букв'],
+      de: ['Alphabet gemeistert', 'Alle 29 arabischen Buchstaben'],
+      en: ['Alphabet mastered', 'Learn all 29 Arabic letters'],
+    },
+    {
+      id: 'days-7',
+      cur: days,
+      target: 7,
+      ru: ['Семь дней на пути', 'Заниматься в 7 разных дней (в своём ритме)'],
+      de: ['Sieben Tage auf dem Weg', 'An 7 Tagen lernen (im eigenen Rhythmus)'],
+      en: ['Seven days on the path', 'Study on 7 different days (at your own pace)'],
+    },
+    {
+      id: 'top-500',
+      cur: learnedCount,
+      target: 500,
+      ru: ['500 частых слов (~80%)', 'Около 80% встречающихся слов Корана'],
+      de: ['500 häufige Wörter (~80%)', 'Etwa 80% der vorkommenden Koran-Wörter'],
+      en: ['500 frequent words (~80%)', 'About 80% of occurring Quranic words'],
+    },
+  ];
+
+  return defs.map((m) => ({
+    ...m,
+    done: m.cur >= m.target,
+    pct: Math.min(100, Math.round((Math.min(m.cur, m.target) / m.target) * 100)),
+  }));
+}
+
+/**
+ * Smart Next-Step Insight for Home Screen ("Что даст наибольший результат сейчас").
+ */
+function getSmartHomeRecommendation(state, data) {
+  const due = getDueWordIndices(state, 30);
+  const learnedCount = Object.keys(state.learned).length;
+  const nextAyah = findNextUnlockableAyah(state, data);
+  const fatiha = getSurahWordStats(state, data)[0];
+  const nextGate = Math.ceil((learnedCount + 1) / 20) * 20;
+  const toNextGate = Math.max(1, nextGate - learnedCount);
+
+  return {
+    dueCount: due.length,
+    nextAyah,
+    fatiha,
+    nextGate,
+    toNextGate,
+  };
 }
 
 // --- audio.js ---
@@ -2310,6 +2838,32 @@ function renderAyahBlock(ref, data, state, opts = {}) {
   `;
 }
 
+function renderRootTiles(root, clickable = true) {
+  const letters = String(root || '')
+    .split('-')
+    .map((x) => x.trim())
+    .filter(Boolean);
+  if (!letters.length) return '';
+  const inner = `<span class="root-tiles">${letters.map((ch) => `<span class="root-tile">${esc(ch)}</span>`).join('')}</span>`;
+  if (!clickable) return inner;
+  return `<button type="button" style="border:none;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;" data-open-root="${esc(root)}">${inner}</button>`;
+}
+
+function renderCoverageRing(pct, size = 62) {
+  const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+  const r = 24;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - clamped / 100);
+  return `
+    <svg width="${size}" height="${size}" viewBox="0 0 60 60" style="flex-shrink:0;" aria-hidden="true">
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(250,247,240,0.14)" stroke-width="5.5"/>
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="#D4AF6A" stroke-width="5.5" stroke-linecap="round"
+        stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+        transform="rotate(-90 30 30)"/>
+    </svg>
+  `;
+}
+
 let wordformsByLemmaCache = null;
 function getWordFormsForLemma(data, wordIdx) {
   if (!Array.isArray(data.wordforms)) return [];
@@ -2332,7 +2886,7 @@ function getWordFormsForLemma(data, wordIdx) {
 }
 
 /**
- * Full Word Detail Modal Sheet (opened from Dictionary, Context Reading, Roots, Surahs).
+ * Full Word Detail Modal Sheet (parchment card floating inside deep emerald frame).
  */
 function renderWordSheet(wordIdx, data, state, uiState) {
   const w = data.words[wordIdx];
@@ -2342,7 +2896,10 @@ function renderWordSheet(wordIdx, data, state, uiState) {
   const pos = wordPos(w, lang);
   const root = wordRoot(w);
   const ref = wordAyahRef(w);
-  const isLearned = !!state.learned[String(wordIdx)];
+  const info = state.learned[String(wordIdx)];
+  const isLearned = !!info;
+  const stageIdx = info ? Math.max(1, Math.min(5, (info.box || 1))) : 0;
+  const stageName = t('gardenStages', lang)[stageIdx] || '';
   const tr = wordTranslit(w, lang);
   const forms = getWordFormsForLemma(data, wordIdx);
 
@@ -2354,54 +2911,64 @@ function renderWordSheet(wordIdx, data, state, uiState) {
           <button type="button" class="icon-btn" data-close-sheet="button" aria-label="${esc(t('close', lang))}">${Icons.close(18)}</button>
         </div>
         <div class="sheet-body">
-          <p class="ar ar-word-lg" dir="rtl" style="margin:4px 0 2px;">${esc(wordAr(w))}</p>
-          ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;margin-bottom:8px;">${esc(tr)}</p>` : ''}
-          <p style="text-align:center;font-size:21px;font-weight:800;margin:4px 0 8px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
-
-          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px;">
-            ${pos ? `<span class="chip">${esc(pos)}</span>` : ''}
-            <span class="chip">${esc(t('freqLabel', lang, wordFreq(w)))}</span>
-            ${root ? `<button type="button" class="chip chip-clickable chip-emerald" data-open-root="${esc(root)}">${esc(t('rootLabel', lang))}: <span class="ar" style="font-size:18px;line-height:1.1;">${esc(root)}</span></button>` : ''}
-          </div>
-
-          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-            <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
-              ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
-            </button>
-            <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
-              ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
-            </button>
-          </div>
-
-          ${ref && data.ayahs[ref] ? `
-            <div class="card-soft" style="margin-top:10px;">
-              <p class="eyebrow">${esc(t('inAyah', lang))}</p>
-              ${renderAyahBlock(ref, data, state, {
-                highlightWord: wordAr(w),
-                audioId: `sheet-ayah-${ref}`,
-                audioError: uiState.audioErrorId === `sheet-ayah-${ref}`,
-              })}
-            </div>
-          ` : ''}
-
-          ${forms.length > 0 ? `
-            <div class="card-soft" style="margin-top:12px;">
-              <p class="eyebrow">${esc(t('wordFormsInQuran', lang))} (${forms.length})</p>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl;">
-                ${forms
-                  .slice(0, 18)
-                  .map((wf) => `
-                    <span class="chip" style="direction:ltr;">
-                      <span class="ar" style="font-size:21px;line-height:1.2;">${esc(wf[0])}</span>
-                      <span class="small-note">${wf[1]}×${wf[7] ? ` · ${esc(wf[7])}` : ''}</span>
-                    </span>
-                  `)
-                  .join('')}
+          <div class="card-parchment">
+            <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:4px;">
+              <div style="text-align:center;">
+                <span class="plant-sway">${plantSvg(stageIdx, 46)}</span>
+                <div class="small-note" style="font-size:11px;font-weight:700;">${esc(stageName)}</div>
               </div>
+              <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
             </div>
-          ` : ''}
 
-          <p class="small-note" style="margin-top:14px;">${esc(t('teacherNote', lang))}</p>
+            ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;margin-bottom:6px;font-weight:700;">${esc(tr)}</p>` : ''}
+
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
+                ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
+                ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
+              </button>
+            </div>
+
+            <p style="text-align:center;font-size:24px;font-weight:800;margin:4px 0 10px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:14px;">
+              ${root ? `<span class="small-note" style="font-weight:800;letter-spacing:.04em;text-transform:uppercase;">${esc(t('rootLabel', lang))}</span> ${renderRootTiles(root, true)}` : ''}
+              ${pos ? `<span class="chip">${esc(pos)}</span>` : ''}
+              <span class="chip">${esc(t('freqLabel', lang, wordFreq(w)))}</span>
+            </div>
+
+            ${ref && data.ayahs[ref] ? `
+              <div class="card-soft" style="margin-top:10px;">
+                <p class="eyebrow">${esc(t('inAyah', lang))}</p>
+                ${renderAyahBlock(ref, data, state, {
+                  highlightWord: wordAr(w),
+                  audioId: `sheet-ayah-${ref}`,
+                  audioError: uiState.audioErrorId === `sheet-ayah-${ref}`,
+                })}
+              </div>
+            ` : ''}
+
+            ${forms.length > 0 ? `
+              <div class="card-soft" style="margin-top:12px;">
+                <p class="eyebrow">${esc(t('wordFormsInQuran', lang))} (${forms.length})</p>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl;">
+                  ${forms
+                    .slice(0, 18)
+                    .map((wf) => `
+                      <span class="chip" style="direction:ltr;">
+                        <span class="ar" style="font-size:21px;line-height:1.2;">${esc(wf[0])}</span>
+                        <span class="small-note">${wf[1]}×${wf[7] ? ` · ${esc(wf[7])}` : ''}</span>
+                      </span>
+                    `)
+                    .join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <p class="small-note" style="margin-top:14px;">${esc(t('teacherNote', lang))}</p>
+          </div>
         </div>
         <div class="sheet-footer" style="display:flex;gap:10px;">
           <button type="button" class="btn ${isLearned ? 'btn-secondary' : 'btn-primary'} btn-full" data-toggle-word-learned="${wordIdx}">
@@ -2416,12 +2983,15 @@ function renderWordSheet(wordIdx, data, state, uiState) {
 
 // --- views/home.js ---
 /**
- * Calm, focused Home Screen:
- * - One primary Hero action ("Продолжить")
- * - Honest progress metrics (Days on path, Real coverage %, Learned entries with honest disclosure)
- * - Verified Daily Guidance ayah with inline Husary player
- * - Clean 2x2 quick links to Review, Dictation, Context Reading, Roots
+ * Living, serene, master-crafted Home Screen:
+ * - Greeting + clean Hijri date + minimal diamond hairline
+ * - Living Garden Hero with ONE big burnished-gold "Продолжить" CTA + Smart Ayah-Unlock nudge
+ * - Circular Coverage Ring + Calm Weekly Rhythm + "Слово дня" Parchment Card + Al-Fatiha goal
+ * - Curated Verified Daily Guidance Ayah with inline Husary player
+ * - Vibrant Jewel-Toned Sections Hub (Alphabet, 7 Surahs, Practice/Dictation, Tajwid, Grammar, Roots & 18,993 Forms)
+ * - Calm Milestones ("Вехи пути") — no streaks, no timers, no guilt
  */
+
 
 
 
@@ -2431,8 +3001,6 @@ function renderHomeView(data, state, uiState) {
   const lang = state.lang;
   const loc = LOCALE_MAP[lang] || 'ru-RU';
   const learnedCount = Object.keys(state.learned).length;
-  const dueIndices = getDueWordIndices(state, 50);
-  const dueCount = dueIndices.length;
   const totalEntries = data.meta.tableEntries;
   const currentLvl = getCurrentLevel(state, totalEntries);
   const coverage = computeCoverage(state, data.words, data.meta.freqSum);
@@ -2440,7 +3008,17 @@ function renderHomeView(data, state, uiState) {
   const daysCount = state.studyDays.length;
   const hijri = formatHijriDate(lang);
 
-  // Determine the single clearest primary action for "Продолжить"
+  const rec = getSmartHomeRecommendation(state, data);
+  const garden = getGardenOverview(state);
+  const gardenStageName = t('gardenStages', lang)[garden.stage] || '';
+  const wotdIdx = getWordOfTheDayIdx(data);
+  const wotd = data.words[wotdIdx];
+  const week = getWeeklyRhythm(state, lang);
+  const milestones = computeMilestones(state, data);
+  const milestonesDone = milestones.filter((m) => m.done).length;
+  const upcomingMilestones = milestones.filter((m) => !m.done).slice(0, 3);
+
+  // Single clearest primary CTA
   let primaryAction = 'start-lesson';
   let primaryLabel = learnedCount === 0 ? t('startFirstLesson', lang) : t('continueBtn', lang);
   let primarySub = t('nextLessonHint', lang, state.lessonSize, currentLvl);
@@ -2449,104 +3027,139 @@ function renderHomeView(data, state, uiState) {
     primaryAction = 'open-alphabet';
     primaryLabel = t('continueBtn', lang);
     primarySub = t('beginnerHint', lang, state.alphaDone.length, data.alphabet.length);
-  } else if (dueCount > 0) {
+  } else if (rec.dueCount > 0) {
     primaryAction = 'open-srs';
     primaryLabel = `${t('continueBtn', lang)} · ${t('quickSrs', lang)}`;
-    primarySub = t('dueWordsHint', lang, dueCount);
+    primarySub = t('dueWordsHint', lang, rec.dueCount);
   }
 
-  // Daily verified Quranic guidance ayah (deterministic by calendar day + user can step to another)
+  // Daily curated verified guidance ayah
   const refs = data.guidanceRefs;
   const dayNum = Math.floor(Date.UTC(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 86400000);
   const guidanceIdx = (dayNum + (uiState.guidanceOffset || 0)) % refs.length;
   const guidanceRef = refs[guidanceIdx] || '1:1';
 
+  const fatiha = rec.fatiha;
+  const fatihaName = fatiha ? (lang === 'de' ? fatiha.de : lang === 'en' ? fatiha.en : fatiha.ru) : '';
+
   return `
-    <div style="margin-bottom:14px;">
+    <!-- GREETING + HIJRI DATE -->
+    <div class="greeting-block rise">
       <p class="ar greeting-ar" dir="rtl">${esc(t('greeting', lang))}</p>
       ${hijri ? `<p class="small-note" style="margin-top:2px;">${esc(hijri)}</p>` : ''}
+      <div class="diamond-divider" aria-hidden="true"><span>◦ ◇ ◦</span></div>
     </div>
 
     ${!isStorageAvailable() ? `
-      <div class="card-soft" style="margin-bottom:14px;border-color:var(--gold-border);">
+      <div class="card-soft" style="margin-bottom:12px;border-color:var(--gold-border);">
         <p class="small-note">${esc(t('storageUnavailable', lang))}</p>
       </div>
     ` : ''}
 
-    <!-- ONE PRIMARY FOCUS: HERO CONTINUE CARD -->
-    <section class="card-hero" aria-label="${esc(t('continueBtn', lang))}">
-      <p class="eyebrow">${esc(t('appSubtitle', lang))}</p>
-      <h1 class="h1" style="color:var(--on-emerald);margin-bottom:6px;">${esc(t('appName', lang))}</h1>
-      <p class="muted" style="margin-bottom:18px;">${esc(primarySub)}</p>
-      <button type="button" class="btn btn-hero" data-home-action="${primaryAction}">
-        <span>${esc(primaryLabel)}</span>
-        ${Icons.arrowRight(18)}
-      </button>
-      ${dueCount > 0 ? `
-        <button type="button" class="btn btn-outline btn-full btn-sm" style="margin-top:10px;" data-home-action="start-lesson">
+    <!-- LIVING GARDEN & PRIMARY CONTINUE HERO -->
+    <section class="card rise" aria-label="${esc(t('continueBtn', lang))}">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
+        <span class="plant-sway">${plantSvg(garden.stage, 58)}</span>
+        <div style="min-width:0;flex:1;">
+          <p class="eyebrow" style="margin:0 0 2px;">${esc(t('libGarden', lang))} · ${esc(gardenStageName)}</p>
+          <h1 style="margin:0 0 3px;font-size:20px;">${garden.count > 0 ? esc(t('gardenPlantsCount', lang, garden.count)) : esc(t('gardenEmptyHint', lang))}</h1>
+          <p class="small-note">${esc(primarySub)}</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
+        <button type="button" class="btn btn-primary" data-home-action="${primaryAction}">
+          <span>${esc(primaryLabel)}</span>
+          ${Icons.arrowRight(18)}
+        </button>
+        <button type="button" class="btn btn-secondary" data-nav="library" data-library-tab="garden">
+          <span>${esc(t('libGarden', lang))}</span>
+        </button>
+      </div>
+
+      ${rec.dueCount > 0 ? `
+        <button type="button" class="btn btn-outline btn-full btn-sm" style="margin-top:8px;" data-home-action="start-lesson">
           <span>${esc(t('startLesson', lang))} (${state.lessonSize})</span>
         </button>
       ` : ''}
+
+      ${rec.nextAyah && rec.nextAyah.missing.length <= 4 ? `
+        <div class="card-soft" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <p class="small-note" style="flex:1;min-width:160px;">
+            <strong>${esc(t('unlockAyahTitle', lang, rec.nextAyah.ref, rec.nextAyah.missing.length))}</strong>
+          </p>
+          <button type="button" class="btn btn-secondary btn-sm" data-unlock-ayah-words="${rec.nextAyah.missing.join(',')}">
+            <span>${esc(t('unlockAyahBtn', lang))}</span>
+          </button>
+        </div>
+      ` : ''}
     </section>
 
-    <!-- HONEST CALM PROGRESS (NO STREAKS, NO POINTS, NO GUILT) -->
-    <section aria-label="${esc(t('coverageLabel', lang))}">
-      <div class="stats-grid">
-        <div class="stat-tile">
-          <div class="stat-value">${daysCount.toLocaleString(loc)}</div>
-          <div class="stat-label">${esc(t('daysOnPath', lang))}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-value">${esc(coverageStr)}</div>
-          <div class="stat-label">${esc(t('coverageLabel', lang))}</div>
-        </div>
-        <div class="stat-tile">
-          <div class="stat-value">${learnedCount.toLocaleString(loc)}</div>
-          <div class="stat-label">${esc(t('learnedEntries', lang))}</div>
+    <!-- PROGRESS RING + WEEKLY RHYTHM + WORD OF THE DAY -->
+    <section class="card rise" aria-label="${esc(t('coverageLabel', lang))}">
+      <div class="ring-row">
+        ${renderCoverageRing(coverage, 64)}
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;">
+            <strong style="font-size:26px;letter-spacing:-0.02em;">${esc(coverageStr)}</strong>
+            <span class="small-note">${esc(t('coverageLabel', lang))}</span>
+          </div>
+          <p class="small-note" style="margin-top:2px;">
+            ${learnedCount.toLocaleString(loc)} / ${totalEntries.toLocaleString(loc)} · ${esc(t('levelLabel', lang))} ${currentLvl} · ${esc(t('daysOnPath', lang))}: <strong>${daysCount.toLocaleString(loc)}</strong>
+          </p>
         </div>
       </div>
 
-      <div class="card" style="margin-top:10px;padding:14px 16px;">
-        <div class="progress-track" role="progressbar" aria-valuenow="${Math.round(coverage)}" aria-valuemin="0" aria-valuemax="100">
-          <div class="progress-fill" style="width:${Math.max(coverage > 0 ? 1.5 : 0, coverage).toFixed(2)}%"></div>
-        </div>
-        <p class="small-note" style="margin-top:8px;">${esc(t('honestCountShort', lang, learnedCount, totalEntries))}</p>
+      <!-- Calm Weekly Presence Strip -->
+      <div class="week-strip" aria-label="${esc(t('weeklyRhythm', lang))}">
+        ${week
+          .map((d) => `
+            <div class="week-day">
+              <span>${esc(d.label)}</span>
+              <span class="week-dot ${d.done ? 'is-done' : ''} ${d.isToday ? 'is-today' : ''}">
+                ${d.done ? Icons.check(14) : ''}
+              </span>
+            </div>
+          `)
+          .join('')}
       </div>
-    </section>
 
-    <!-- CLEAN 2x2 QUICK PRACTICE SHORTCUTS -->
-    <section class="quick-grid" aria-label="${esc(t('navPractice', lang))}">
-      <button type="button" class="quick-tile" data-nav="practice" data-practice-tab="srs">
-        <span class="quick-icon">${Icons.repeat(19)}</span>
-        <span>
-          <span style="display:block;">${esc(t('quickSrs', lang))}</span>
-          <span class="small-note" style="font-weight:500;">${dueCount > 0 ? dueCount : '—'}</span>
-        </span>
-      </button>
-      <button type="button" class="quick-tile" data-nav="practice" data-practice-tab="dictation">
-        <span class="quick-icon">${Icons.headphones(19)}</span>
-        <span>${esc(t('quickDictation', lang))}</span>
-      </button>
-      <button type="button" class="quick-tile" data-nav="practice" data-practice-tab="context">
-        <span class="quick-icon">${Icons.bookOpen(19)}</span>
-        <span>${esc(t('quickContext', lang))}</span>
-      </button>
-      <button type="button" class="quick-tile" data-nav="practice" data-practice-tab="roots">
-        <span class="quick-icon">${Icons.roots(19)}</span>
-        <span>${esc(t('quickRoots', lang))}</span>
-      </button>
-    </section>
+      <p class="small-note" style="margin-top:10px;">${esc(t('gateInsight', lang, rec.toNextGate, rec.nextGate))}</p>
 
-    <div class="hairline"></div>
+      <!-- WORD OF THE DAY (Crisp #FAF7F0 Parchment Card like IMG_4181) -->
+      ${wotd ? `
+        <div style="margin-top:14px;">
+          <button type="button" class="wotd-btn" data-open-word="${wotdIdx}">
+            <span class="ar" dir="rtl" style="font-size:34px;line-height:1.4;flex-shrink:0;">${esc(wordAr(wotd))}</span>
+            <span style="min-width:0;flex:1;">
+              <span style="display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#46544D;">${esc(t('wordOfDay', lang))}</span>
+              <span style="display:block;font-size:16px;font-weight:800;color:#16221C;">${esc(wordMeaning(wotd, lang))}</span>
+              ${state.showTranslit ? `<span style="display:block;font-size:13px;color:#46544D;">${esc(wordTranslit(wotd, lang))} · ${wotd[1]}×</span>` : ''}
+            </span>
+            <span style="color:#46544D;flex-shrink:0;">${Icons.arrowRight(18)}</span>
+          </button>
+        </div>
+      ` : ''}
+
+      ${fatiha ? `
+        <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <p class="small-note" style="flex:1;min-width:170px;">${esc(t('surahGoalLine', lang, fatihaName, fatiha.learnedWords, fatiha.totalWords))}</p>
+          <button type="button" class="btn btn-outline btn-sm" data-open-surah-idx="0">${esc(t('openSurahBtn', lang))}</button>
+        </div>
+      ` : ''}
+
+      <div class="hairline" style="margin:12px 0 8px;"></div>
+      <p class="small-note">${esc(t('honestCountCompact', lang))}</p>
+    </section>
 
     <!-- VERIFIED DAILY GUIDANCE AYAH -->
-    <section class="card" aria-label="${esc(t('dailyGuidance', lang))}">
+    <section class="card rise" aria-label="${esc(t('dailyGuidance', lang))}">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
         <div>
           <p class="eyebrow" style="margin:0;">${esc(t('dailyGuidance', lang))}</p>
           <p class="small-note">${esc(t('dailyGuidanceSub', lang))}</p>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" data-next-guidance="1">
+        <button type="button" class="btn btn-secondary btn-sm" data-next-guidance="1">
           ${Icons.refresh(15)}
           <span>${esc(t('anotherAyah', lang))}</span>
         </button>
@@ -2554,7 +3167,116 @@ function renderHomeView(data, state, uiState) {
       ${renderAyahBlock(guidanceRef, data, state, {
         audioId: `guidance-${guidanceRef}`,
         audioError: uiState.audioErrorId === `guidance-${guidanceRef}`,
+        onDark: true,
       })}
+    </section>
+
+    <!-- JEWEL-TONED SECTIONS HUB (Clean typography, zero broken word-wraps!) -->
+    <section class="rise" style="margin-top:16px;" aria-label="${esc(t('sectionsTitle', lang))}">
+      <h2 style="margin:0 0 10px 4px;">${esc(t('sectionsTitle', lang))}</h2>
+
+      <button type="button" class="section-banner" data-nav="library" data-library-tab="alphabet">
+        <span style="display:flex;align-items:center;gap:12px;min-width:0;">
+          <span class="ar" style="padding:4px 12px;border-radius:999px;background:rgba(255,255,255,0.14);font-size:20px;line-height:1.3;flex-shrink:0;">ا ب ت</span>
+          <span style="min-width:0;">
+            <span style="display:block;font-size:16px;font-weight:800;">${esc(t('libAlphabet', lang))}</span>
+            <span style="display:block;font-size:12.5px;opacity:0.9;">${state.alphaDone.length} / ${data.alphabet.length}</span>
+          </span>
+        </span>
+        ${Icons.arrowRight(18)}
+      </button>
+
+      <div class="sections-grid">
+        <button type="button" class="sec-tile sec-tile-emerald" data-nav="library" data-library-tab="surahs">
+          <div class="sec-tile-head">
+            <span class="sec-tile-icon">${Icons.bookOpen(19)}</span>
+            ${Icons.arrowRight(16)}
+          </div>
+          <div>
+            <div class="sec-tile-title">${esc(t('libSurahs', lang))}</div>
+            <div class="sec-tile-sub">${data.surahs.length} · ${fatiha ? `${fatiha.learnedWords}/${fatiha.totalWords}` : ''}</div>
+          </div>
+        </button>
+
+        <button type="button" class="sec-tile sec-tile-gold" data-nav="practice" data-practice-tab="dictation">
+          <div class="sec-tile-head">
+            <span class="sec-tile-icon">${Icons.headphones(19)}</span>
+            ${Icons.arrowRight(16)}
+          </div>
+          <div>
+            <div class="sec-tile-title">${esc(t('quickDictation', lang))}</div>
+            <div class="sec-tile-sub">${esc(t('quickSrs', lang))}: ${rec.dueCount}</div>
+          </div>
+        </button>
+
+        <button type="button" class="sec-tile sec-tile-teal" data-nav="library" data-library-tab="tajwid">
+          <div class="sec-tile-head">
+            <span class="sec-tile-icon">${Icons.volume(19)}</span>
+            ${Icons.arrowRight(16)}
+          </div>
+          <div>
+            <div class="sec-tile-title">${esc(t('libTajwid', lang))}</div>
+            <div class="sec-tile-sub">${state.tajDone.length} / ${data.tajwid.length}</div>
+          </div>
+        </button>
+
+        <button type="button" class="sec-tile sec-tile-plum" data-nav="library" data-library-tab="grammar">
+          <div class="sec-tile-head">
+            <span class="sec-tile-icon">${Icons.library(19)}</span>
+            ${Icons.arrowRight(16)}
+          </div>
+          <div>
+            <div class="sec-tile-title">${esc(t('libGrammar', lang))}</div>
+            <div class="sec-tile-sub">${data.grammar.length}</div>
+          </div>
+        </button>
+
+        <button type="button" class="sec-tile sec-tile-sapphire" data-nav="practice" data-practice-tab="roots">
+          <div class="sec-tile-head">
+            <span class="sec-tile-icon">${Icons.roots(19)}</span>
+            ${Icons.arrowRight(16)}
+          </div>
+          <div>
+            <div class="sec-tile-title">${esc(t('quickRoots', lang))}</div>
+            <div class="sec-tile-sub">18 993</div>
+          </div>
+        </button>
+
+        <button type="button" class="sec-tile sec-tile-forest" data-nav="practice" data-practice-tab="context">
+          <div class="sec-tile-head">
+            <span class="sec-tile-icon">${Icons.practice(19)}</span>
+            ${Icons.arrowRight(16)}
+          </div>
+          <div>
+            <div class="sec-tile-title">${esc(t('quickContext', lang))}</div>
+            <div class="sec-tile-sub">${data.contextAyahs.length}</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- CALM MILESTONES ("Вехи пути" — zero pressure, pure encouragement) -->
+    <section class="card rise" style="margin-top:14px;" aria-label="${esc(t('milestonesTitle', lang))}">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+        <h2 style="margin:0;">${esc(t('milestonesTitle', lang))}</h2>
+        <span class="chip">${milestonesDone} / ${milestones.length}</span>
+      </div>
+
+      ${(upcomingMilestones.length ? upcomingMilestones : milestones.slice(0, 3))
+        .map((m) => {
+          const pair = m[lang] || m.ru;
+          return `
+            <div class="milestone-row">
+              ${renderCoverageRing(m.pct, 42)}
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:800;font-size:14.5px;">${esc(pair[0])}</div>
+                <div class="small-note">${esc(pair[1])}</div>
+              </div>
+              <span class="chip">${Math.min(m.cur, m.target)}/${m.target}</span>
+            </div>
+          `;
+        })
+        .join('')}
     </section>
   `;
 }
@@ -2562,33 +3284,30 @@ function renderHomeView(data, state, uiState) {
 // --- views/lesson.js ---
 /**
  * Unified 4-Step Calm Lesson Engine (default 5–7 words):
- * Step 0: Новые слова (New words with verified GA example ayah + Husary audio)
- * Step 1: Чтение в контексте (ONLY verified ayahs where all tracked words are learned or in this lesson)
- * Step 2: Практика (Calm recognition practice for this lesson's words)
- * Step 3: Размышление (Quiet reflection on a verified ayah + save progress to localStorage)
+ * Step 0: Новые слова — iconic warm #FAF7F0 parchment card with living plant stage, root letter tiles, word-forms boost & Husary ayah
+ * Step 1: Чтение в контексте — ONLY verified ayahs where all tracked words are learned or in this lesson
+ * Step 2: Практика — POS-matched smart distractors
+ * Step 3: Размышление — quiet reflection on verified ayah + save to localStorage
  */
 
 
 
+
 function createLessonSession(wordIndices, data, lang) {
-  // Build calm practice questions for words that have a verified meaning in the current language
   const practiceQuestions = [];
   const poolWithMeanings = wordIndices.filter((wi) => !!wordMeaning(data.words[wi], lang));
 
   for (const wi of poolWithMeanings) {
     const correct = wordMeaning(data.words[wi], lang);
     const distractors = new Set([correct]);
-    // Prefer distractors from the current lesson first, then nearby high-frequency words
+    for (const d of pickSmartDistractors(wi, data, lang, 3)) {
+      if (distractors.size >= 4) break;
+      distractors.add(d.m);
+    }
     for (const other of shuffle(poolWithMeanings)) {
       if (distractors.size >= 4) break;
       const m = wordMeaning(data.words[other], lang);
       if (m) distractors.add(m);
-    }
-    let cursor = Math.max(0, wi - 15);
-    while (distractors.size < 4 && cursor < data.words.length) {
-      const m = wordMeaning(data.words[cursor], lang);
-      if (m) distractors.add(m);
-      cursor += 3;
     }
     practiceQuestions.push({
       wi,
@@ -2599,7 +3318,7 @@ function createLessonSession(wordIndices, data, lang) {
 
   return {
     words: wordIndices,
-    step: 0, // 0..3, 4 = done
+    step: 0,
     wordCursor: 0,
     practiceCursor: 0,
     pickedOption: null,
@@ -2618,14 +3337,12 @@ function renderLessonModal(lesson, data, state, uiState) {
     t('stepReflection', lang),
   ];
 
-  // Find verified context ayahs where ALL tracked words are in (already learned ∪ current lesson)
   const knownSet = new Set(Object.keys(state.learned).map(Number));
   for (const wi of lesson.words) knownSet.add(wi);
   const unlockedContext = data.contextAyahs.filter(([, idxs]) =>
     idxs.length > 0 && idxs.every((i) => knownSet.has(i))
   );
 
-  // Choose reflection ayah: prefer an unlocked context ayah that contains a lesson word, else example ayah of word 0
   const lessonSet = new Set(lesson.words);
   const matchingCtx = unlockedContext.find(([, idxs]) => idxs.some((i) => lessonSet.has(i)));
   const reflectionRef = matchingCtx
@@ -2633,17 +3350,23 @@ function renderLessonModal(lesson, data, state, uiState) {
     : wordAyahRef(data.words[lesson.words[0]]) || data.guidanceRefs[0] || '1:1';
   const reflectionWords = matchingCtx ? matchingCtx[1] : null;
 
+  // Overall progress bar inside header (like IMG_4175)
+  const totalUnits = lesson.words.length + 1 + Math.max(1, lesson.questions.length) + 1;
+  let currentUnit = 1;
+  if (lesson.step === 0) currentUnit = lesson.wordCursor + 1;
+  else if (lesson.step === 1) currentUnit = lesson.words.length + 1;
+  else if (lesson.step === 2) currentUnit = lesson.words.length + 1 + lesson.practiceCursor + 1;
+  else currentUnit = totalUnits;
+  const barPct = Math.min(100, Math.round((currentUnit / totalUnits) * 100));
+
   let bodyHtml = '';
   let footerHtml = '';
 
   if (lesson.step === 4) {
-    // Completed
     bodyHtml = `
-      <div style="text-align:center;padding:24px 8px;">
-        <div style="width:60px;height:60px;border-radius:50%;margin:0 auto 14px;display:grid;place-items:center;background:var(--emerald-soft);color:var(--emerald);border:1.5px solid var(--gold-border);">
-          ${Icons.check(28)}
-        </div>
-        <h2 class="h1" style="margin-bottom:8px;">${esc(t('lessonComplete', lang))}</h2>
+      <div class="card-parchment" style="text-align:center;padding:28px 18px;">
+        <span class="plant-sway">${plantSvg(2, 68)}</span>
+        <h2 class="h1" style="margin:10px 0 8px;">${esc(t('lessonComplete', lang))}</h2>
         <p class="muted" style="margin-bottom:18px;">${esc(t('lessonCompleteDesc', lang, lesson.words.length))}</p>
         <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
           ${lesson.words
@@ -2659,7 +3382,7 @@ function renderLessonModal(lesson, data, state, uiState) {
       </div>
     `;
   } else if (lesson.step === 0) {
-    // STEP 1: NEW WORDS (1 focused card at a time so phone screen stays calm & spacious)
+    // STEP 1: ICONIC WARM #FAF7F0 PARCHMENT CARD (like IMG_4175, upgraded!)
     const wi = lesson.words[lesson.wordCursor];
     const w = data.words[wi];
     const meaning = wordMeaning(w, lang);
@@ -2667,24 +3390,22 @@ function renderLessonModal(lesson, data, state, uiState) {
     const root = wordRoot(w);
     const ref = wordAyahRef(w);
     const tr = wordTranslit(w, lang);
+    const formsCount = getWordFormsForLemma(data, wi).length;
+    const stageName = t('gardenStages', lang)[1] || '';
 
     bodyHtml = `
-      <div class="card" style="text-align:center;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <span class="chip">${lesson.wordCursor + 1} / ${lesson.words.length}</span>
-          <span class="small-note">#${(wi + 1).toLocaleString(loc)}</span>
-        </div>
-        <p class="ar ar-word-lg" dir="rtl" style="margin:6px 0 2px;">${esc(wordAr(w))}</p>
-        ${state.showTranslit && tr ? `<p class="muted" style="margin-bottom:8px;">${esc(tr)}</p>` : ''}
-        <p style="font-size:22px;font-weight:800;margin:4px 0 10px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
-
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px;">
-          ${pos ? `<span class="chip">${esc(pos)}</span>` : ''}
-          <span class="chip">${esc(t('freqLabel', lang, wordFreq(w)))}</span>
-          ${root ? `<span class="chip chip-emerald">${esc(t('rootLabel', lang))}: <span class="ar" style="font-size:18px;line-height:1.1;">${esc(root)}</span></span>` : ''}
+      <div class="card-parchment rise">
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:4px;">
+          <div style="text-align:center;">
+            <span class="plant-sway">${plantSvg(1, 52)}</span>
+            <div class="small-note" style="font-size:11.5px;font-weight:700;">${esc(stageName)}</div>
+          </div>
+          <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
         </div>
 
-        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;font-weight:700;margin-bottom:10px;">${esc(tr)}</p>` : ''}
+
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
           <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
             ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
           </button>
@@ -2692,20 +3413,31 @@ function renderLessonModal(lesson, data, state, uiState) {
             ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
           </button>
         </div>
+
+        <p style="text-align:center;font-size:26px;font-weight:800;margin:4px 0 12px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:12px;">
+          ${root ? `<span class="small-note" style="font-weight:800;letter-spacing:.04em;text-transform:uppercase;">${esc(t('rootLabel', lang))}</span> ${renderRootTiles(root, false)}` : ''}
+          ${pos ? `<span class="chip">${esc(pos)}</span>` : ''}
+        </div>
+
+        <p class="small-note" style="text-align:center;margin-bottom:12px;">
+          #${(wi + 1).toLocaleString(loc)} · ${esc(t('freqLabel', lang, wordFreq(w)))}${formsCount > 1 ? ` · ${esc(t('formsBoostHint', lang, formsCount))}` : ''}
+        </p>
+
+        ${ref && data.ayahs[ref] ? `
+          <div class="card-soft">
+            <p class="eyebrow">${esc(t('inAyah', lang))}</p>
+            ${renderAyahBlock(ref, data, state, {
+              highlightWord: wordAr(w),
+              audioId: `lesson-w-${wi}`,
+              audioError: uiState.audioErrorId === `lesson-w-${wi}`,
+            })}
+          </div>
+        ` : ''}
       </div>
 
-      ${ref && data.ayahs[ref] ? `
-        <div class="card" style="margin-top:12px;">
-          <p class="eyebrow">${esc(t('inAyah', lang))}</p>
-          ${renderAyahBlock(ref, data, state, {
-            highlightWord: wordAr(w),
-            audioId: `lesson-w-${wi}`,
-            audioError: uiState.audioErrorId === `lesson-w-${wi}`,
-          })}
-        </div>
-      ` : ''}
-
-      <p class="small-note" style="margin-top:12px;">${esc(t('teacherNote', lang))}</p>
+      <p class="small-note" style="margin-top:12px;text-align:center;">${esc(t('teacherNote', lang))}</p>
     `;
 
     const isLastWord = lesson.wordCursor >= lesson.words.length - 1;
@@ -2713,20 +3445,19 @@ function renderLessonModal(lesson, data, state, uiState) {
       <div style="display:flex;gap:10px;">
         ${lesson.wordCursor > 0 ? `<button type="button" class="btn btn-secondary" data-lesson-word-delta="-1">${Icons.arrowLeft(17)}</button>` : ''}
         <button type="button" class="btn btn-primary btn-full" data-lesson-word-delta="1">
-          <span>${esc(isLastWord ? `${t('nextStep', lang)}: ${t('stepContext', lang)}` : t('nextStep', lang))}</span>
+          <span>${esc(isLastWord ? `${t('nextStep', lang)}: ${t('stepContext', lang)}` : t('understoodNext', lang))}</span>
           ${Icons.arrowRight(17)}
         </button>
       </div>
     `;
   } else if (lesson.step === 1) {
-    // STEP 2: READING IN CONTEXT (ONLY verified ayahs where all tracked words are known)
     bodyHtml = `
-      <p class="muted" style="margin-bottom:14px;">${esc(t('ctxDesc', lang, unlockedContext.length, data.contextAyahs.length))}</p>
+      <p class="muted" style="margin-bottom:12px;">${esc(t('ctxDesc', lang, unlockedContext.length, data.contextAyahs.length))}</p>
       ${unlockedContext.length > 0
         ? unlockedContext
             .slice(0, 3)
             .map(([ref, idxs]) => `
-              <div class="card" style="margin-bottom:12px;">
+              <div class="card-parchment" style="margin-bottom:12px;">
                 ${renderAyahBlock(ref, data, state, {
                   showWords: idxs,
                   audioId: `lesson-ctx-${ref}`,
@@ -2747,7 +3478,6 @@ function renderLessonModal(lesson, data, state, uiState) {
       </div>
     `;
   } else if (lesson.step === 2) {
-    // STEP 3: PRACTICE
     const q = lesson.questions[lesson.practiceCursor];
     if (!q) {
       bodyHtml = `<div class="card"><p class="muted">${esc(t('noMeaningSource', lang))}</p></div>`;
@@ -2756,9 +3486,9 @@ function renderLessonModal(lesson, data, state, uiState) {
       const w = data.words[q.wi];
       const picked = lesson.pickedOption;
       bodyHtml = `
-        <div class="card">
-          <p class="small-note" style="margin-bottom:6px;">${lesson.practiceCursor + 1} / ${lesson.questions.length}</p>
-          <p class="ar ar-word-lg" dir="rtl" style="margin:6px 0 12px;">${esc(wordAr(w))}</p>
+        <div class="card-parchment rise">
+          <p class="small-note" style="margin-bottom:6px;text-align:center;">${lesson.practiceCursor + 1} / ${lesson.questions.length}</p>
+          <p class="ar ar-word-lg" dir="rtl" style="margin:6px 0 14px;">${esc(wordAr(w))}</p>
           <div class="option-list">
             ${q.options
               .map((opt, idx) => {
@@ -2772,8 +3502,8 @@ function renderLessonModal(lesson, data, state, uiState) {
               .join('')}
           </div>
           ${picked !== null ? `
-            <p style="margin:14px 0 0;font-weight:700;font-size:15px;">
-              ${picked === q.correct ? esc(t('dictCorrect', lang)) : `${esc(q.correct)}`}
+            <p style="margin:14px 0 0;font-weight:800;font-size:15px;text-align:center;">
+              ${picked === q.correct ? esc(t('dictCorrect', lang)) : esc(q.correct)}
             </p>
           ` : ''}
         </div>
@@ -2787,9 +3517,8 @@ function renderLessonModal(lesson, data, state, uiState) {
       `;
     }
   } else if (lesson.step === 3) {
-    // STEP 4: REFLECTION
     bodyHtml = `
-      <div class="card">
+      <div class="card-parchment rise">
         <p class="eyebrow">${esc(t('stepReflection', lang))}</p>
         ${renderAyahBlock(reflectionRef, data, state, {
           showWords: reflectionWords,
@@ -2815,8 +3544,13 @@ function renderLessonModal(lesson, data, state, uiState) {
     <div class="sheet-backdrop" role="dialog" aria-modal="true">
       <div class="sheet-panel">
         <div class="sheet-header">
-          <strong>${esc(lesson.step < 4 ? stepNames[lesson.step] : t('lessonComplete', lang))}</strong>
           <button type="button" class="icon-btn" data-lesson-close="stay" aria-label="${esc(t('close', lang))}">${Icons.close(18)}</button>
+          <div style="flex:1;margin:0 8px;">
+            <div class="progress-track" style="height:8px;">
+              <div class="progress-fill" style="width:${lesson.step === 4 ? 100 : barPct}%;"></div>
+            </div>
+          </div>
+          <span class="small-note" style="font-weight:800;white-space:nowrap;">${lesson.step === 4 ? '✓' : `${currentUnit}/${totalUnits}`}</span>
         </div>
         <div class="sheet-body">
           ${lesson.step < 4 ? `
@@ -4205,7 +4939,10 @@ function bootApp(data) {
           <div class="topbar-inner">
             <button type="button" class="brand" data-nav="home">
               ${data.assets?.emblem ? `<img class="brand-emblem" src="${data.assets.emblem}" alt="">` : ''}
-              <span class="brand-title">${esc(t('appName', lang))}</span>
+              <span class="brand-text">
+                <span class="brand-kicker">${lang === 'de' ? 'KORAN & SUNNA' : lang === 'en' ? 'QURAN & SUNNAH' : 'КОРАН И СУННА'}</span>
+                <span class="brand-title">${esc(t('appName', lang))}</span>
+              </span>
             </button>
             <div class="topbar-actions">
               <div class="lang-group" role="group" aria-label="${esc(t('languageLabel', lang))}">
@@ -4320,6 +5057,32 @@ function bootApp(data) {
         render();
         window.scrollTo({ top: 0 });
       }
+      return;
+    }
+
+    // Smart Ayah-Unlock targeted lesson (learn the exact 1..4 missing words of the nearest ayah)
+    if (btn.hasAttribute('data-unlock-ayah-words')) {
+      stopAllAudio();
+      const ids = btn
+        .getAttribute('data-unlock-ayah-words')
+        .split(',')
+        .map(Number)
+        .filter((x) => Number.isInteger(x) && x >= 0 && x < data.words.length);
+      if (ids.length) {
+        uiState.lesson = createLessonSession(ids, data, state.lang);
+        render();
+      }
+      return;
+    }
+
+    // Open specific Surah directly
+    if (btn.hasAttribute('data-open-surah-idx')) {
+      stopAllAudio();
+      uiState.view = 'library';
+      uiState.libraryTab = 'surahs';
+      uiState.surahIdx = Number(btn.getAttribute('data-open-surah-idx')) || 0;
+      render();
+      window.scrollTo({ top: 0 });
       return;
     }
 

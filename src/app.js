@@ -167,7 +167,10 @@ export function bootApp(data) {
           <div class="topbar-inner">
             <button type="button" class="brand" data-nav="home">
               ${data.assets?.emblem ? `<img class="brand-emblem" src="${data.assets.emblem}" alt="">` : ''}
-              <span class="brand-title">${esc(t('appName', lang))}</span>
+              <span class="brand-text">
+                <span class="brand-kicker">${lang === 'de' ? 'KORAN & SUNNA' : lang === 'en' ? 'QURAN & SUNNAH' : 'КОРАН И СУННА'}</span>
+                <span class="brand-title">${esc(t('appName', lang))}</span>
+              </span>
             </button>
             <div class="topbar-actions">
               <div class="lang-group" role="group" aria-label="${esc(t('languageLabel', lang))}">
@@ -282,6 +285,32 @@ export function bootApp(data) {
         render();
         window.scrollTo({ top: 0 });
       }
+      return;
+    }
+
+    // Smart Ayah-Unlock targeted lesson (learn the exact 1..4 missing words of the nearest ayah)
+    if (btn.hasAttribute('data-unlock-ayah-words')) {
+      stopAllAudio();
+      const ids = btn
+        .getAttribute('data-unlock-ayah-words')
+        .split(',')
+        .map(Number)
+        .filter((x) => Number.isInteger(x) && x >= 0 && x < data.words.length);
+      if (ids.length) {
+        uiState.lesson = createLessonSession(ids, data, state.lang);
+        render();
+      }
+      return;
+    }
+
+    // Open specific Surah directly
+    if (btn.hasAttribute('data-open-surah-idx')) {
+      stopAllAudio();
+      uiState.view = 'library';
+      uiState.libraryTab = 'surahs';
+      uiState.surahIdx = Number(btn.getAttribute('data-open-surah-idx')) || 0;
+      render();
+      window.scrollTo({ top: 0 });
       return;
     }
 

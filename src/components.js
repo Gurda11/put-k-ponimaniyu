@@ -2,7 +2,7 @@
  * Shared UI helpers, XSS escaping, word getters, and verified Ayah block with inline Husary player.
  */
 
-import { Icons } from './icons.js';
+import { Icons, plantSvg } from './icons.js';
 import {
   t,
   formatSurahAyah,
@@ -168,6 +168,32 @@ export function renderAyahBlock(ref, data, state, opts = {}) {
   `;
 }
 
+export function renderRootTiles(root, clickable = true) {
+  const letters = String(root || '')
+    .split('-')
+    .map((x) => x.trim())
+    .filter(Boolean);
+  if (!letters.length) return '';
+  const inner = `<span class="root-tiles">${letters.map((ch) => `<span class="root-tile">${esc(ch)}</span>`).join('')}</span>`;
+  if (!clickable) return inner;
+  return `<button type="button" style="border:none;background:transparent;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;" data-open-root="${esc(root)}">${inner}</button>`;
+}
+
+export function renderCoverageRing(pct, size = 62) {
+  const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+  const r = 24;
+  const c = 2 * Math.PI * r;
+  const offset = c * (1 - clamped / 100);
+  return `
+    <svg width="${size}" height="${size}" viewBox="0 0 60 60" style="flex-shrink:0;" aria-hidden="true">
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(250,247,240,0.14)" stroke-width="5.5"/>
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="#D4AF6A" stroke-width="5.5" stroke-linecap="round"
+        stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+        transform="rotate(-90 30 30)"/>
+    </svg>
+  `;
+}
+
 let wordformsByLemmaCache = null;
 export function getWordFormsForLemma(data, wordIdx) {
   if (!Array.isArray(data.wordforms)) return [];
@@ -190,7 +216,7 @@ export function getWordFormsForLemma(data, wordIdx) {
 }
 
 /**
- * Full Word Detail Modal Sheet (opened from Dictionary, Context Reading, Roots, Surahs).
+ * Full Word Detail Modal Sheet (parchment card floating inside deep emerald frame).
  */
 export function renderWordSheet(wordIdx, data, state, uiState) {
   const w = data.words[wordIdx];
@@ -200,7 +226,10 @@ export function renderWordSheet(wordIdx, data, state, uiState) {
   const pos = wordPos(w, lang);
   const root = wordRoot(w);
   const ref = wordAyahRef(w);
-  const isLearned = !!state.learned[String(wordIdx)];
+  const info = state.learned[String(wordIdx)];
+  const isLearned = !!info;
+  const stageIdx = info ? Math.max(1, Math.min(5, (info.box || 1))) : 0;
+  const stageName = t('gardenStages', lang)[stageIdx] || '';
   const tr = wordTranslit(w, lang);
   const forms = getWordFormsForLemma(data, wordIdx);
 
@@ -212,54 +241,64 @@ export function renderWordSheet(wordIdx, data, state, uiState) {
           <button type="button" class="icon-btn" data-close-sheet="button" aria-label="${esc(t('close', lang))}">${Icons.close(18)}</button>
         </div>
         <div class="sheet-body">
-          <p class="ar ar-word-lg" dir="rtl" style="margin:4px 0 2px;">${esc(wordAr(w))}</p>
-          ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;margin-bottom:8px;">${esc(tr)}</p>` : ''}
-          <p style="text-align:center;font-size:21px;font-weight:800;margin:4px 0 8px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
-
-          <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:14px;">
-            ${pos ? `<span class="chip">${esc(pos)}</span>` : ''}
-            <span class="chip">${esc(t('freqLabel', lang, wordFreq(w)))}</span>
-            ${root ? `<button type="button" class="chip chip-clickable chip-emerald" data-open-root="${esc(root)}">${esc(t('rootLabel', lang))}: <span class="ar" style="font-size:18px;line-height:1.1;">${esc(root)}</span></button>` : ''}
-          </div>
-
-          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-            <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
-              ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
-            </button>
-            <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
-              ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
-            </button>
-          </div>
-
-          ${ref && data.ayahs[ref] ? `
-            <div class="card-soft" style="margin-top:10px;">
-              <p class="eyebrow">${esc(t('inAyah', lang))}</p>
-              ${renderAyahBlock(ref, data, state, {
-                highlightWord: wordAr(w),
-                audioId: `sheet-ayah-${ref}`,
-                audioError: uiState.audioErrorId === `sheet-ayah-${ref}`,
-              })}
-            </div>
-          ` : ''}
-
-          ${forms.length > 0 ? `
-            <div class="card-soft" style="margin-top:12px;">
-              <p class="eyebrow">${esc(t('wordFormsInQuran', lang))} (${forms.length})</p>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl;">
-                ${forms
-                  .slice(0, 18)
-                  .map((wf) => `
-                    <span class="chip" style="direction:ltr;">
-                      <span class="ar" style="font-size:21px;line-height:1.2;">${esc(wf[0])}</span>
-                      <span class="small-note">${wf[1]}×${wf[7] ? ` · ${esc(wf[7])}` : ''}</span>
-                    </span>
-                  `)
-                  .join('')}
+          <div class="card-parchment">
+            <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:4px;">
+              <div style="text-align:center;">
+                <span class="plant-sway">${plantSvg(stageIdx, 46)}</span>
+                <div class="small-note" style="font-size:11px;font-weight:700;">${esc(stageName)}</div>
               </div>
+              <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
             </div>
-          ` : ''}
 
-          <p class="small-note" style="margin-top:14px;">${esc(t('teacherNote', lang))}</p>
+            ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;margin-bottom:6px;font-weight:700;">${esc(tr)}</p>` : ''}
+
+            <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
+              <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
+                ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
+                ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
+              </button>
+            </div>
+
+            <p style="text-align:center;font-size:24px;font-weight:800;margin:4px 0 10px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
+
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:14px;">
+              ${root ? `<span class="small-note" style="font-weight:800;letter-spacing:.04em;text-transform:uppercase;">${esc(t('rootLabel', lang))}</span> ${renderRootTiles(root, true)}` : ''}
+              ${pos ? `<span class="chip">${esc(pos)}</span>` : ''}
+              <span class="chip">${esc(t('freqLabel', lang, wordFreq(w)))}</span>
+            </div>
+
+            ${ref && data.ayahs[ref] ? `
+              <div class="card-soft" style="margin-top:10px;">
+                <p class="eyebrow">${esc(t('inAyah', lang))}</p>
+                ${renderAyahBlock(ref, data, state, {
+                  highlightWord: wordAr(w),
+                  audioId: `sheet-ayah-${ref}`,
+                  audioError: uiState.audioErrorId === `sheet-ayah-${ref}`,
+                })}
+              </div>
+            ` : ''}
+
+            ${forms.length > 0 ? `
+              <div class="card-soft" style="margin-top:12px;">
+                <p class="eyebrow">${esc(t('wordFormsInQuran', lang))} (${forms.length})</p>
+                <div style="display:flex;flex-wrap:wrap;gap:6px;direction:rtl;">
+                  ${forms
+                    .slice(0, 18)
+                    .map((wf) => `
+                      <span class="chip" style="direction:ltr;">
+                        <span class="ar" style="font-size:21px;line-height:1.2;">${esc(wf[0])}</span>
+                        <span class="small-note">${wf[1]}×${wf[7] ? ` · ${esc(wf[7])}` : ''}</span>
+                      </span>
+                    `)
+                    .join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <p class="small-note" style="margin-top:14px;">${esc(t('teacherNote', lang))}</p>
+          </div>
         </div>
         <div class="sheet-footer" style="display:flex;gap:10px;">
           <button type="button" class="btn ${isLearned ? 'btn-secondary' : 'btn-primary'} btn-full" data-toggle-word-learned="${wordIdx}">

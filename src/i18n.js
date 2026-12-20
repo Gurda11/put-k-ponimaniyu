@@ -65,6 +65,44 @@ export const UI = {
   dailyGuidanceSub: { ru: 'Проверенный аят перед учёбой', de: 'Geprüfter Vers vor dem Lernen', en: 'Verified verse before study' },
   anotherAyah: { ru: 'Другой аят', de: 'Anderer Vers', en: 'Another verse' },
 
+  wordOfDay: { ru: 'Слово дня', de: 'Wort des Tages', en: 'Word of the day' },
+  gardenPlantsCount: {
+    ru: (n) => `Растений слов: ${n}`,
+    de: (n) => `Wortpflanzen: ${n}`,
+    en: (n) => `Word plants: ${n}`,
+  },
+  gardenEmptyHint: {
+    ru: 'Первые семена уже ждут в земле',
+    de: 'Die ersten Samen warten schon in der Erde',
+    en: 'Your first seeds are ready to grow',
+  },
+  unlockAyahTitle: {
+    ru: (ref, n) => `Ещё ${n} ${pluralRu(n, 'слово', 'слова', 'слов')} — и откроется аят ${ref}`,
+    de: (ref, n) => `Noch ${n} ${n === 1 ? 'Wort' : 'Wörter'} — dann öffnet sich Vers ${ref}`,
+    en: (ref, n) => `${n} more ${n === 1 ? 'word' : 'words'} to unlock verse ${ref}`,
+  },
+  unlockAyahBtn: { ru: 'Выучить слова аята', de: 'Wörter des Verses lernen', en: 'Learn verse words' },
+  surahGoalLine: {
+    ru: (name, have, total) => `Цель этапа: ${name} по словам · знакомо ${have} из ${total}`,
+    de: (name, have, total) => `Etappenziel: ${name} Wort für Wort · ${have} von ${total}`,
+    en: (name, have, total) => `Stage goal: ${name} word by word · ${have} of ${total}`,
+  },
+  openSurahBtn: { ru: 'Открыть суру', de: 'Sure öffnen', en: 'Open surah' },
+  sectionsTitle: { ru: 'Разделы', de: 'Bereiche', en: 'Sections' },
+  milestonesTitle: { ru: 'Вехи пути', de: 'Meilensteine', en: 'Milestones' },
+  weeklyRhythm: { ru: 'Ритм этой недели (без серий и штрафов)', de: 'Rhythmus dieser Woche (ohne Druck)', en: 'This week’s rhythm (no streaks or penalties)' },
+  formsBoostHint: {
+    ru: (n) => `Это слово встречается в Коране в ${n} ${pluralRu(n, 'форме', 'формах', 'формах')}`,
+    de: (n) => `Kommt im Koran in ${n} Wortformen vor`,
+    en: (n) => `Appears in the Quran in ${n} word forms`,
+  },
+  understoodNext: { ru: 'Понятно, дальше', de: 'Verstanden, weiter', en: 'Got it, next' },
+  gateInsight: {
+    ru: (toGate, nextGate) => `До ворот (${nextGate} слов) осталось ${toGate} · 500 частых слов покрывают ~80% текста Корана`,
+    de: (toGate, nextGate) => `Noch ${toGate} bis Tor ${nextGate} · 500 häufige Wörter decken ~80% des Textes ab`,
+    en: (toGate, nextGate) => `${toGate} words to Gate ${nextGate} · 500 frequent words cover ~80% of the Quran`,
+  },
+
   quickSrs: { ru: 'Повторение', de: 'Wiederholung', en: 'Review' },
   quickDictation: { ru: 'Диктант', de: 'Diktat', en: 'Dictation' },
   quickContext: { ru: 'Чтение в контексте', de: 'Lesen im Kontext', en: 'Context reading' },

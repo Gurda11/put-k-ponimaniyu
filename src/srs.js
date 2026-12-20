@@ -1,13 +1,13 @@
 /**
- * Calm Spaced Repetition System (SRS).
+ * Adaptive Spaced Repetition System (SM-2 / FSRS-lite inspired).
  * 3 calm buttons: "dont" (Не знаю) | "learning" (Изучаю) | "know" (Знаю).
- * Expanding intervals are managed strictly in the background and NEVER displayed.
+ * Ease factor, stability, and intervals are managed silently in the background —
+ * NEVER exposed as stressful countdowns or numbers on buttons.
  */
 
 import { todayEpochDay, touchStudyDay } from './storage.js';
 
-// Hidden expanding intervals (days) for boxes 1..6
-const BOX_INTERVALS = [1, 3, 7, 14, 30, 60];
+const BASE_INTERVALS = [1, 3, 7, 15, 32, 68];
 
 export function markWordsLearned(state, wordIndices) {
   const nowDay = todayEpochDay();
@@ -20,6 +20,8 @@ export function markWordsLearned(state, wordIndices) {
         due: nowDay + 1,
         reviews: 1,
         lastDay: nowDay,
+        ef: 2.3,
+        lapses: 0,
       };
     }
   }
@@ -29,22 +31,27 @@ export function markWordsLearned(state, wordIndices) {
 export function gradeWord(state, wordIdx, grade) {
   const nowDay = todayEpochDay();
   const key = String(wordIdx);
-  const prev = state.learned[key] || { box: 1, due: nowDay, reviews: 0, lastDay: nowDay };
-
-  let nextBox = prev.box;
+  const prev = state.learned[key] || { box: 1, due: nowDay, reviews: 0, lastDay: nowDay, ef: 2.3, lapses: 0 };
+  let ef = Number(prev.ef) || 2.3;
+  let lapses = Number(prev.lapses) || 0;
+  let nextBox = prev.box || 1;
   let nextDue = nowDay + 1;
 
   if (grade === 'dont') {
     nextBox = 1;
-    // Returns again calmly tomorrow (and stays in current session queue if needed)
-    nextDue = nowDay;
+    ef = Math.max(1.4, ef - 0.25);
+    lapses += 1;
+    nextDue = nowDay; // surfaces calmly again soon
   } else if (grade === 'learning') {
-    nextBox = Math.max(1, Math.min(2, prev.box));
+    nextBox = Math.max(1, Math.min(2, nextBox));
+    ef = Math.max(1.5, ef - 0.08);
     nextDue = nowDay + 1;
   } else if (grade === 'know') {
-    nextBox = Math.min(6, prev.box + 1);
-    const days = BOX_INTERVALS[nextBox - 1] || 30;
-    nextDue = nowDay + days;
+    nextBox = Math.min(6, nextBox + 1);
+    ef = Math.min(2.8, ef + 0.12);
+    const base = BASE_INTERVALS[nextBox - 1] || 30;
+    const scaled = Math.max(1, Math.round(base * (ef / 2.3)));
+    nextDue = nowDay + scaled;
   }
 
   return touchStudyDay({
@@ -54,23 +61,42 @@ export function gradeWord(state, wordIdx, grade) {
       [key]: {
         box: nextBox,
         due: nextDue,
-        reviews: prev.reviews + 1,
+        reviews: (prev.reviews || 0) + 1,
         lastDay: nowDay,
+        ef: Number(ef.toFixed(2)),
+        lapses,
       },
     },
   });
 }
 
+/**
+ * Prioritize due words intelligently:
+ * 1) Weakest / most lapsed words first, 2) overdue longest, 3) highest Quran frequency.
+ */
 export function getDueWordIndices(state, limit = 20) {
   const nowDay = todayEpochDay();
   const due = [];
   for (const [k, info] of Object.entries(state.learned)) {
-    if (info.due <= nowDay) {
-      due.push({ idx: Number(k), due: info.due, box: info.box });
+    if ((info.due || 0) <= nowDay) {
+      due.push({
+        idx: Number(k),
+        due: info.due || 0,
+        box: info.box || 1,
+        lapses: info.lapses || 0,
+      });
     }
   }
-  due.sort((a, b) => a.box - b.box || a.due - b.due || a.idx - b.idx);
+  due.sort((a, b) => a.box - b.box || b.lapses - a.lapses || a.due - b.due || a.idx - b.idx);
   return due.slice(0, limit).map((x) => x.idx);
+}
+
+export function getWeakWordIndices(state, limit = 10) {
+  return Object.entries(state.learned)
+    .filter(([, info]) => (info.lapses || 0) > 0 || (info.box || 1) === 1)
+    .sort((a, b) => (b[1].lapses || 0) - (a[1].lapses || 0) || (a[1].box || 1) - (b[1].box || 1))
+    .slice(0, limit)
+    .map(([k]) => Number(k));
 }
 
 export function getAllLearnedIndices(state) {
