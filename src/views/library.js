@@ -298,17 +298,19 @@ function renderAlphabetTab(data, state, uiState) {
         ${hint ? `<p class="small-note" style="margin:6px 0 10px;">${wrapArabicRuns(hint)}</p>` : ''}
         ${!letterObj.joinsNext ? `<p class="small-note" style="margin-bottom:10px;"><em>${esc(t('nonConnectorNote', lang))}</em></p>` : ''}
 
-        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          ${selIdx > 0 ? `<button type="button" class="btn btn-secondary btn-sm" data-select-alpha="${selIdx - 1}" aria-label="${esc(t('prevStep', lang))}">${Icons.arrowLeft(15)}</button>` : ''}
           ${letterObj.audio ? `
-            <button type="button" class="btn btn-primary btn-sm" data-play-alpha="${selIdx}">
+            <button type="button" class="btn btn-primary btn-sm btn-nowrap" data-play-alpha="${selIdx}">
               ${isPlaying ? Icons.pause(15) : Icons.play(15)}
               <span>${esc(name)}</span>
             </button>
           ` : ''}
-          <button type="button" class="btn ${isDone ? 'btn-secondary' : 'btn-outline'} btn-sm" data-toggle-alpha="${selIdx}">
+          <button type="button" class="btn ${isDone ? 'btn-secondary' : 'btn-outline'} btn-sm btn-nowrap" data-toggle-alpha="${selIdx}">
             ${isDone ? Icons.check(15) : ''}
             <span>${esc(isDone ? t('letterLearned', lang) : t('markLetterLearned', lang))}</span>
           </button>
+          ${selIdx < data.alphabet.length - 1 ? `<button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-select-alpha="${selIdx + 1}"><span>${esc(t('nextLetter', lang))}</span> ${Icons.arrowRight(15)}</button>` : ''}
         </div>
 
         <!-- 4 Positional Forms -->

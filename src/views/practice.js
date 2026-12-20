@@ -157,29 +157,36 @@ function renderSrsTab(data, state, uiState) {
       </div>
       <p class="small-note" style="margin-bottom:14px;">${esc(t('srsDesc', lang))}</p>
 
-      <div class="card-soft" style="text-align:center;padding:22px 16px;">
-        <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
-        ${state.showTranslit && tr ? `<p class="muted" style="margin-top:4px;">${esc(tr)}</p>` : ''}
-        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
-          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">${Icons.volume(15)} <span>${esc(t('listenWord', lang))}</span></button>
-          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span></button>
-        </div>
-      </div>
-
-      ${revealed ? `
-        <div style="text-align:center;margin-top:16px;">
-          <p style="font-size:21px;font-weight:800;margin:0 0 6px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
+      ${!revealed ? `
+        <button type="button" class="srs-flashcard rise" data-srs-reveal="1">
+          <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
+          ${state.showTranslit && tr ? `<p class="muted" style="margin-top:4px;">${esc(tr)}</p>` : ''}
+          <p class="small-note" style="margin-top:10px;opacity:0.85;">${esc(t('tapCardReveal', lang))}</p>
+        </button>
+      ` : `
+        <div class="card-soft rise" style="text-align:center;padding:20px 16px;">
+          <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
+          ${state.showTranslit && tr ? `<p class="muted" style="margin-top:4px;">${esc(tr)}</p>` : ''}
+          <div class="hairline" style="margin:12px 0;"></div>
+          <p style="font-size:22px;font-weight:800;margin:0 0 8px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
           <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;">
             ${wordPos(w, lang) ? `<span class="chip">${esc(wordPos(w, lang))}</span>` : ''}
             ${root ? `<button type="button" class="chip chip-clickable chip-emerald" data-open-root="${esc(root)}">${esc(t('rootLabel', lang))}: <bdi class="ar" dir="rtl" style="font-size:18px;line-height:1.1;">${esc(root)}</bdi></button>` : ''}
             <button type="button" class="chip chip-clickable" data-open-word="${wi}">${esc(t('inAyah', lang))}</button>
           </div>
         </div>
-      ` : `
-        <button type="button" class="btn btn-outline btn-full" style="margin-top:14px;" data-srs-reveal="1">
+      `}
+
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:10px;">
+        <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">${Icons.volume(15)} <span>${esc(t('listenWord', lang))}</span></button>
+        <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span></button>
+      </div>
+
+      ${!revealed ? `
+        <button type="button" class="btn btn-outline btn-full" style="margin-top:10px;" data-srs-reveal="1">
           ${esc(t('srsShowAnswer', lang))}
         </button>
-      `}
+      ` : ''}
 
       <!-- 3 CALM SRS BUTTONS, INTERVALS COMPLETELY HIDDEN -->
       <div class="srs-grid">
@@ -272,15 +279,18 @@ function renderDictationTab(data, state, uiState) {
       </div>
 
       ${item.answered ? `
-        <div class="card-soft" style="margin-top:14px;border-color:${item.isCorrect ? 'var(--done-border)' : 'var(--danger)'};background:${item.isCorrect ? 'var(--done-bg)' : 'var(--danger-soft)'};">
+        <div class="card-soft rise" style="margin-top:14px;border-color:${item.isCorrect ? 'var(--done-border)' : 'var(--danger)'};background:${item.isCorrect ? 'var(--done-bg)' : 'var(--danger-soft)'};">
           <p style="margin:0 0 6px;font-weight:800;color:${item.isCorrect ? 'var(--done-ink)' : 'var(--danger)'};">
-            ${item.isCorrect ? esc(t('dictCorrect', lang)) : `${esc(t('dictWrong', lang))} <bdi class="ar" dir="rtl" style="font-size:26px;color:var(--ink);">${esc(item.targetToken)}</bdi>`}
+            ${item.isCorrect ? esc(uiState.dictAutoPending ? t('dictAutoNext', lang) : t('dictCorrect', lang)) : `${esc(t('dictWrong', lang))} <bdi class="ar" dir="rtl" style="font-size:26px;color:var(--ink);">${esc(item.targetToken)}</bdi>`}
           </p>
           ${meaning ? `<p class="small-note" style="margin-bottom:10px;"><bdi class="ar" dir="rtl" style="font-size:22px;">${esc(wordAr(w))}</bdi> — <strong>${esc(meaning)}</strong></p>` : ''}
-          <button type="button" class="btn btn-primary btn-full" data-dict-next="1">
-            <span>${esc(t('dictNextAyah', lang))}</span>
-            ${Icons.arrowRight(17)}
-          </button>
+          <div style="display:flex;gap:8px;">
+            ${uiState.dictAutoPending ? `<button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-dict-stay="1">${esc(t('stayOnAyah', lang))}</button>` : ''}
+            <button type="button" class="btn btn-primary btn-full" data-dict-next="1">
+              <span>${esc(t('dictNextAyah', lang))}</span>
+              ${Icons.arrowRight(17)}
+            </button>
+          </div>
         </div>
       ` : ''}
 

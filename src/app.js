@@ -26,7 +26,7 @@ import {
   stopAllAudio,
   onAudioChange,
 } from './audio.js';
-import { esc, renderWordSheet } from './components.js';
+import { esc, shuffle, renderWordSheet } from './components.js';
 import { renderHomeView } from './views/home.js';
 import { createLessonSession, renderLessonModal } from './views/lesson.js';
 import { renderPracticeView, buildDictationItem } from './views/practice.js';
@@ -54,6 +54,7 @@ export function bootApp(data) {
     dictMode: 'choose', // 'choose' | 'write'
     dictScope: 'auto',
     dictItem: null,
+    dictAutoPending: false,
     // Context & Roots & Library filters
     contextLimit: 8,
     rootQuery: '',
@@ -73,6 +74,38 @@ export function bootApp(data) {
   };
 
   let toastTimer = null;
+  let autoAdvanceTimer = null;
+
+  function clearAutoAdvance() {
+    if (autoAdvanceTimer) {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+    }
+    uiState.dictAutoPending = false;
+  }
+
+  function advanceLessonPractice() {
+    clearAutoAdvance();
+    if (!uiState.lesson || uiState.lesson.step !== 2) return;
+    if (uiState.lesson.practiceCursor + 1 >= uiState.lesson.questions.length) {
+      uiState.lesson.step = 3;
+      uiState.lesson.pickedOption = null;
+    } else {
+      uiState.lesson.practiceCursor += 1;
+      uiState.lesson.pickedOption = null;
+    }
+    render();
+  }
+
+  function advanceDictationNext() {
+    clearAutoAdvance();
+    if (uiState.view !== 'practice' || uiState.practiceTab !== 'dictation') return;
+    stopAllAudio();
+    const prevWi = uiState.dictItem ? uiState.dictItem.wi : -1;
+    uiState.dictItem = buildDictationItem(data, state, uiState.dictScope, prevWi);
+    render();
+  }
+
   function showToast(msg) {
     uiState.toast = msg;
     render();
@@ -103,6 +136,7 @@ export function bootApp(data) {
   }
 
   function startLesson(startIdx = 0) {
+    clearAutoAdvance();
     stopAllAudio();
     const words = getNextLessonWords(state, data.words.length, state.lessonSize, startIdx);
     if (!words.length) return;
@@ -254,6 +288,7 @@ export function bootApp(data) {
 
     // Navigation
     if (btn.hasAttribute('data-nav')) {
+      clearAutoAdvance();
       stopAllAudio();
       uiState.view = btn.getAttribute('data-nav');
       uiState.confirmReset = false;
@@ -290,6 +325,7 @@ export function bootApp(data) {
 
     // Smart Ayah-Unlock targeted lesson (learn the exact 1..4 missing words of the nearest ayah)
     if (btn.hasAttribute('data-unlock-ayah-words')) {
+      clearAutoAdvance();
       stopAllAudio();
       const ids = btn
         .getAttribute('data-unlock-ayah-words')
@@ -305,6 +341,7 @@ export function bootApp(data) {
 
     // Open specific Surah directly
     if (btn.hasAttribute('data-open-surah-idx')) {
+      clearAutoAdvance();
       stopAllAudio();
       uiState.view = 'library';
       uiState.libraryTab = 'surahs';
@@ -347,6 +384,7 @@ export function bootApp(data) {
 
     // Inline Husary Ayah Audio
     if (btn.hasAttribute('data-play-ayah')) {
+      if (uiState.dictAutoPending) clearAutoAdvance();
       const ref = btn.getAttribute('data-play-ayah');
       const audioId = btn.getAttribute('data-audio-id') || `ayah-${ref}`;
       const rate = Number(btn.getAttribute('data-audio-rate')) || 1;
@@ -387,6 +425,7 @@ export function bootApp(data) {
 
     // Jump to Root Family
     if (btn.hasAttribute('data-open-root')) {
+      clearAutoAdvance();
       const root = btn.getAttribute('data-open-root');
       uiState.openWordIdx = null;
       uiState.view = 'practice';
@@ -400,6 +439,7 @@ export function bootApp(data) {
 
     // Practice tabs
     if (btn.hasAttribute('data-practice-tab')) {
+      clearAutoAdvance();
       stopAllAudio();
       uiState.practiceTab = btn.getAttribute('data-practice-tab');
       if (uiState.practiceTab === 'srs') {
@@ -442,6 +482,7 @@ export function bootApp(data) {
 
     // Dictation actions
     if (btn.hasAttribute('data-dict-mode')) {
+      clearAutoAdvance();
       uiState.dictMode = btn.getAttribute('data-dict-mode');
       if (uiState.dictItem && uiState.dictItem.answered) {
         stopAllAudio();
@@ -451,6 +492,7 @@ export function bootApp(data) {
       return;
     }
     if (btn.hasAttribute('data-dict-scope')) {
+      clearAutoAdvance();
       uiState.dictScope = btn.getAttribute('data-dict-scope');
       uiState.dictItem = buildDictationItem(data, state, uiState.dictScope);
       render();
@@ -463,10 +505,16 @@ export function bootApp(data) {
       }
       return;
     }
+    if (btn.hasAttribute('data-dict-stay')) {
+      clearAutoAdvance();
+      render();
+      return;
+    }
     if (btn.hasAttribute('data-dict-pick')) {
       const idx = Number(btn.getAttribute('data-dict-pick'));
       const item = uiState.dictItem;
       if (item && !item.answered) {
+        clearAutoAdvance();
         const picked = item.options[idx];
         item.picked = picked;
         item.answered = true;
@@ -477,6 +525,10 @@ export function bootApp(data) {
         } else {
           state = touchStudyDay(state);
           saveProgress(state);
+        }
+        if (item.isCorrect) {
+          uiState.dictAutoPending = true;
+          autoAdvanceTimer = setTimeout(() => advanceDictationNext(), 1050);
         }
         render();
       }
@@ -492,10 +544,7 @@ export function bootApp(data) {
       return;
     }
     if (btn.hasAttribute('data-dict-next')) {
-      stopAllAudio();
-      const prevWi = uiState.dictItem ? uiState.dictItem.wi : -1;
-      uiState.dictItem = buildDictationItem(data, state, uiState.dictScope, prevWi);
-      render();
+      advanceDictationNext();
       return;
     }
 
@@ -535,6 +584,7 @@ export function bootApp(data) {
 
     // Lesson Modal actions
     if (btn.hasAttribute('data-lesson-close')) {
+      clearAutoAdvance();
       const target = btn.getAttribute('data-lesson-close');
       stopAllAudio();
       uiState.lesson = null;
@@ -549,6 +599,7 @@ export function bootApp(data) {
       return;
     }
     if (btn.hasAttribute('data-lesson-word-delta')) {
+      clearAutoAdvance();
       stopAllAudio();
       const delta = Number(btn.getAttribute('data-lesson-word-delta'));
       const next = uiState.lesson.wordCursor + delta;
@@ -559,6 +610,7 @@ export function bootApp(data) {
       return;
     }
     if (btn.hasAttribute('data-lesson-step')) {
+      clearAutoAdvance();
       stopAllAudio();
       uiState.lesson.step = Number(btn.getAttribute('data-lesson-step'));
       uiState.lesson.pickedOption = null;
@@ -569,22 +621,30 @@ export function bootApp(data) {
       const idx = Number(btn.getAttribute('data-lesson-pick'));
       const q = uiState.lesson.questions[uiState.lesson.practiceCursor];
       if (q && uiState.lesson.pickedOption === null) {
-        uiState.lesson.pickedOption = q.options[idx];
+        clearAutoAdvance();
+        const picked = q.options[idx];
+        uiState.lesson.pickedOption = picked;
+        if (picked === q.correct) {
+          autoAdvanceTimer = setTimeout(() => advanceLessonPractice(), 650);
+        } else if (!q.isRetry) {
+          // Gently re-ask this missed word once at the end of Step 3 so the user actually masters it
+          uiState.lesson.questions.push({
+            wi: q.wi,
+            correct: q.correct,
+            options: shuffle(q.options),
+            isRetry: true,
+          });
+        }
         render();
       }
       return;
     }
     if (btn.hasAttribute('data-lesson-practice-next')) {
-      if (uiState.lesson.practiceCursor + 1 >= uiState.lesson.questions.length) {
-        uiState.lesson.step = 3;
-      } else {
-        uiState.lesson.practiceCursor += 1;
-        uiState.lesson.pickedOption = null;
-      }
-      render();
+      advanceLessonPractice();
       return;
     }
     if (btn.hasAttribute('data-lesson-finish')) {
+      clearAutoAdvance();
       stopAllAudio();
       state = markWordsLearned(state, uiState.lesson.words);
       saveProgress(state);
@@ -745,6 +805,7 @@ export function bootApp(data) {
     const input = ev.target.querySelector('input[name="arabicAnswer"]');
     const typed = (input ? input.value : item.typed || '').trim();
     if (!typed) return;
+    clearAutoAdvance();
     item.typed = typed;
     item.answered = true;
     const normTyped = normalizeArabic(typed);
@@ -758,12 +819,17 @@ export function bootApp(data) {
       state = touchStudyDay(state);
       saveProgress(state);
     }
+    if (item.isCorrect) {
+      uiState.dictAutoPending = true;
+      autoAdvanceTimer = setTimeout(() => advanceDictationNext(), 1050);
+    }
     render();
   });
 
   // Escape key closes modal/sheet
   window.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape') {
+      clearAutoAdvance();
       if (uiState.openWordIdx !== null) {
         stopAllAudio();
         uiState.openWordIdx = null;

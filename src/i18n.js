@@ -130,6 +130,14 @@ export const UI = {
   finishLesson: { ru: 'Завершить урок', de: 'Lektion abschließen', en: 'Finish lesson' },
   close: { ru: 'Закрыть', de: 'Schließen', en: 'Close' },
   wrongAnswerPrefix: { ru: 'Неверно — правильный ответ:', de: 'Nicht ganz — richtig ist:', en: 'Not quite — correct answer:' },
+  autoNextCorrect: { ru: '✓ Верно — следующее слово…', de: '✓ Richtig — nächstes Wort…', en: '✓ Correct — next word…' },
+  autoNextStep: { ru: '✓ Верно — переходим к размышлению…', de: '✓ Richtig — weiter zum Nachdenken…', en: '✓ Correct — moving to reflection…' },
+  retryLaterHint: { ru: 'Повторим это слово в конце шага', de: 'Wir wiederholen dieses Wort am Ende kurz', en: 'We will review this word once more at the end' },
+  tapCardReveal: { ru: 'Нажми на карточку, чтобы увидеть значение', de: 'Tippe auf die Karte für die Bedeutung', en: 'Tap the card to reveal the meaning' },
+  tapWordListen: { ru: 'Нажми на слово, чтобы послушать', de: 'Tippe auf das Wort zum Anhören', en: 'Tap the word to listen' },
+  stayOnAyah: { ru: 'Остаться', de: 'Hier bleiben', en: 'Stay' },
+  dictAutoNext: { ru: '✓ Верно! Следующий аят…', de: '✓ Richtig! Nächster Vers…', en: '✓ Correct! Next verse…' },
+  nextLetter: { ru: 'Следующая', de: 'Nächster', en: 'Next' },
   lessonExamplesSub: {
     ru: 'Аяты с новыми словами этого урока (прочитай их в контексте):',
     de: 'Verse mit den neuen Wörtern dieser Lektion (im Zusammenhang lesen):',
@@ -186,9 +194,9 @@ export const UI = {
   // SRS
   srsTitle: { ru: 'Повторение', de: 'Wiederholung', en: 'Review' },
   srsDesc: {
-    ru: 'Вспомни значение слова, открой ответ и спокойно выбери одну из трёх кнопок. Интервалы подбираются автоматически.',
-    de: 'Erinnere dich an die Bedeutung, zeige die Antwort und wähle ruhig eine der drei Tasten. Die Abstände steuert die App im Hintergrund.',
-    en: 'Recall the word meaning, reveal the answer, and calmly choose one of three buttons. Intervals are scheduled silently.',
+    ru: 'Вспомни значение слова, нажми на карточку и спокойно выбери одну из трёх кнопок. Интервалы подбираются автоматически.',
+    de: 'Erinnere dich an die Bedeutung, tippe auf die Karte und wähle ruhig eine der drei Tasten. Die Abstände steuert die App im Hintergrund.',
+    en: 'Recall the meaning, tap the card, and calmly choose one of three buttons. Intervals are scheduled silently.',
   },
   srsShowAnswer: { ru: 'Показать значение', de: 'Bedeutung zeigen', en: 'Show meaning' },
   srsDontKnow: { ru: 'Не знаю', de: 'Weiß nicht', en: "Don't know" },

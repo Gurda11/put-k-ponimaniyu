@@ -128,35 +128,37 @@ export function renderLessonModal(lesson, data, state, uiState) {
 
     bodyHtml = `
       <div class="card-parchment rise">
-        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:4px;">
-          <div style="text-align:center;">
-            <span class="plant-sway">${plantSvg(stageIdx, 52)}</span>
-            <div class="small-note" style="font-size:11.5px;font-weight:700;">${esc(stageName)}</div>
-          </div>
-          <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+          <span class="chip" style="padding:3px 10px;gap:5px;">
+            ${plantSvg(stageIdx, 22)}
+            <span style="font-size:12px;">${esc(stageName)}</span>
+          </span>
+          <span class="small-note" style="font-weight:700;">${lesson.wordCursor + 1} / ${lesson.words.length} · #${(wi + 1).toLocaleString(loc)}</span>
         </div>
 
-        ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;font-weight:700;margin-bottom:10px;">${esc(tr)}</p>` : ''}
-
-        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
-            ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
-          </button>
-          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
-            ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
+        <div style="text-align:center;margin:2px 0;">
+          <button type="button" class="word-tap-btn" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0" aria-label="${esc(t('listenWord', lang))}">
+            <span class="ar ar-word-lg" dir="rtl" style="margin:0;line-height:1.5;">${esc(wordAr(w))}</span>
+            <span style="color:#46544D;display:inline-flex;align-items:center;">${Icons.volume(20)}</span>
           </button>
         </div>
 
-        <p style="text-align:center;font-size:26px;font-weight:800;margin:4px 0 12px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
+        <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+          ${state.showTranslit && tr ? `<span class="muted" style="font-weight:700;">${esc(tr)}</span>` : ''}
+          <button type="button" class="chip chip-clickable" style="padding:3px 10px;font-size:12px;" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
+            ${Icons.tempo(13)} <span>0.75×</span>
+          </button>
+        </div>
 
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-bottom:12px;">
+        <p style="text-align:center;font-size:25px;font-weight:800;margin:2px 0 10px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
+
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-bottom:10px;">
           ${root ? `<span class="small-note" style="font-weight:800;letter-spacing:.04em;text-transform:uppercase;">${esc(t('rootLabel', lang))}</span> ${renderRootTiles(root, false)}` : ''}
-          ${pos ? `<span class="chip">${esc(pos)}</span>` : ''}
+          ${pos ? `<span class="chip" style="padding:4px 10px;font-size:12px;">${esc(pos)}</span>` : ''}
+          <span class="chip" style="padding:4px 10px;font-size:12px;">${esc(t('freqLabel', lang, wordFreq(w)))}</span>
         </div>
 
-        <p class="small-note" style="text-align:center;margin-bottom:12px;">
-          #${(wi + 1).toLocaleString(loc)} · ${esc(t('freqLabel', lang, wordFreq(w)))}${formsCount > 1 ? ` · ${esc(t('formsBoostHint', lang, formsCount))}` : ''}
-        </p>
+        ${formsCount > 1 ? `<p class="small-note" style="text-align:center;margin-bottom:10px;">${esc(t('formsBoostHint', lang, formsCount))}</p>` : ''}
 
         ${ref && data.ayahs[ref] ? `
           <div class="card-soft">
@@ -169,8 +171,6 @@ export function renderLessonModal(lesson, data, state, uiState) {
           </div>
         ` : ''}
       </div>
-
-      <p class="small-note" style="margin-top:12px;text-align:center;">${esc(t('teacherNote', lang))}</p>
     `;
 
     const isLastWord = lesson.wordCursor >= lesson.words.length - 1;
@@ -253,35 +253,53 @@ export function renderLessonModal(lesson, data, state, uiState) {
     } else {
       const w = data.words[q.wi];
       const picked = lesson.pickedOption;
+      const isCorrectPick = picked !== null && picked === q.correct;
+      const isWrongPick = picked !== null && picked !== q.correct;
+      const isLastQ = lesson.practiceCursor >= lesson.questions.length - 1;
+
       bodyHtml = `
         <div class="card-parchment rise">
-          <p class="small-note" style="margin-bottom:6px;text-align:center;">${lesson.practiceCursor + 1} / ${lesson.questions.length}</p>
-          <p class="ar ar-word-lg" dir="rtl" style="margin:4px 0 8px;">${esc(wordAr(w))}</p>
-          <div style="display:flex;justify-content:center;margin-bottom:14px;">
-            <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
-              ${Icons.volume(15)} <span>${esc(t('listenWord', lang))}</span>
+          <p class="small-note" style="margin-bottom:4px;text-align:center;font-weight:700;">${lesson.practiceCursor + 1} / ${lesson.questions.length}</p>
+          <div style="text-align:center;margin:2px 0 12px;">
+            <button type="button" class="word-tap-btn" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0" aria-label="${esc(t('listenWord', lang))}">
+              <span class="ar ar-word-lg" dir="rtl" style="margin:0;line-height:1.5;">${esc(wordAr(w))}</span>
+              <span style="color:#46544D;display:inline-flex;align-items:center;">${Icons.volume(19)}</span>
             </button>
           </div>
           <div class="option-list">
             ${q.options
               .map((opt, idx) => {
                 let cls = 'option-btn';
+                let attrs = `data-lesson-pick="${idx}"`;
                 if (picked !== null) {
-                  if (opt === q.correct) cls += ' is-correct';
-                  else if (opt === picked) cls += ' is-wrong';
+                  if (opt === q.correct) {
+                    cls += ' is-correct';
+                    // On a wrong pick, tapping the green right option also advances immediately
+                    attrs = isWrongPick ? 'data-lesson-practice-next="1"' : 'disabled';
+                  } else if (opt === picked) {
+                    cls += ' is-wrong';
+                    attrs = 'disabled';
+                  } else {
+                    attrs = 'disabled';
+                  }
                 }
-                return `<button type="button" class="${cls}" ${picked !== null ? 'disabled' : ''} data-lesson-pick="${idx}">${esc(opt)}</button>`;
+                return `<button type="button" class="${cls}" ${attrs}>${esc(opt)}</button>`;
               })
               .join('')}
           </div>
-          ${picked !== null ? `
-            <p style="margin:14px 0 0;font-weight:800;font-size:15px;text-align:center;color:${picked === q.correct ? '#14532D' : '#B91C1C'};">
-              ${picked === q.correct ? esc(t('dictCorrect', lang)) : `${esc(t('wrongAnswerPrefix', lang))} ${esc(q.correct)}`}
+          ${isCorrectPick ? `
+            <p style="margin:14px 0 0;font-weight:800;font-size:15px;text-align:center;color:#14532D;">
+              ${esc(isLastQ ? t('autoNextStep', lang) : t('autoNextCorrect', lang))}
             </p>
+          ` : ''}
+          ${isWrongPick ? `
+            <p style="margin:14px 0 2px;font-weight:800;font-size:15px;text-align:center;color:#B91C1C;">
+              ${esc(t('wrongAnswerPrefix', lang))} ${esc(q.correct)}
+            </p>
+            ${!q.isRetry ? `<p class="small-note" style="text-align:center;">${esc(t('retryLaterHint', lang))}</p>` : ''}
           ` : ''}
         </div>
       `;
-      const isLastQ = lesson.practiceCursor >= lesson.questions.length - 1;
       footerHtml = `
         <div style="display:flex;gap:10px;">
           <button type="button" class="btn btn-secondary" data-lesson-step="1">${Icons.arrowLeft(17)}</button>
@@ -337,9 +355,15 @@ export function renderLessonModal(lesson, data, state, uiState) {
         </div>
         <div class="sheet-body">
           ${lesson.step < 4 ? `
-            <div class="step-pills" aria-hidden="true">
+            <div class="step-pills">
               ${stepNames
-                .map((nm, i) => `<div class="step-pill ${i === lesson.step ? 'is-active' : i < lesson.step ? 'is-done' : ''}">${i + 1}. ${esc(nm.split(' ')[0])}</div>`)
+                .map((nm, i) => {
+                  const canJump = i < lesson.step;
+                  const cls = `step-pill ${i === lesson.step ? 'is-active' : i < lesson.step ? 'is-done' : ''}`;
+                  return canJump
+                    ? `<button type="button" class="${cls}" style="cursor:pointer;" data-lesson-step="${i}">${i + 1}. ${esc(nm.split(' ')[0])}</button>`
+                    : `<div class="${cls}">${i + 1}. ${esc(nm.split(' ')[0])}</div>`;
+                })
                 .join('')}
             </div>
           ` : ''}
