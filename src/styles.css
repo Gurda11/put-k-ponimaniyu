@@ -1,68 +1,92 @@
 @import url('https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-  /* Living Emerald Sanctuary (Day default — inspired by emerald arch + #FAF7F0 parchment + #14532D + #A67C2E) */
-  --bg: #0D3522;
-  --bg-deep: #092518;
-  --surface: rgba(14, 52, 35, 0.86);
-  --surface-solid: #113C29;
-  --surface-soft: rgba(250, 247, 240, 0.08);
-  --surface-elevated: rgba(10, 38, 26, 0.90);
-  --parchment: #FAF7F0;
-  --parchment-soft: #F3EDE0;
+  /* TRUE Light Theme: Warm Sand #FAF7F0, Deep Emerald #14532D, Muted Gold #A67C2E */
+  --bg: #FAF7F0;
+  --bg-deep: #F3EDE0;
+  --surface: rgba(255, 255, 255, 0.94);
+  --surface-solid: #FFFFFF;
+  --surface-soft: #F3EDE0;
+  --surface-elevated: rgba(255, 255, 255, 0.94);
+  --parchment: #FFFFFF;
+  --parchment-soft: #FAF7F0;
   --parchment-ink: #16221C;
   --parchment-sec: #46544D;
   --parchment-border: rgba(166, 124, 46, 0.34);
 
   --emerald: #14532D;
   --emerald-bright: #1D7545;
-  --emerald-soft: rgba(20, 83, 45, 0.14);
-  --emerald-border: rgba(212, 175, 106, 0.38);
+  --emerald-soft: rgba(20, 83, 45, 0.09);
+  --emerald-border: rgba(20, 83, 45, 0.24);
 
   --gold: #A67C2E;
-  --gold-fill: #D4AF6A;
-  --gold-fill-hover: #DFBE7E;
-  --gold-soft: rgba(212, 175, 106, 0.18);
-  --gold-border: rgba(212, 175, 106, 0.48);
+  --gold-fill: #14532D;
+  --gold-fill-hover: #0F4223;
+  --gold-soft: rgba(166, 124, 46, 0.14);
+  --gold-border: rgba(166, 124, 46, 0.40);
 
-  --ink: #FAF7F0;
-  --ink-secondary: #D4E3DA;
-  --ink-muted: #B9CEC2;
-  --on-gold: #14201F;
+  --ink: #16221C;
+  --ink-secondary: #46544D;
+  --ink-muted: #5A6962;
+  --on-gold: #FAF7F0;
   --on-emerald: #FAF7F0;
   --on-emerald-muted: #D8E6DC;
-  --border: rgba(212, 175, 106, 0.32);
+  --border: rgba(22, 34, 28, 0.12);
 
-  --shadow-sm: 0 6px 20px rgba(4, 18, 12, 0.22);
-  --shadow-md: 0 12px 34px rgba(4, 18, 12, 0.34);
-  --danger: #F2A3A3;
-  --danger-soft: rgba(242, 163, 163, 0.15);
+  --shadow-sm: 0 2px 10px rgba(20, 83, 45, 0.07);
+  --shadow-md: 0 8px 28px rgba(20, 83, 45, 0.11);
+  --danger: #B91C1C;
+  --danger-soft: rgba(185, 28, 28, 0.09);
+  --danger-border: rgba(185, 28, 28, 0.35);
+  --track-bg: rgba(20, 83, 45, 0.12);
+  --done-bg: rgba(20, 83, 45, 0.12);
+  --done-ink: #14532D;
+  --done-border: rgba(20, 83, 45, 0.36);
+  --branch-glyph: #14532D;
   --radius-xl: 24px;
   --radius-lg: 18px;
   --radius-md: 14px;
   --radius-pill: 999px;
   --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', system-ui, sans-serif;
-  --font-ar: 'Amiri Quran', 'Scheherazade New', 'Traditional Arabic', serif;
+  --font-ar: 'Amiri Quran', 'Scheherazade New', 'Geeza Pro', 'KFGQPC Uthmanic Script HAFS', 'Traditional Arabic', serif;
 }
 
 [data-theme="night"] {
-  --bg: #08130F;
-  --bg-deep: #050D0A;
-  --surface: rgba(14, 30, 24, 0.90);
-  --surface-solid: #10241D;
-  --surface-soft: rgba(250, 247, 240, 0.06);
-  --surface-elevated: rgba(11, 23, 19, 0.93);
+  /* Lush Living Emerald Sanctuary (like IMG_4178 / IMG_4179) */
+  --bg: #0A2419;
+  --bg-deep: #071912;
+  --surface: rgba(14, 48, 33, 0.88);
+  --surface-solid: #103625;
+  --surface-soft: rgba(250, 247, 240, 0.08);
+  --surface-elevated: rgba(9, 34, 23, 0.93);
   --parchment: #FAF7F0;
   --parchment-soft: #F3EDE0;
   --parchment-ink: #16221C;
   --parchment-sec: #46544D;
-  --emerald: #196439;
-  --emerald-bright: #258350;
+  --emerald: #1B6B3A;
+  --emerald-bright: #288953;
+  --emerald-soft: rgba(40, 137, 83, 0.24);
+  --emerald-border: rgba(168, 224, 192, 0.28);
   --gold: #A67C2E;
-  --gold-fill: #CCA660;
-  --gold-fill-hover: #D9B674;
-  --gold-border: rgba(204, 166, 96, 0.40);
-  --border: rgba(204, 166, 96, 0.24);
+  --gold-fill: #D4AF6A;
+  --gold-fill-hover: #DFBE7E;
+  --gold-soft: rgba(212, 175, 106, 0.18);
+  --gold-border: rgba(212, 175, 106, 0.45);
+  --ink: #FAF7F0;
+  --ink-secondary: #D4E3DA;
+  --ink-muted: #B7CCC0;
+  --on-gold: #14201F;
+  --border: rgba(212, 175, 106, 0.28);
+  --shadow-sm: 0 6px 20px rgba(4, 16, 11, 0.26);
+  --shadow-md: 0 12px 34px rgba(4, 16, 11, 0.38);
+  --danger: #FCA5A5;
+  --danger-soft: rgba(239, 68, 68, 0.18);
+  --danger-border: rgba(252, 165, 165, 0.45);
+  --track-bg: rgba(250, 247, 240, 0.14);
+  --done-bg: rgba(63, 163, 124, 0.25);
+  --done-ink: #E2F4EA;
+  --done-border: #5EC296;
+  --branch-glyph: #D4AF6A;
 }
 
 *, *::before, *::after {
@@ -89,7 +113,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Living emerald arch backdrop */
+/* Subtle arch watermark in Light Sand, luminous emerald arch in Night Sanctuary */
 .app-backdrop {
   position: fixed;
   inset: 0;
@@ -104,24 +128,25 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  opacity: 0.58;
+  opacity: 0.06;
+  filter: saturate(0.6);
   transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
 [data-theme="night"] .app-backdrop img {
-  opacity: 0.22;
-  filter: brightness(0.55);
+  opacity: 0.46;
+  filter: brightness(0.85);
 }
 
 .app-backdrop::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 30, 20, 0.26) 0%, rgba(8, 30, 20, 0.42) 45%, rgba(6, 22, 15, 0.78) 100%);
+  background: linear-gradient(180deg, rgba(250, 247, 240, 0.65) 0%, rgba(250, 247, 240, 0.88) 100%);
 }
 
 [data-theme="night"] .app-backdrop::after {
-  background: linear-gradient(180deg, rgba(8, 19, 15, 0.50) 0%, rgba(8, 19, 15, 0.76) 55%, rgba(5, 13, 10, 0.94) 100%);
+  background: linear-gradient(180deg, rgba(8, 28, 19, 0.34) 0%, rgba(7, 24, 17, 0.62) 55%, rgba(5, 18, 12, 0.88) 100%);
 }
 
 .app-shell {
@@ -215,7 +240,7 @@ body {
 
 .lang-group {
   display: inline-flex;
-  background: rgba(250, 247, 240, 0.08);
+  background: var(--surface-soft);
   border: 1px solid var(--gold-border);
   border-radius: var(--radius-pill);
   padding: 2px;
@@ -248,7 +273,7 @@ body {
   height: 37px;
   border-radius: 50%;
   border: 1px solid var(--gold-border);
-  background: rgba(250, 247, 240, 0.08);
+  background: var(--surface-soft);
   color: var(--ink);
   cursor: pointer;
   flex-shrink: 0;
@@ -330,7 +355,20 @@ body {
   line-height: 1.5;
   margin: 0;
   text-align: center;
+  color: var(--emerald);
+}
+
+[data-theme="night"] .greeting-ar {
   color: #FAF7F0;
+}
+
+.ar-inline {
+  font-family: var(--font-ar);
+  direction: rtl;
+  unicode-bidi: isolate;
+  display: inline;
+  font-size: 1.25em;
+  line-height: 1.4;
 }
 
 .ar-highlight {
@@ -338,8 +376,8 @@ body {
   padding: 0 9px;
   margin: 0 2px;
   border-radius: 10px;
-  background: var(--gold-fill);
-  color: var(--on-gold);
+  background: #D4AF6A;
+  color: #14201F;
 }
 
 .ar-blank {
@@ -349,7 +387,7 @@ body {
   margin: 0 4px;
   border-radius: 10px;
   background: var(--gold-soft);
-  border-bottom: 2.5px dashed var(--gold-fill);
+  border-bottom: 2.5px dashed var(--gold);
   text-align: center;
   color: var(--ink);
 }
@@ -576,7 +614,7 @@ h3, .h3 {
 }
 
 .btn-secondary {
-  background: rgba(250, 247, 240, 0.10);
+  background: var(--surface-soft);
   color: var(--ink);
   border-color: var(--gold-border);
 }
@@ -598,11 +636,18 @@ h3, .h3 {
 .btn-danger {
   background: var(--danger-soft);
   color: var(--danger);
-  border-color: rgba(242, 163, 163, 0.35);
+  border-color: var(--danger-border);
 }
 
 .btn-full { width: 100%; }
 .btn-sm { min-height: 40px; padding: 8px 14px; font-size: 13.5px; }
+.btn-nowrap { white-space: nowrap; }
+
+.audio-btn-active {
+  background: var(--gold-fill) !important;
+  color: var(--on-gold) !important;
+  border-color: var(--gold-fill) !important;
+}
 
 /* Chips */
 .chip {
@@ -613,15 +658,15 @@ h3, .h3 {
   border-radius: var(--radius-pill);
   font-size: 13px;
   font-weight: 700;
-  background: rgba(250, 247, 240, 0.09);
+  background: var(--surface-soft);
   color: var(--ink);
   border: 1px solid var(--border);
 }
 
 .chip-emerald {
-  background: rgba(29, 117, 69, 0.28);
-  color: #E2F4EA;
-  border-color: rgba(140, 212, 173, 0.35);
+  background: var(--done-bg);
+  color: var(--done-ink);
+  border-color: var(--done-border);
 }
 
 .chip-clickable { cursor: pointer; }
@@ -657,7 +702,7 @@ h3, .h3 {
   display: grid;
   place-items: center;
   border: 1.5px solid var(--border);
-  background: rgba(250, 247, 240, 0.05);
+  background: var(--surface-soft);
   color: var(--on-gold);
 }
 
@@ -700,7 +745,7 @@ h3, .h3 {
   gap: 12px;
   padding: 15px 16px;
   border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, rgba(24, 108, 69, 0.92), rgba(16, 74, 48, 0.94));
+  background: linear-gradient(135deg, rgba(24, 108, 69, 0.94), rgba(16, 74, 48, 0.96));
   border: 1.5px solid var(--gold-border);
   color: #FAF7F0;
   cursor: pointer;
@@ -782,42 +827,39 @@ h3, .h3 {
   width: 100%;
   height: 7px;
   border-radius: var(--radius-pill);
-  background: rgba(250, 247, 240, 0.12);
+  background: var(--track-bg);
   overflow: hidden;
 }
 
 .progress-fill {
   height: 100%;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, #3FA37C 0%, var(--gold-fill) 100%);
+  background: linear-gradient(90deg, #288953 0%, var(--gold-fill) 100%);
   transition: width 0.35s ease;
 }
 
-/* Segmented pills */
+/* Segmented pills — clean multi-line wrap so active tabs NEVER clip offscreen on 390px */
 .segmented {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 4px;
   margin-bottom: 12px;
-  scrollbar-width: none;
 }
 
-.segmented::-webkit-scrollbar { display: none; }
-
 .seg-btn {
-  flex: 0 0 auto;
-  min-height: 40px;
-  padding: 8px 14px;
+  flex: 1 1 auto;
+  min-height: 38px;
+  padding: 7px 12px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--ink-secondary);
   font-family: var(--font-ui);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
+  text-align: center;
 }
 
 .seg-btn[aria-selected="true"],
@@ -827,13 +869,20 @@ h3, .h3 {
   border-color: var(--gold-fill);
 }
 
-/* Audio bar */
+/* Audio bar — compact single row */
 .audio-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   margin-top: 12px;
+}
+
+.audio-bar .btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 13px;
+  white-space: nowrap;
 }
 
 /* Inputs */
@@ -843,7 +892,7 @@ h3, .h3 {
   padding: 11px 16px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
-  background: rgba(250, 247, 240, 0.08);
+  background: var(--surface-soft);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 16px;
@@ -853,9 +902,19 @@ h3, .h3 {
 .input::placeholder { color: var(--ink-muted); }
 .input:focus { border-color: var(--gold-fill); }
 
+.input.is-correct {
+  border-color: var(--done-border);
+  background: var(--done-bg);
+}
+
+.input.is-wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+
 select.input option {
-  background: #113C29;
-  color: #FAF7F0;
+  background: var(--surface-solid);
+  color: var(--ink);
 }
 
 .input-ar {
@@ -864,6 +923,13 @@ select.input option {
   direction: rtl;
   text-align: center;
   min-height: 58px;
+}
+
+.input-ar::placeholder {
+  font-family: var(--font-ui);
+  font-size: 15px;
+  direction: ltr;
+  line-height: 1.5;
 }
 
 /* Option buttons */
@@ -875,7 +941,7 @@ select.input option {
   padding: 13px 16px;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--border);
-  background: rgba(250, 247, 240, 0.07);
+  background: var(--surface-soft);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 15px;
@@ -885,8 +951,8 @@ select.input option {
 }
 
 .option-btn.is-correct {
-  border-color: #5EC296;
-  background: rgba(63, 163, 124, 0.22);
+  border-color: var(--done-border);
+  background: var(--done-bg);
 }
 
 .option-btn.is-wrong {
@@ -911,7 +977,7 @@ select.input option {
   font-weight: 800;
   cursor: pointer;
   border: 1.5px solid var(--border);
-  background: rgba(250, 247, 240, 0.09);
+  background: var(--surface-soft);
   color: var(--ink);
 }
 
@@ -923,12 +989,41 @@ select.input option {
 
 .srs-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
+/* Reflection calm panel */
+.reflection-box {
+  background: var(--emerald-soft);
+  border: 1.5px solid var(--emerald-border);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+/* Branch picker glyphs */
+.branch-icon {
+  color: var(--branch-glyph);
+  font-size: 32px;
+  line-height: 1.3;
+}
+
 /* RTL Snake Roadmap */
+.snake-block {
+  margin-bottom: 8px;
+}
+
+.snake-dir-hint {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 6px 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
 .snake-row {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  margin-bottom: 10px;
 }
 
 .snake-row.rtl { direction: rtl; }
@@ -959,8 +1054,9 @@ select.input option {
 }
 
 .level-node.is-done {
-  background: rgba(29, 117, 69, 0.42);
-  border-color: #5EC296;
+  background: var(--done-bg);
+  border-color: var(--done-border);
+  color: var(--done-ink);
 }
 
 /* Alphabet Grid */
@@ -972,7 +1068,7 @@ select.input option {
 }
 
 .alpha-cell {
-  background: rgba(250, 247, 240, 0.07);
+  background: var(--surface-soft);
   border: 1.5px solid var(--border);
   border-radius: var(--radius-md);
   padding: 10px 4px;
@@ -990,23 +1086,23 @@ select.input option {
 }
 
 .alpha-cell.is-done {
-  border-color: #5EC296;
-  background: rgba(63, 163, 124, 0.24);
+  border-color: var(--done-border);
+  background: var(--done-bg);
 }
 
 .forms-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 6px;
   margin-top: 12px;
   direction: rtl;
 }
 
 .form-box {
-  background: rgba(250, 247, 240, 0.08);
+  background: var(--surface-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 10px 6px;
+  padding: 10px 4px;
   text-align: center;
 }
 
@@ -1043,7 +1139,7 @@ select.input option {
 
 .milestone-row + .milestone-row { margin-top: 8px; }
 
-/* Modal / Sheet (Deep Emerald frame with Parchment content card inside!) */
+/* Modal / Sheet (Deep Emerald frame in Night, Warm Sand in Light) */
 .sheet-backdrop {
   position: fixed;
   inset: 0;
@@ -1071,7 +1167,7 @@ select.input option {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.44);
+  box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.36);
 }
 
 @media (min-width: 600px) {
@@ -1126,7 +1222,7 @@ select.input option {
   backdrop-filter: blur(22px) saturate(155%);
   -webkit-backdrop-filter: blur(22px) saturate(155%);
   border: 1px solid var(--gold-border);
-  box-shadow: 0 12px 32px rgba(3, 14, 10, 0.44);
+  box-shadow: var(--shadow-md);
 }
 
 .nav-item {
@@ -1162,12 +1258,17 @@ select.input option {
 }
 
 .step-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 6px 4px;
+  min-height: 36px;
+  padding: 5px 4px;
   border-radius: 10px;
   font-size: 11px;
   font-weight: 800;
-  background: rgba(250, 247, 240, 0.08);
+  line-height: 1.2;
+  background: var(--surface-soft);
   color: var(--ink-secondary);
   border: 1px solid var(--border);
 }
@@ -1179,9 +1280,9 @@ select.input option {
 }
 
 .step-pill.is-done {
-  background: rgba(63, 163, 124, 0.25);
-  color: #DDF5E8;
-  border-color: #5EC296;
+  background: var(--done-bg);
+  color: var(--done-ink);
+  border-color: var(--done-border);
 }
 
 /* Toast */

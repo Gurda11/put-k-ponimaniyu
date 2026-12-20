@@ -14,21 +14,68 @@ const DATA = path.join(SRC, 'data');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const readJson = (name) => JSON.parse(read(path.join(DATA, name)));
 
+const previewIdx = process.argv.indexOf('--preview');
+const isPreview = previewIdx !== -1;
+const customOut = isPreview && process.argv[previewIdx + 1] ? path.resolve(process.argv[previewIdx + 1]) : null;
+
 // Load verified datasets
 const wordsPayload = readJson('words.json');
-const bundleData = {
-  meta: wordsPayload.meta,
-  words: wordsPayload.words,
-  wordforms: readJson('wordforms.json'),
-  ayahs: readJson('ayahs.json'),
-  surahs: readJson('surahs.json'),
-  contextAyahs: readJson('context_ayahs.json'),
-  guidanceRefs: readJson('guidance_refs.json'),
-  alphabet: readJson('alphabet.json'),
-  tajwid: readJson('tajwid.json'),
-  grammar: readJson('grammar.json'),
-  assets: readJson('assets.json'),
-};
+const allWordforms = readJson('wordforms.json');
+const allAyahs = readJson('ayahs.json');
+const allSurahs = readJson('surahs.json');
+const allContext = readJson('context_ayahs.json');
+const allGuidance = readJson('guidance_refs.json');
+const allAlphabet = readJson('alphabet.json');
+const allTajwid = readJson('tajwid.json');
+const allGrammar = readJson('grammar.json');
+const allAssets = readJson('assets.json');
+
+let bundleData;
+if (isPreview) {
+  const PREVIEW_WORDS = 300;
+  const pWords = wordsPayload.words.slice(0, PREVIEW_WORDS);
+  const pContext = allContext.filter(([, idxs]) => idxs.length > 0 && idxs.every((i) => i < PREVIEW_WORDS));
+  const neededRefs = new Set(allGuidance);
+  for (const w of pWords) if (w[6]) neededRefs.add(w[6]);
+  for (const s of allSurahs) for (const a of s.ay) neededRefs.add(a.ref);
+  for (const [ref] of pContext) neededRefs.add(ref);
+  const pAyahs = {};
+  for (const ref of neededRefs) {
+    if (allAyahs[ref]) pAyahs[ref] = allAyahs[ref];
+  }
+  const pWordforms = allWordforms.filter((wf) => wf[2] >= 0 && wf[2] < PREVIEW_WORDS).slice(0, 600);
+  bundleData = {
+    meta: {
+      ...wordsPayload.meta,
+      tableEntries: pWords.length,
+      previewSlice: true,
+    },
+    words: pWords,
+    wordforms: pWordforms,
+    ayahs: pAyahs,
+    surahs: allSurahs,
+    contextAyahs: pContext,
+    guidanceRefs: allGuidance,
+    alphabet: allAlphabet,
+    tajwid: allTajwid,
+    grammar: allGrammar,
+    assets: allAssets,
+  };
+} else {
+  bundleData = {
+    meta: wordsPayload.meta,
+    words: wordsPayload.words,
+    wordforms: allWordforms,
+    ayahs: allAyahs,
+    surahs: allSurahs,
+    contextAyahs: allContext,
+    guidanceRefs: allGuidance,
+    alphabet: allAlphabet,
+    tajwid: allTajwid,
+    grammar: allGrammar,
+    assets: allAssets,
+  };
+}
 
 // Concatenate JS modules in topological dependency order, stripping ESM import/export keywords
 const moduleOrder = [
@@ -70,12 +117,12 @@ const safeDataJson = JSON.stringify(bundleData).replace(/<\/script/gi, '<\\/scri
 const iconHref = bundleData.assets.appleTouchIcon || '';
 
 const html = `<!DOCTYPE html>
-<html lang="ru" data-theme="day">
+<html lang="ru" data-theme="night">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0D3522" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#08130F" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0A2419" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Путь Корана">
@@ -100,7 +147,7 @@ ${combinedJs}
 </html>
 `;
 
-const outPath = path.join(ROOT, 'index.html');
+const outPath = customOut || path.join(ROOT, 'index.html');
 fs.writeFileSync(outPath, html, 'utf8');
 const bytes = fs.statSync(outPath).size;
 console.log(`Built ${outPath} -> ${(bytes / 1024 / 1024).toFixed(2)} MB (${bytes.toLocaleString()} bytes)`);

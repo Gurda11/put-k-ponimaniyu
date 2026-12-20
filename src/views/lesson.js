@@ -122,13 +122,15 @@ export function renderLessonModal(lesson, data, state, uiState) {
     const ref = wordAyahRef(w);
     const tr = wordTranslit(w, lang);
     const formsCount = getWordFormsForLemma(data, wi).length;
-    const stageName = t('gardenStages', lang)[1] || '';
+    const info = state.learned[String(wi)];
+    const stageIdx = info ? Math.max(1, Math.min(5, info.box || 1)) : 0;
+    const stageName = t('gardenStages', lang)[stageIdx] || '';
 
     bodyHtml = `
       <div class="card-parchment rise">
         <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:4px;">
           <div style="text-align:center;">
-            <span class="plant-sway">${plantSvg(1, 52)}</span>
+            <span class="plant-sway">${plantSvg(stageIdx, 52)}</span>
             <div class="small-note" style="font-size:11.5px;font-weight:700;">${esc(stageName)}</div>
           </div>
           <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
@@ -137,10 +139,10 @@ export function renderLessonModal(lesson, data, state, uiState) {
         ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;font-weight:700;margin-bottom:10px;">${esc(tr)}</p>` : ''}
 
         <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
+          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
             ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
           </button>
-          <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
+          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
             ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
           </button>
         </div>
@@ -182,11 +184,27 @@ export function renderLessonModal(lesson, data, state, uiState) {
       </div>
     `;
   } else if (lesson.step === 1) {
+    // Prioritize unlocked context ayahs matching this lesson; also show verified lesson-word example ayahs when none unlocked yet
+    const lessonMatchedCtx = unlockedContext.filter(([, idxs]) => idxs.some((i) => lessonSet.has(i)));
+    const ctxToShow = (lessonMatchedCtx.length ? lessonMatchedCtx : unlockedContext).slice(0, 3);
+    const seenRefs = new Set(ctxToShow.map(([r]) => r));
+    const lessonExamples = [];
+    if (ctxToShow.length === 0) {
+      for (const wi of lesson.words) {
+        const w = data.words[wi];
+        const r = wordAyahRef(w);
+        if (r && data.ayahs[r] && !seenRefs.has(r)) {
+          seenRefs.add(r);
+          lessonExamples.push({ ref: r, wi, w });
+          if (lessonExamples.length >= 2) break;
+        }
+      }
+    }
+
     bodyHtml = `
       <p class="muted" style="margin-bottom:12px;">${esc(t('ctxDesc', lang, unlockedContext.length, data.contextAyahs.length))}</p>
-      ${unlockedContext.length > 0
-        ? unlockedContext
-            .slice(0, 3)
+      ${ctxToShow.length > 0
+        ? ctxToShow
             .map(([ref, idxs]) => `
               <div class="card-parchment" style="margin-bottom:12px;">
                 ${renderAyahBlock(ref, data, state, {
@@ -197,7 +215,26 @@ export function renderLessonModal(lesson, data, state, uiState) {
               </div>
             `)
             .join('')
-        : `<div class="card"><p class="muted">${esc(t('ctxNoneInLesson', lang))}</p></div>`}
+        : `
+          <div class="card-soft" style="margin-bottom:12px;">
+            <p class="small-note">${esc(t('ctxNoneInLesson', lang))}</p>
+          </div>
+          ${lessonExamples.length > 0 ? `
+            <p class="eyebrow" style="margin:8px 0 8px 2px;">${esc(t('lessonExamplesSub', lang))}</p>
+            ${lessonExamples
+              .map(({ ref, wi, w }) => `
+                <div class="card-parchment" style="margin-bottom:12px;">
+                  ${renderAyahBlock(ref, data, state, {
+                    highlightWord: wordAr(w),
+                    showWords: [wi],
+                    audioId: `lesson-ex-${ref}`,
+                    audioError: uiState.audioErrorId === `lesson-ex-${ref}`,
+                  })}
+                </div>
+              `)
+              .join('')}
+          ` : ''}
+        `}
     `;
     footerHtml = `
       <div style="display:flex;gap:10px;">
@@ -219,7 +256,12 @@ export function renderLessonModal(lesson, data, state, uiState) {
       bodyHtml = `
         <div class="card-parchment rise">
           <p class="small-note" style="margin-bottom:6px;text-align:center;">${lesson.practiceCursor + 1} / ${lesson.questions.length}</p>
-          <p class="ar ar-word-lg" dir="rtl" style="margin:6px 0 14px;">${esc(wordAr(w))}</p>
+          <p class="ar ar-word-lg" dir="rtl" style="margin:4px 0 8px;">${esc(wordAr(w))}</p>
+          <div style="display:flex;justify-content:center;margin-bottom:14px;">
+            <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
+              ${Icons.volume(15)} <span>${esc(t('listenWord', lang))}</span>
+            </button>
+          </div>
           <div class="option-list">
             ${q.options
               .map((opt, idx) => {
@@ -233,31 +275,41 @@ export function renderLessonModal(lesson, data, state, uiState) {
               .join('')}
           </div>
           ${picked !== null ? `
-            <p style="margin:14px 0 0;font-weight:800;font-size:15px;text-align:center;">
-              ${picked === q.correct ? esc(t('dictCorrect', lang)) : esc(q.correct)}
+            <p style="margin:14px 0 0;font-weight:800;font-size:15px;text-align:center;color:${picked === q.correct ? '#14532D' : '#B91C1C'};">
+              ${picked === q.correct ? esc(t('dictCorrect', lang)) : `${esc(t('wrongAnswerPrefix', lang))} ${esc(q.correct)}`}
             </p>
           ` : ''}
         </div>
       `;
       const isLastQ = lesson.practiceCursor >= lesson.questions.length - 1;
       footerHtml = `
-        <button type="button" class="btn btn-primary btn-full" ${picked === null ? 'disabled' : ''} data-lesson-practice-next="1">
-          <span>${esc(isLastQ ? `${t('nextStep', lang)}: ${t('stepReflection', lang)}` : t('nextStep', lang))}</span>
-          ${Icons.arrowRight(17)}
-        </button>
+        <div style="display:flex;gap:10px;">
+          <button type="button" class="btn btn-secondary" data-lesson-step="1">${Icons.arrowLeft(17)}</button>
+          <button type="button" class="btn btn-primary btn-full" ${picked === null ? 'disabled' : ''} data-lesson-practice-next="1">
+            <span>${esc(isLastQ ? `${t('nextStep', lang)}: ${t('stepReflection', lang)}` : t('nextStep', lang))}</span>
+            ${Icons.arrowRight(17)}
+          </button>
+        </div>
       `;
     }
   } else if (lesson.step === 3) {
     bodyHtml = `
       <div class="card-parchment rise">
         <p class="eyebrow">${esc(t('stepReflection', lang))}</p>
+        <div class="reflection-box">
+          <p style="margin:0;font-size:15px;line-height:1.55;font-weight:600;">${esc(t('reflectionPrompt', lang))}</p>
+        </div>
         ${renderAyahBlock(reflectionRef, data, state, {
           showWords: reflectionWords,
           audioId: `lesson-ref-${reflectionRef}`,
           audioError: uiState.audioErrorId === `lesson-ref-${reflectionRef}`,
         })}
         <div class="hairline"></div>
-        <p class="muted">${esc(t('reflectionPrompt', lang))}</p>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+          ${lesson.words
+            .map((wi) => `<span class="chip chip-emerald"><bdi class="ar" dir="rtl" style="font-size:19px;line-height:1.1;">${esc(wordAr(data.words[wi]))}</bdi><span>${esc(wordMeaning(data.words[wi], lang) || '—')}</span></span>`)
+            .join('')}
+        </div>
       </div>
     `;
     footerHtml = `

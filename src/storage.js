@@ -21,7 +21,7 @@ export function createDefaultState() {
   return {
     version: 2,
     lang: 'ru',
-    theme: 'day', // 'day' (#FAF7F0 / #14532D / #A67C2E) | 'night'
+    theme: 'night', // 'day' (Warm Sand #FAF7F0 / #14532D) | 'night' (Emerald Arch Sanctuary)
     branch: null, // 'reader' | 'beginner' | null
     lessonSize: 5, // 5 | 6 | 7
     showTranslit: true,

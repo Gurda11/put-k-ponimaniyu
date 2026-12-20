@@ -98,28 +98,29 @@ export function renderHomeView(data, state, uiState) {
         </div>
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr auto;gap:8px;">
-        <button type="button" class="btn btn-primary" data-home-action="${primaryAction}">
+      <div style="display:grid;gap:8px;">
+        <button type="button" class="btn btn-primary btn-full btn-nowrap" data-home-action="${primaryAction}">
           <span>${esc(primaryLabel)}</span>
           ${Icons.arrowRight(18)}
         </button>
-        <button type="button" class="btn btn-secondary" data-nav="library" data-library-tab="garden">
-          <span>${esc(t('libGarden', lang))}</span>
-        </button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${rec.dueCount > 0 ? `
+            <button type="button" class="btn btn-outline btn-sm" style="flex:1;" data-home-action="start-lesson">
+              <span>${esc(t('startLesson', lang))} (${state.lessonSize})</span>
+            </button>
+          ` : ''}
+          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" style="flex:1;" data-nav="library" data-library-tab="garden">
+            <span>${esc(t('libGarden', lang))}</span>
+          </button>
+        </div>
       </div>
-
-      ${rec.dueCount > 0 ? `
-        <button type="button" class="btn btn-outline btn-full btn-sm" style="margin-top:8px;" data-home-action="start-lesson">
-          <span>${esc(t('startLesson', lang))} (${state.lessonSize})</span>
-        </button>
-      ` : ''}
 
       ${rec.nextAyah && rec.nextAyah.missing.length <= 4 ? `
         <div class="card-soft" style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <p class="small-note" style="flex:1;min-width:160px;">
             <strong>${esc(t('unlockAyahTitle', lang, rec.nextAyah.ref, rec.nextAyah.missing.length))}</strong>
           </p>
-          <button type="button" class="btn btn-secondary btn-sm" data-unlock-ayah-words="${rec.nextAyah.missing.join(',')}">
+          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-unlock-ayah-words="${rec.nextAyah.missing.join(',')}">
             <span>${esc(t('unlockAyahBtn', lang))}</span>
           </button>
         </div>
@@ -175,7 +176,7 @@ export function renderHomeView(data, state, uiState) {
       ${fatiha ? `
         <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
           <p class="small-note" style="flex:1;min-width:170px;">${esc(t('surahGoalLine', lang, fatihaName, fatiha.learnedWords, fatiha.totalWords))}</p>
-          <button type="button" class="btn btn-outline btn-sm" data-open-surah-idx="0">${esc(t('openSurahBtn', lang))}</button>
+          <button type="button" class="btn btn-outline btn-sm btn-nowrap" data-open-surah-idx="0">${esc(t('openSurahBtn', lang))}</button>
         </div>
       ` : ''}
 
@@ -186,11 +187,11 @@ export function renderHomeView(data, state, uiState) {
     <!-- VERIFIED DAILY GUIDANCE AYAH -->
     <section class="card rise" aria-label="${esc(t('dailyGuidance', lang))}">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
-        <div>
+        <div style="min-width:0;">
           <p class="eyebrow" style="margin:0;">${esc(t('dailyGuidance', lang))}</p>
           <p class="small-note">${esc(t('dailyGuidanceSub', lang))}</p>
         </div>
-        <button type="button" class="btn btn-secondary btn-sm" data-next-guidance="1">
+        <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-next-guidance="1">
           ${Icons.refresh(15)}
           <span>${esc(t('anotherAyah', lang))}</span>
         </button>
@@ -198,7 +199,6 @@ export function renderHomeView(data, state, uiState) {
       ${renderAyahBlock(guidanceRef, data, state, {
         audioId: `guidance-${guidanceRef}`,
         audioError: uiState.audioErrorId === `guidance-${guidanceRef}`,
-        onDark: true,
       })}
     </section>
 

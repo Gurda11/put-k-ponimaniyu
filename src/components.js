@@ -21,6 +21,17 @@ export function esc(str) {
     .replace(/'/g, '&#39;');
 }
 
+/**
+ * Safely escape prose and isolate inline Arabic runs in <bdi dir="rtl"> so mixed RU/DE/EN + Arabic text never scrambles.
+ */
+export function wrapArabicRuns(str) {
+  const escaped = esc(str);
+  return escaped.replace(
+    /([\u0600-\u06FF][\u0600-\u06FF\u0640\s\-]*[\u0600-\u06FF]|[\u0600-\u06FF])/g,
+    '<bdi class="ar-inline" dir="rtl">$1</bdi>'
+  );
+}
+
 export function shuffle(arr) {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -96,12 +107,14 @@ export function renderAyahBlock(ref, data, state, opts = {}) {
     audioId = `ayah-${ref}`,
     slow = false,
     audioError = false,
-    onDark = false,
   } = opts;
 
   const audioState = getAudioState();
   const isPlaying = audioState.id === audioId && audioState.state === 'playing';
   const isLoading = audioState.id === audioId && audioState.state === 'loading';
+  const slowId = `${audioId}-slow`;
+  const isSlowPlaying = audioState.id === slowId && audioState.state === 'playing';
+  const isSlowLoading = audioState.id === slowId && audioState.state === 'loading';
   const husaryUrl = getHusaryUrl(ref);
 
   let translationHtml = '';
@@ -136,7 +149,6 @@ export function renderAyahBlock(ref, data, state, opts = {}) {
       .join('')}</div>`;
   }
 
-  const btnCls = onDark ? 'btn btn-outline btn-sm' : 'btn btn-secondary btn-sm';
   const playLabel = isLoading
     ? t('loadingAudio', lang)
     : isPlaying
@@ -147,18 +159,18 @@ export function renderAyahBlock(ref, data, state, opts = {}) {
     <div class="ayah-block">
       <p class="ar ar-ayah" dir="rtl" style="margin:0;">${renderArabicAyahTokens(ar, { highlightWord, highlightIndex, blankIndex })}</p>
       ${translationHtml}
-      <p class="small-note" style="margin-top:4px;${onDark ? 'color:var(--on-emerald-muted);' : ''}">${esc(metaLine)}</p>
+      <p class="small-note" style="margin-top:4px;">${esc(metaLine)}</p>
       ${wordsChipsHtml}
       <div class="audio-bar">
-        <button type="button" class="${onDark ? 'btn btn-hero btn-sm' : 'btn btn-primary btn-sm'}" style="${onDark ? 'width:auto;min-height:40px;padding:8px 16px;font-size:13px;' : ''}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(audioId)}" data-audio-rate="${slow ? '0.75' : '1'}">
+        <button type="button" class="btn btn-primary btn-sm" data-play-ayah="${esc(ref)}" data-audio-id="${esc(audioId)}" data-audio-rate="${slow ? '0.75' : '1'}">
           ${isPlaying ? Icons.pause(15) : Icons.play(15)}
           <span>${esc(playLabel)}</span>
         </button>
-        <button type="button" class="${btnCls}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(audioId)}-slow" data-audio-rate="0.75">
-          ${Icons.tempo(15)}
+        <button type="button" class="btn btn-secondary btn-sm ${isSlowPlaying || isSlowLoading ? 'audio-btn-active' : ''}" aria-pressed="${isSlowPlaying}" data-play-ayah="${esc(ref)}" data-audio-id="${esc(slowId)}" data-audio-rate="0.75">
+          ${isSlowPlaying ? Icons.pause(14) : Icons.tempo(14)}
           <span>${esc(t('slowSpeed', lang))}</span>
         </button>
-        <a href="${esc(husaryUrl)}" target="_blank" rel="noopener" class="${btnCls}" style="text-decoration:none;">
+        <a href="${esc(husaryUrl)}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="text-decoration:none;">
           ${Icons.external(14)}
           <span>${esc(t('openAudioTab', lang))}</span>
         </a>
@@ -186,8 +198,8 @@ export function renderCoverageRing(pct, size = 62) {
   const offset = c * (1 - clamped / 100);
   return `
     <svg width="${size}" height="${size}" viewBox="0 0 60 60" style="flex-shrink:0;" aria-hidden="true">
-      <circle cx="30" cy="30" r="${r}" fill="none" stroke="rgba(250,247,240,0.14)" stroke-width="5.5"/>
-      <circle cx="30" cy="30" r="${r}" fill="none" stroke="#D4AF6A" stroke-width="5.5" stroke-linecap="round"
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="var(--track-bg)" stroke-width="5.5"/>
+      <circle cx="30" cy="30" r="${r}" fill="none" stroke="var(--gold-fill)" stroke-width="5.5" stroke-linecap="round"
         stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
         transform="rotate(-90 30 30)"/>
     </svg>
@@ -216,7 +228,7 @@ export function getWordFormsForLemma(data, wordIdx) {
 }
 
 /**
- * Full Word Detail Modal Sheet (parchment card floating inside deep emerald frame).
+ * Full Word Detail Modal Sheet (parchment card floating inside emerald/sand frame).
  */
 export function renderWordSheet(wordIdx, data, state, uiState) {
   const w = data.words[wordIdx];
@@ -253,10 +265,10 @@ export function renderWordSheet(wordIdx, data, state, uiState) {
             ${state.showTranslit && tr ? `<p class="muted" style="text-align:center;margin-bottom:6px;font-weight:700;">${esc(tr)}</p>` : ''}
 
             <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0 12px;">
-              <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
+              <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">
                 ${Icons.volume(16)} <span>${esc(t('listenWord', lang))}</span>
               </button>
-              <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
+              <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">
                 ${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span>
               </button>
             </div>
@@ -288,7 +300,7 @@ export function renderWordSheet(wordIdx, data, state, uiState) {
                     .slice(0, 18)
                     .map((wf) => `
                       <span class="chip" style="direction:ltr;">
-                        <span class="ar" style="font-size:21px;line-height:1.2;">${esc(wf[0])}</span>
+                        <bdi class="ar" dir="rtl" style="font-size:21px;line-height:1.2;">${esc(wf[0])}</bdi>
                         <span class="small-note">${wf[1]}×${wf[7] ? ` · ${esc(wf[7])}` : ''}</span>
                       </span>
                     `)

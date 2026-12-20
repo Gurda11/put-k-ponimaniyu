@@ -160,9 +160,9 @@ function renderSrsTab(data, state, uiState) {
       <div class="card-soft" style="text-align:center;padding:22px 16px;">
         <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(wordAr(w))}</p>
         ${state.showTranslit && tr ? `<p class="muted" style="margin-top:4px;">${esc(tr)}</p>` : ''}
-        <div style="display:flex;justify-content:center;gap:8px;margin-top:12px;">
-          <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">${Icons.volume(15)} <span>${esc(t('listenWord', lang))}</span></button>
-          <button type="button" class="btn btn-secondary btn-sm" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span></button>
+        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="0">${Icons.volume(15)} <span>${esc(t('listenWord', lang))}</span></button>
+          <button type="button" class="btn btn-secondary btn-sm btn-nowrap" data-speak-word="${esc(wordAr(w))}" data-speak-slow="1">${Icons.tempo(15)} <span>${esc(t('listenWordSlow', lang))}</span></button>
         </div>
       </div>
 
@@ -171,7 +171,7 @@ function renderSrsTab(data, state, uiState) {
           <p style="font-size:21px;font-weight:800;margin:0 0 6px;">${meaning ? esc(meaning) : `<span class="small-note">${esc(t('noMeaningSource', lang))}</span>`}</p>
           <div style="display:flex;justify-content:center;gap:6px;flex-wrap:wrap;">
             ${wordPos(w, lang) ? `<span class="chip">${esc(wordPos(w, lang))}</span>` : ''}
-            ${root ? `<button type="button" class="chip chip-clickable chip-emerald" data-open-root="${esc(root)}">${esc(t('rootLabel', lang))}: <span class="ar" style="font-size:18px;line-height:1.1;">${esc(root)}</span></button>` : ''}
+            ${root ? `<button type="button" class="chip chip-clickable chip-emerald" data-open-root="${esc(root)}">${esc(t('rootLabel', lang))}: <bdi class="ar" dir="rtl" style="font-size:18px;line-height:1.1;">${esc(root)}</bdi></button>` : ''}
             <button type="button" class="chip chip-clickable" data-open-word="${wi}">${esc(t('inAyah', lang))}</button>
           </div>
         </div>
@@ -201,9 +201,10 @@ function renderDictationTab(data, state, uiState) {
   const w = data.words[item.wi];
   const meaning = wordMeaning(w, lang);
 
-  // Quick Arabic letters derived from target word + 4 extra letters to help iPhone/desktop users type Arabic easily
+  // Quick Arabic letters derived from target word + extra letters to help iPhone/desktop users type Arabic easily
   const targetLetters = Array.from(new Set(normalizeArabic(item.targetToken).split('').filter((c) => /[\u0621-\u064A]/.test(c))));
-  const helperLetters = Array.from(new Set([...targetLetters, 'ا', 'ل', 'م', 'ن', 'و', 'ي'])).slice(0, 10);
+  const helperLetters = Array.from(new Set([...targetLetters, 'ا', 'ل', 'م', 'ن', 'و', 'ي'])).slice(0, 8);
+  const inputStatusCls = item.answered ? (item.isCorrect ? ' is-correct' : ' is-wrong') : '';
 
   return `
     <div class="card">
@@ -254,15 +255,15 @@ function renderDictationTab(data, state, uiState) {
           </div>
         ` : `
           <form data-dict-write-form="1" style="display:grid;gap:10px;">
-            <input type="text" class="input input-ar" dir="rtl" autocomplete="off" autocorrect="off" spellcheck="false"
+            <input type="text" class="input input-ar${inputStatusCls}" dir="rtl" autocomplete="off" autocorrect="off" spellcheck="false"
               name="arabicAnswer"
               value="${esc(item.typed || '')}"
               ${item.answered ? 'disabled' : ''}
               placeholder="${esc(t('dictInputPlaceholder', lang))}">
             ${!item.answered ? `
               <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;direction:rtl;">
-                ${helperLetters.map((ch) => `<button type="button" class="chip chip-clickable" style="min-width:40px;min-height:40px;justify-content:center;font-family:var(--font-ar);font-size:22px;" data-dict-key="${esc(ch)}">${esc(ch)}</button>`).join('')}
-                <button type="button" class="chip chip-clickable" style="min-height:40px;" data-dict-key="BACKSPACE">⌫</button>
+                ${helperLetters.map((ch) => `<button type="button" class="chip chip-clickable" style="min-width:38px;min-height:38px;justify-content:center;font-family:var(--font-ar);font-size:21px;" data-dict-key="${esc(ch)}">${esc(ch)}</button>`).join('')}
+                <button type="button" class="chip chip-clickable" style="min-height:38px;" data-dict-key="BACKSPACE">⌫</button>
               </div>
               <button type="submit" class="btn btn-primary btn-full">${esc(t('dictCheck', lang))}</button>
             ` : ''}
@@ -271,11 +272,11 @@ function renderDictationTab(data, state, uiState) {
       </div>
 
       ${item.answered ? `
-        <div class="card-soft" style="margin-top:14px;border-color:${item.isCorrect ? 'var(--emerald)' : 'var(--gold-border)'};">
-          <p style="margin:0 0 6px;font-weight:700;">
-            ${item.isCorrect ? esc(t('dictCorrect', lang)) : `${esc(t('dictWrong', lang))} <span class="ar" style="font-size:26px;">${esc(item.targetToken)}</span>`}
+        <div class="card-soft" style="margin-top:14px;border-color:${item.isCorrect ? 'var(--done-border)' : 'var(--danger)'};background:${item.isCorrect ? 'var(--done-bg)' : 'var(--danger-soft)'};">
+          <p style="margin:0 0 6px;font-weight:800;color:${item.isCorrect ? 'var(--done-ink)' : 'var(--danger)'};">
+            ${item.isCorrect ? esc(t('dictCorrect', lang)) : `${esc(t('dictWrong', lang))} <bdi class="ar" dir="rtl" style="font-size:26px;color:var(--ink);">${esc(item.targetToken)}</bdi>`}
           </p>
-          ${meaning ? `<p class="small-note" style="margin-bottom:10px;"><span class="ar" style="font-size:22px;">${esc(wordAr(w))}</span> — <strong>${esc(meaning)}</strong></p>` : ''}
+          ${meaning ? `<p class="small-note" style="margin-bottom:10px;"><bdi class="ar" dir="rtl" style="font-size:22px;">${esc(wordAr(w))}</bdi> — <strong>${esc(meaning)}</strong></p>` : ''}
           <button type="button" class="btn btn-primary btn-full" data-dict-next="1">
             <span>${esc(t('dictNextAyah', lang))}</span>
             ${Icons.arrowRight(17)}
@@ -352,21 +353,25 @@ function renderRootsTab(data, state, uiState) {
   let list = sorted;
   if (query) {
     list = sorted.filter(([root, idxs]) => {
-      if (root.includes(query) || normalizeArabic(root).includes(normQ)) return true;
+      if (root.includes(query) || (normQ && normalizeArabic(root).includes(normQ))) return true;
       return idxs.some((wi) => {
         const w = data.words[wi];
         return (
           (normQ && normalizeArabic(wordAr(w)).includes(normQ)) ||
-          wordMeaning(w, lang).toLowerCase().includes(lowQ)
+          (w[3] || '').toLowerCase().includes(lowQ) ||
+          (w[4] || '').toLowerCase().includes(lowQ) ||
+          (w[5] || '').toLowerCase().includes(lowQ)
         );
       });
     });
   }
 
-  const selectedRoot = uiState.selectedRoot && map.has(uiState.selectedRoot)
+  const listKeys = new Set(list.map(([r]) => r));
+  const selectedRoot = uiState.selectedRoot && listKeys.has(uiState.selectedRoot)
     ? uiState.selectedRoot
     : list[0]?.[0] || '';
   const family = selectedRoot ? map.get(selectedRoot) || [] : [];
+  const visibleLimit = uiState.rootsExpanded ? 36 : 12;
 
   return `
     <div class="card">
@@ -376,23 +381,31 @@ function renderRootsTab(data, state, uiState) {
 
       <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
         ${list
-          .slice(0, 24)
-          .map(([root, idxs]) => `
-            <button type="button" class="chip chip-clickable ${root === selectedRoot ? 'chip-emerald' : ''}" data-select-root="${esc(root)}">
-              <span class="ar" style="font-size:20px;line-height:1.15;">${esc(root)}</span>
-              <span class="small-note">${idxs.length}</span>
-            </button>
-          `)
+          .slice(0, visibleLimit)
+          .map(([root, idxs]) => {
+            const isSel = root === selectedRoot;
+            return `
+              <button type="button" class="chip chip-clickable" ${isSel ? 'style="background:var(--gold-fill);color:var(--on-gold);border-color:var(--gold-fill);"' : ''} data-select-root="${esc(root)}">
+                <bdi class="ar" dir="rtl" style="font-size:19px;line-height:1.15;">${esc(root)}</bdi>
+                <span style="font-size:12px;opacity:0.85;">${idxs.length}</span>
+              </button>
+            `;
+          })
           .join('')}
         ${list.length === 0 ? `<p class="small-note">${esc(t('nothingFound', lang))}</p>` : ''}
       </div>
+      ${list.length > 12 ? `
+        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:6px;" data-roots-more="1">
+          ${uiState.rootsExpanded ? '−' : `+ ${esc(t('showMore', lang))} (${Math.min(24, list.length - 12)})`}
+        </button>
+      ` : ''}
     </div>
 
     ${selectedRoot ? `
       <div class="card" style="margin-top:12px;">
         <div style="text-align:center;margin-bottom:14px;">
           <span class="chip chip-emerald" style="padding:6px 22px;">
-            <span class="ar" style="font-size:34px;line-height:1.4;">${esc(selectedRoot)}</span>
+            <bdi class="ar" dir="rtl" style="font-size:34px;line-height:1.4;">${esc(selectedRoot)}</bdi>
           </span>
           <p class="small-note" style="margin-top:6px;">${esc(t('rootsCount', lang, family.length))}</p>
         </div>

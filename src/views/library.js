@@ -12,6 +12,7 @@ import { Icons, plantSvg } from '../icons.js';
 import { t, normalizeArabic, GRAMMAR_I18N, LOCALE_MAP } from '../i18n.js';
 import {
   esc,
+  wrapArabicRuns,
   wordAr,
   wordMeaning,
   wordPos,
@@ -21,6 +22,15 @@ import {
   renderAyahBlock,
 } from '../components.js';
 import { getAudioState } from '../audio.js';
+
+const RU_SHORT_LETTER_LABELS = {
+  'أ': 'алиф', 'ب': 'ба', 'ت': 'та', 'ث': 'са мяг.', 'ج': 'джим',
+  'ح': 'ха гор.', 'خ': 'ха хр.', 'د': 'даль', 'ذ': 'заль', 'ر': 'ра',
+  'ز': 'зай', 'س': 'син', 'ش': 'шин', 'ص': 'сад', 'ض': 'дад',
+  'ط': 'та тв.', 'ظ': 'за тв.', 'ع': 'айн', 'غ': 'гайн', 'ف': 'фа',
+  'ق': 'каф тв.', 'ك': 'кяф', 'ل': 'лям', 'م': 'мим', 'ن': 'нун',
+  'ه': 'ха лёг.', 'و': 'вав', 'ي': 'йа', 'ء': 'хамза',
+};
 
 export function renderLibraryView(data, state, uiState) {
   const lang = state.lang;
@@ -118,6 +128,12 @@ function renderDictionaryTab(data, state, uiState) {
                   ? (parentW ? parentW[5] : '') || de || ru
                   : ru || (parentW ? parentW[3] : '');
               const clickableAttr = wi >= 0 ? `data-open-word="${wi}"` : `data-speak-word="${esc(formAr)}" data-speak-slow="0"`;
+              const metaParts = [
+                lemmaAr ? `${esc(t('lemmaLabel', lang))}: <bdi class="ar-inline" dir="rtl">${esc(lemmaAr)}</bdi>` : '',
+                rootStr ? `${esc(t('rootLabel', lang))}: <bdi class="ar-inline" dir="rtl">${esc(rootStr)}</bdi>` : '',
+                `${Number(freq).toLocaleString(loc)}×`,
+                ref ? esc(ref) : '',
+              ].filter(Boolean);
               return `
                 <button type="button" class="word-row" ${clickableAttr}>
                   <div style="min-width:0;">
@@ -125,16 +141,7 @@ function renderDictionaryTab(data, state, uiState) {
                       <span class="small-note" style="margin-right:6px;">#${fi + 1}</span>
                       ${primaryMeaning ? esc(primaryMeaning) : '—'}
                     </div>
-                    <div class="small-note">
-                      ${[
-                        lemmaAr ? `${t('lemmaLabel', lang)}: ${lemmaAr}` : '',
-                        rootStr ? `${t('rootLabel', lang)}: ${rootStr}` : '',
-                        `${freq}×`,
-                        ref || '',
-                      ]
-                        .filter(Boolean)
-                        .join(' · ')}
-                    </div>
+                    <div class="small-note" dir="ltr">${metaParts.join(' · ')}</div>
                   </div>
                   <span class="ar ar-word-md" dir="rtl" style="flex-shrink:0;">${esc(formAr)}</span>
                 </button>
@@ -196,11 +203,11 @@ function renderDictionaryTab(data, state, uiState) {
 
       <input type="search" class="input" data-dict-search="1" value="${esc(query)}" placeholder="${esc(t('dictSearch', lang))}">
 
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center;">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center;">
         <button type="button" class="seg-btn" aria-pressed="${filter === 'all'}" data-dict-filter="all">${esc(t('filterAll', lang))}</button>
         <button type="button" class="seg-btn" aria-pressed="${filter === 'learned'}" data-dict-filter="learned">${esc(t('filterLearned', lang))}</button>
         <button type="button" class="seg-btn" aria-pressed="${filter === 'unlearned'}" data-dict-filter="unlearned">${esc(t('filterUnlearned', lang))}</button>
-        <select class="input" style="width:auto;min-height:40px;padding:6px 12px;font-size:14px;" data-dict-level="1" aria-label="${esc(t('levelLabel', lang))}">
+        <select class="input" style="width:auto;min-height:38px;padding:6px 12px;font-size:14px;" data-dict-level="1" aria-label="${esc(t('levelLabel', lang))}">
           ${levelOptions}
         </select>
       </div>
@@ -218,6 +225,12 @@ function renderDictionaryTab(data, state, uiState) {
             const isL = !!state.learned[String(wi)];
             const m = wordMeaning(w, lang);
             const r = wordRoot(w);
+            const metaParts = [
+              state.showTranslit ? esc(wordTranslit(w, lang)) : '',
+              wordPos(w, lang) ? esc(wordPos(w, lang)) : '',
+              r ? `${esc(t('rootLabel', lang))}: <bdi class="ar-inline" dir="rtl">${esc(r)}</bdi>` : '',
+              `${wordFreq(w).toLocaleString(loc)}×`,
+            ].filter(Boolean);
             return `
               <button type="button" class="word-row" data-open-word="${wi}">
                 <div style="min-width:0;">
@@ -226,16 +239,7 @@ function renderDictionaryTab(data, state, uiState) {
                     ${m ? esc(m) : '—'}
                     ${isL ? ' <span class="chip chip-emerald" style="padding:2px 8px;font-size:11px;">✓</span>' : ''}
                   </div>
-                  <div class="small-note">
-                    ${[
-                      state.showTranslit ? wordTranslit(w, lang) : '',
-                      wordPos(w, lang),
-                      r ? `${t('rootLabel', lang)}: ${r}` : '',
-                      `${wordFreq(w)}×`,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </div>
+                  <div class="small-note" dir="ltr">${metaParts.join(' · ')}</div>
                 </div>
                 <span class="ar ar-word-md" dir="rtl" style="flex-shrink:0;">${esc(wordAr(w))}</span>
               </button>
@@ -269,10 +273,11 @@ function renderAlphabetTab(data, state, uiState) {
   const formMedial = letterObj.joinsNext ? `${ZWJ}${l}${ZWJ}` : `${ZWJ}${l}`;
   const formFinal = l === 'ء' ? l : `${ZWJ}${l}`;
 
-  // Syllables with fatha, kasra, damma, sukun
-  const syllables = l === 'ء'
-    ? [['أَ', 'a'], ['إِ', 'i'], ['أُ', 'u']]
-    : [[`${l}َ`, `${sound}a`], [`${l}ِ`, `${sound}i`], [`${l}ُ`, `${sound}u`], [`${l}ْ`, sound]];
+  // Syllables with fatha, kasra, damma, sukun — pure Cyrillic in RU mode (no Latin i/u mix!)
+  const [vA, vI, vU] = lang === 'ru' ? ['а', 'и', 'у'] : ['a', 'i', 'u'];
+  const syllables = l === 'ء' || l === 'أ'
+    ? [['أَ', vA], ['إِ', vI], ['أُ', vU]]
+    : [[`${l}َ`, `${sound}${vA}`], [`${l}ِ`, `${sound}${vI}`], [`${l}ُ`, `${sound}${vU}`], [`${l}ْ`, sound]];
 
   const audioId = `alpha-${selIdx}`;
   const audioState = getAudioState();
@@ -289,8 +294,8 @@ function renderAlphabetTab(data, state, uiState) {
       <!-- Selected Letter Detail Card -->
       <div class="card-soft" style="margin-bottom:14px;text-align:center;">
         <p class="ar ar-word-lg" dir="rtl" style="margin:0;">${esc(l)}</p>
-        <p style="font-size:18px;font-weight:800;margin:2px 0;">${esc(name)} <span class="ar" style="font-size:22px;margin-left:6px;">${esc(letterObj.nameAr)}</span></p>
-        ${hint ? `<p class="small-note" style="margin:6px 0 10px;">${esc(hint)}</p>` : ''}
+        <p style="font-size:18px;font-weight:800;margin:2px 0;">${esc(name)} <bdi class="ar" dir="rtl" style="font-size:22px;margin-left:6px;">${esc(letterObj.nameAr)}</bdi></p>
+        ${hint ? `<p class="small-note" style="margin:6px 0 10px;">${wrapArabicRuns(hint)}</p>` : ''}
         ${!letterObj.joinsNext ? `<p class="small-note" style="margin-bottom:10px;"><em>${esc(t('nonConnectorNote', lang))}</em></p>` : ''}
 
         <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -308,10 +313,10 @@ function renderAlphabetTab(data, state, uiState) {
 
         <!-- 4 Positional Forms -->
         <div class="forms-grid">
-          <div class="form-box"><div class="ar" style="font-size:32px;line-height:1.5;">${esc(formIsolated)}</div><div class="small-note" style="font-size:11px;">${esc(t('formIsolated', lang))}</div></div>
-          <div class="form-box"><div class="ar" style="font-size:32px;line-height:1.5;">${esc(formInitial)}</div><div class="small-note" style="font-size:11px;">${esc(t('formInitial', lang))}</div></div>
-          <div class="form-box"><div class="ar" style="font-size:32px;line-height:1.5;">${esc(formMedial)}</div><div class="small-note" style="font-size:11px;">${esc(t('formMedial', lang))}</div></div>
-          <div class="form-box"><div class="ar" style="font-size:32px;line-height:1.5;">${esc(formFinal)}</div><div class="small-note" style="font-size:11px;">${esc(t('formFinal', lang))}</div></div>
+          <div class="form-box"><div class="ar" style="font-size:32px;line-height:1.5;">${esc(formIsolated)}</div><div class="small-note" style="font-size:11px;white-space:nowrap;">${esc(t('formIsolated', lang))}</div></div>
+          <div class="form-box"><div class="ar" style="font-size:32px;line-height:1.5;">${esc(formInitial)}</div><div class="small-note" style="font-size:11px;white-space:nowrap;">${esc(t('formInitial', lang))}</div></div>
+          <div class="form-box"><div class="ar" style="font-size:32px;line-height:1.5;">${esc(formMedial)}</div><div class="small-note" style="font-size:11px;white-space:nowrap;">${esc(t('formMedial', lang))}</div></div>
+          <div class="form-box"><div class="ar" style="font-size:32px;line-height:1.5;">${esc(formFinal)}</div><div class="small-note" style="font-size:11px;white-space:nowrap;">${esc(t('formFinal', lang))}</div></div>
         </div>
 
         <!-- Syllables -->
@@ -319,8 +324,8 @@ function renderAlphabetTab(data, state, uiState) {
         <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;direction:rtl;">
           ${syllables
             .map(([syl, rd]) => `
-              <button type="button" class="chip chip-clickable" data-speak-word="${esc(syl)}" data-speak-slow="1">
-                <span class="ar" style="font-size:26px;line-height:1.3;">${esc(syl)}</span>
+              <button type="button" class="chip chip-clickable" style="direction:ltr;" data-speak-word="${esc(syl)}" data-speak-slow="1">
+                <bdi class="ar" dir="rtl" style="font-size:26px;line-height:1.3;">${esc(syl)}</bdi>
                 <span class="small-note">${esc(rd)}</span>
               </button>
             `)
@@ -334,10 +339,13 @@ function renderAlphabetTab(data, state, uiState) {
           .map((item, idx) => {
             const done = state.alphaDone.includes(idx);
             const active = idx === selIdx;
+            const shortLabel = lang === 'ru'
+              ? (RU_SHORT_LETTER_LABELS[item.letter] || item.nameRu.split(' ')[0])
+              : (lang === 'de' ? item.nameDe : item.nameEn).split(' ')[0];
             return `
               <button type="button" class="alpha-cell ${active ? 'is-active' : ''} ${done ? 'is-done' : ''}" data-select-alpha="${idx}">
                 <span class="ar" style="font-size:30px;line-height:1.35;">${esc(item.letter)}</span>
-                <span style="font-size:11px;font-weight:600;color:var(--ink-secondary);">${esc((lang === 'de' ? item.nameDe : lang === 'en' ? item.nameEn : item.nameRu).split(' ')[0])}</span>
+                <span dir="ltr" style="font-size:11px;font-weight:600;color:var(--ink-secondary);white-space:nowrap;">${esc(shortLabel)}</span>
               </button>
             `;
           })
@@ -353,12 +361,25 @@ function renderSurahsTab(data, state, uiState) {
   const selIdx = Number.isInteger(uiState.surahIdx) ? uiState.surahIdx : 0;
   const surah = data.surahs[selIdx] || data.surahs[0];
 
-  // Build quick map normalized Arabic -> wordIdx for vocabulary chips
+  // Build normalized Arabic -> wordIdx map with al- & proclitic matching
   const arLookup = new Map();
   data.words.forEach((w, idx) => {
     const n = normalizeArabic(wordAr(w));
     if (n && !arLookup.has(n)) arLookup.set(n, idx);
   });
+
+  function resolveToken(tok) {
+    const n = normalizeArabic(tok);
+    if (!n) return undefined;
+    if (arLookup.has(n)) return arLookup.get(n);
+    if (n.startsWith('ال') && n.length > 3 && arLookup.has(n.slice(2))) return arLookup.get(n.slice(2));
+    if (/^[وفبل]/.test(n) && n.length > 2) {
+      const rest = n.slice(1);
+      if (arLookup.has(rest)) return arLookup.get(rest);
+      if (rest.startsWith('ال') && rest.length > 3 && arLookup.has(rest.slice(2))) return arLookup.get(rest.slice(2));
+    }
+    return undefined;
+  }
 
   return `
     <div class="card" style="margin-bottom:12px;">
@@ -379,7 +400,7 @@ function renderSurahsTab(data, state, uiState) {
         const matchedWordIndices = [];
         const seen = new Set();
         for (const tok of a.ar.split(/\s+/)) {
-          const wi = arLookup.get(normalizeArabic(tok));
+          const wi = resolveToken(tok);
           if (wi !== undefined && !seen.has(wi)) {
             seen.add(wi);
             matchedWordIndices.push(wi);
@@ -426,21 +447,21 @@ function renderTajwidTab(data, state, uiState) {
     </div>
 
     <div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;">
-        <h2 style="margin:0;">${openIdx + 1}. ${esc(lesson.title[li])}</h2>
-        <button type="button" class="btn ${isDone ? 'btn-secondary' : 'btn-primary'} btn-sm" data-toggle-tajwid="${openIdx}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
+        <h2 style="margin:0;flex:1;min-width:180px;">${openIdx + 1}. ${esc(lesson.title[li])}</h2>
+        <button type="button" class="btn ${isDone ? 'btn-secondary' : 'btn-primary'} btn-sm btn-nowrap" data-toggle-tajwid="${openIdx}">
           ${isDone ? Icons.check(15) : ''}
           <span>${esc(isDone ? t('completed', lang) : t('markDone', lang))}</span>
         </button>
       </div>
 
-      ${lesson.goal?.[li] ? `<p class="muted" style="margin-bottom:10px;"><strong>${esc(t('tajGoal', lang))}:</strong> ${esc(lesson.goal[li])}</p>` : ''}
-      ${lesson.explain?.[li] ? `<p style="margin:0 0 12px;font-size:15px;">${esc(lesson.explain[li])}</p>` : ''}
+      ${lesson.goal?.[li] ? `<p class="muted" style="margin-bottom:10px;"><strong>${esc(t('tajGoal', lang))}:</strong> ${wrapArabicRuns(lesson.goal[li])}</p>` : ''}
+      ${lesson.explain?.[li] ? `<p style="margin:0 0 12px;font-size:15px;">${wrapArabicRuns(lesson.explain[li])}</p>` : ''}
 
       ${lesson.rule?.[li] ? `
         <div class="card-soft" style="margin-bottom:12px;border-color:var(--emerald-border);">
           <p class="eyebrow">${esc(t('tajRule', lang))}</p>
-          <p style="margin:0;font-weight:600;font-size:15px;">${esc(lesson.rule[li])}</p>
+          <p style="margin:0;font-weight:600;font-size:15px;line-height:1.6;">${wrapArabicRuns(lesson.rule[li])}</p>
           ${Array.isArray(lesson.chips) && lesson.chips.length ? `
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;direction:rtl;">
               ${lesson.chips.map((c) => `<span class="chip chip-emerald ar" style="font-size:22px;line-height:1.2;">${esc(c)}</span>`).join('')}
@@ -452,7 +473,7 @@ function renderTajwidTab(data, state, uiState) {
       ${Array.isArray(lesson.steps) && lesson.steps.length ? `
         <p class="eyebrow">${esc(t('tajSteps', lang))}</p>
         <ol style="margin:0 0 14px;padding-left:20px;font-size:14px;">
-          ${lesson.steps.map((s) => `<li style="margin-bottom:4px;">${esc(s[li])}</li>`).join('')}
+          ${lesson.steps.map((s) => `<li style="margin-bottom:4px;">${wrapArabicRuns(s[li])}</li>`).join('')}
         </ol>
       ` : ''}
 
@@ -464,7 +485,7 @@ function renderTajwidTab(data, state, uiState) {
               <div class="card-soft">
                 <p class="ar" dir="rtl" style="font-size:28px;line-height:1.8;margin:0;text-align:right;">${esc(ex.ar)}</p>
                 <p class="small-note" style="margin-top:4px;"><strong>${esc(ex.read?.[li] || '')}</strong> · ${esc(ex.src?.[li] || '')}</p>
-                ${ex.note?.[li] ? `<p class="small-note">${esc(ex.note[li])}</p>` : ''}
+                ${ex.note?.[li] ? `<p class="small-note">${wrapArabicRuns(ex.note[li])}</p>` : ''}
               </div>
             `)
             .join('')}
@@ -474,7 +495,7 @@ function renderTajwidTab(data, state, uiState) {
       ${lesson.mistake?.[li] ? `
         <div class="card-soft" style="margin-bottom:14px;border-color:var(--gold-border);">
           <p class="eyebrow">${esc(t('tajMistake', lang))}</p>
-          <p class="small-note">${esc(lesson.mistake[li])}</p>
+          <p class="small-note">${wrapArabicRuns(lesson.mistake[li])}</p>
         </div>
       ` : ''}
 
@@ -487,7 +508,7 @@ function renderTajwidTab(data, state, uiState) {
               const picked = quizAnswers[key];
               return `
                 <div class="card-soft">
-                  <p style="font-weight:700;margin:0 0 8px;font-size:15px;">${esc(q.q[li])}</p>
+                  <p style="font-weight:700;margin:0 0 8px;font-size:15px;">${wrapArabicRuns(q.q[li])}</p>
                   <div class="option-list">
                     ${q.opts
                       .map((opt, oi) => {
@@ -496,11 +517,11 @@ function renderTajwidTab(data, state, uiState) {
                           if (oi === q.correct) cls += ' is-correct';
                           else if (oi === picked) cls += ' is-wrong';
                         }
-                        return `<button type="button" class="${cls}" data-taj-quiz="${key}" data-taj-opt="${oi}">${esc(opt[li])}</button>`;
+                        return `<button type="button" class="${cls}" data-taj-quiz="${key}" data-taj-opt="${oi}">${wrapArabicRuns(opt[li])}</button>`;
                       })
                       .join('')}
                   </div>
-                  ${picked !== undefined && q.why?.[li] ? `<p class="small-note" style="margin-top:8px;">${esc(q.why[li])}</p>` : ''}
+                  ${picked !== undefined && q.why?.[li] ? `<p class="small-note" style="margin-top:8px;">${wrapArabicRuns(q.why[li])}</p>` : ''}
                 </div>
               `;
             })
@@ -527,7 +548,7 @@ function renderGrammarTab(data, state, uiState) {
         return `
           <div class="card">
             <h3 style="margin-bottom:6px;">${idx + 1}. ${esc(pair[0])}</h3>
-            <p class="muted" style="margin-bottom:12px;">${esc(pair[1])}</p>
+            <p class="muted" style="margin-bottom:12px;">${wrapArabicRuns(pair[1])}</p>
             ${ayahObj ? `
               <div class="card-soft">
                 ${renderAyahBlock(ayahObj.ref, data, state, {
@@ -549,7 +570,8 @@ function renderGardenTab(data, state) {
   const counts = [0, 0, 0, 0, 0, 0];
   const entries = Object.entries(state.learned);
   for (const [, info] of entries) {
-    const stageIdx = Math.max(0, Math.min(5, (info.box || 1) - 1));
+    // Learned box 1 = Росток (1), ..., box 5-6 = Плод (5); matches Lesson & Word Sheet
+    const stageIdx = Math.max(1, Math.min(5, info.box || 1));
     counts[stageIdx]++;
   }
 
@@ -581,10 +603,11 @@ function renderGardenTab(data, state) {
               const wi = Number(k);
               const w = data.words[wi];
               if (!w) return '';
+              const stageIdx = Math.max(1, Math.min(5, info.box || 1));
               return `
                 <button type="button" class="chip chip-clickable" data-open-word="${wi}">
-                  ${plantSvg((info.box || 1) - 1, 22)}
-                  <span class="ar" style="font-size:20px;line-height:1.1;">${esc(wordAr(w))}</span>
+                  ${plantSvg(stageIdx, 22)}
+                  <bdi class="ar" dir="rtl" style="font-size:20px;line-height:1.1;">${esc(wordAr(w))}</bdi>
                   <span>${esc(wordMeaning(w, lang) || '—')}</span>
                 </button>
               `;

@@ -169,7 +169,7 @@ export function bootApp(data) {
               ${data.assets?.emblem ? `<img class="brand-emblem" src="${data.assets.emblem}" alt="">` : ''}
               <span class="brand-text">
                 <span class="brand-kicker">${lang === 'de' ? 'KORAN & SUNNA' : lang === 'en' ? 'QURAN & SUNNAH' : 'КОРАН И СУННА'}</span>
-                <span class="brand-title">${esc(t('appName', lang))}</span>
+                <span class="brand-title">${esc(t('appNameShort', lang))}</span>
               </span>
             </button>
             <div class="topbar-actions">
@@ -443,6 +443,10 @@ export function bootApp(data) {
     // Dictation actions
     if (btn.hasAttribute('data-dict-mode')) {
       uiState.dictMode = btn.getAttribute('data-dict-mode');
+      if (uiState.dictItem && uiState.dictItem.answered) {
+        stopAllAudio();
+        uiState.dictItem = buildDictationItem(data, state, uiState.dictScope, uiState.dictItem.wi);
+      }
       render();
       return;
     }
@@ -503,6 +507,11 @@ export function bootApp(data) {
     }
     if (btn.hasAttribute('data-select-root')) {
       uiState.selectedRoot = btn.getAttribute('data-select-root');
+      render();
+      return;
+    }
+    if (btn.hasAttribute('data-roots-more')) {
+      uiState.rootsExpanded = !uiState.rootsExpanded;
       render();
       return;
     }

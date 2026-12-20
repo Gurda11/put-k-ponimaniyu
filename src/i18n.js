@@ -11,6 +11,11 @@ export const UI = {
     de: 'Weg zum Verständnis des Korans',
     en: 'Path to Understanding the Quran',
   },
+  appNameShort: {
+    ru: 'Путь Корана',
+    de: 'Koran-Pfad',
+    en: 'Quran Path',
+  },
   appSubtitle: {
     ru: 'Спокойное изучение слов Корана',
     de: 'Ruhiges Lernen der Koran-Wörter',
@@ -25,11 +30,11 @@ export const UI = {
   navPath: { ru: 'Путь', de: 'Pfad', en: 'Path' },
   navPractice: { ru: 'Практика', de: 'Üben', en: 'Practice' },
   navLibrary: { ru: 'Библиотека', de: 'Bibliothek', en: 'Library' },
-  navSettings: { ru: 'Настройки', de: 'Einstellungen', en: 'Settings' },
+  navSettings: { ru: 'Настройки', de: 'Optionen', en: 'Settings' },
 
   continueBtn: { ru: 'Продолжить', de: 'Weiterlernen', en: 'Continue' },
-  startFirstLesson: { ru: 'Начать первый урок', de: 'Erste Lektion starten', en: 'Start first lesson' },
-  startLesson: { ru: 'Начать урок', de: 'Lektion starten', en: 'Start lesson' },
+  startFirstLesson: { ru: 'Начать урок', de: 'Erste Lektion', en: 'Start lesson' },
+  startLesson: { ru: 'Новый урок', de: 'Neue Lektion', en: 'New lesson' },
   startReview: { ru: 'Повторить слова', de: 'Wörter wiederholen', en: 'Review words' },
   dueWordsHint: {
     ru: (n) => `${n} ${pluralRu(n, 'слово готово', 'слова готовы', 'слов готовы')} к спокойному повторению`,
@@ -37,9 +42,9 @@ export const UI = {
     en: (n) => `${n} ${n === 1 ? 'word is' : 'words are'} ready for calm review`,
   },
   nextLessonHint: {
-    ru: (n, lvl) => `Уровень ${lvl} · ${n} новых слов · 4 спокойных шага`,
-    de: (n, lvl) => `Stufe ${lvl} · ${n} neue Wörter · 4 ruhige Schritte`,
-    en: (n, lvl) => `Level ${lvl} · ${n} new words · 4 calm steps`,
+    ru: (n, lvl) => `Уровень ${lvl} · ${n} новых слов · 4 шага`,
+    de: (n, lvl) => `Stufe ${lvl} · ${n} neue Wörter · 4 Schritte`,
+    en: (n, lvl) => `Level ${lvl} · ${n} new words · 4 steps`,
   },
   beginnerHint: {
     ru: (done, total) => `Алфавит: изучено ${done} из ${total} букв · затем слова Корана`,
@@ -48,7 +53,7 @@ export const UI = {
   },
 
   daysOnPath: { ru: 'Дней на пути', de: 'Tage auf dem Weg', en: 'Days on the path' },
-  coverageLabel: { ru: 'Покрытие Корана', de: 'Koran-Abdeckung', en: 'Quran coverage' },
+  coverageLabel: { ru: 'Покрытие текста (по частоте)', de: 'Textabdeckung (nach Häufigkeit)', en: 'Text coverage (by frequency)' },
   learnedEntries: { ru: 'Изучено записей', de: 'Gelernte Einträge', en: 'Learned entries' },
   honestCountShort: {
     ru: (n, total) => `${n.toLocaleString('ru-RU')} из ${total.toLocaleString('ru-RU')} записей таблицы (подсчёт по частям речи; проверенная база — 4 823 слова, словоформ — 18 993)`,
@@ -63,13 +68,13 @@ export const UI = {
 
   dailyGuidance: { ru: 'Наставление дня', de: 'Impuls des Tages', en: 'Daily guidance' },
   dailyGuidanceSub: { ru: 'Проверенный аят перед учёбой', de: 'Geprüfter Vers vor dem Lernen', en: 'Verified verse before study' },
-  anotherAyah: { ru: 'Другой аят', de: 'Anderer Vers', en: 'Another verse' },
+  anotherAyah: { ru: 'Другой', de: 'Anderer', en: 'Another' },
 
   wordOfDay: { ru: 'Слово дня', de: 'Wort des Tages', en: 'Word of the day' },
   gardenPlantsCount: {
-    ru: (n) => `Растений слов: ${n}`,
-    de: (n) => `Wortpflanzen: ${n}`,
-    en: (n) => `Word plants: ${n}`,
+    ru: (n) => `В саду растёт ${n} ${pluralRu(n, 'слово', 'слова', 'слов')}`,
+    de: (n) => `Im Garten wachsen ${n} ${n === 1 ? 'Wort' : 'Wörter'}`,
+    en: (n) => `${n} ${n === 1 ? 'word' : 'words'} growing in your garden`,
   },
   gardenEmptyHint: {
     ru: 'Первые семена уже ждут в земле',
@@ -81,18 +86,18 @@ export const UI = {
     de: (ref, n) => `Noch ${n} ${n === 1 ? 'Wort' : 'Wörter'} — dann öffnet sich Vers ${ref}`,
     en: (ref, n) => `${n} more ${n === 1 ? 'word' : 'words'} to unlock verse ${ref}`,
   },
-  unlockAyahBtn: { ru: 'Выучить слова аята', de: 'Wörter des Verses lernen', en: 'Learn verse words' },
+  unlockAyahBtn: { ru: 'Выучить', de: 'Lernen', en: 'Learn' },
   surahGoalLine: {
-    ru: (name, have, total) => `Цель этапа: ${name} по словам · знакомо ${have} из ${total}`,
-    de: (name, have, total) => `Etappenziel: ${name} Wort für Wort · ${have} von ${total}`,
-    en: (name, have, total) => `Stage goal: ${name} word by word · ${have} of ${total}`,
+    ru: (name, have, total) => `${name}: знакомо ${have} из ${total} слов`,
+    de: (name, have, total) => `${name}: ${have} von ${total} Wörtern bekannt`,
+    en: (name, have, total) => `${name}: ${have} of ${total} words known`,
   },
   openSurahBtn: { ru: 'Открыть суру', de: 'Sure öffnen', en: 'Open surah' },
   sectionsTitle: { ru: 'Разделы', de: 'Bereiche', en: 'Sections' },
   milestonesTitle: { ru: 'Вехи пути', de: 'Meilensteine', en: 'Milestones' },
   weeklyRhythm: { ru: 'Ритм этой недели (без серий и штрафов)', de: 'Rhythmus dieser Woche (ohne Druck)', en: 'This week’s rhythm (no streaks or penalties)' },
   formsBoostHint: {
-    ru: (n) => `Это слово встречается в Коране в ${n} ${pluralRu(n, 'форме', 'формах', 'формах')}`,
+    ru: (n) => `В Коране встречается в ${n} ${pluralRu(n, 'форме', 'формах', 'формах')}`,
     de: (n) => `Kommt im Koran in ${n} Wortformen vor`,
     en: (n) => `Appears in the Quran in ${n} word forms`,
   },
@@ -103,14 +108,14 @@ export const UI = {
     en: (toGate, nextGate) => `${toGate} words to Gate ${nextGate} · 500 frequent words cover ~80% of the Quran`,
   },
 
-  quickSrs: { ru: 'Повторение', de: 'Wiederholung', en: 'Review' },
+  quickSrs: { ru: 'Повторение', de: 'Wiederholen', en: 'Review' },
   quickDictation: { ru: 'Диктант', de: 'Diktat', en: 'Dictation' },
-  quickContext: { ru: 'Чтение в контексте', de: 'Lesen im Kontext', en: 'Context reading' },
-  quickRoots: { ru: 'Корни и семьи', de: 'Wurzeln & Familien', en: 'Roots & families' },
+  quickContext: { ru: 'Контекст', de: 'Kontext', en: 'Context' },
+  quickRoots: { ru: 'Корни', de: 'Wurzeln', en: 'Roots' },
 
   // Lesson 4 steps
   stepNewWords: { ru: 'Новые слова', de: 'Neue Wörter', en: 'New words' },
-  stepContext: { ru: 'Чтение в контексте', de: 'Lesen im Kontext', en: 'Reading in context' },
+  stepContext: { ru: 'Контекст', de: 'Kontext', en: 'Context' },
   stepPractice: { ru: 'Практика', de: 'Übung', en: 'Practice' },
   stepReflection: { ru: 'Размышление', de: 'Nachdenken', en: 'Reflection' },
   lessonComplete: { ru: 'Урок завершён', de: 'Lektion abgeschlossen', en: 'Lesson complete' },
@@ -124,13 +129,19 @@ export const UI = {
   prevStep: { ru: 'Назад', de: 'Zurück', en: 'Back' },
   finishLesson: { ru: 'Завершить урок', de: 'Lektion abschließen', en: 'Finish lesson' },
   close: { ru: 'Закрыть', de: 'Schließen', en: 'Close' },
+  wrongAnswerPrefix: { ru: 'Неверно — правильный ответ:', de: 'Nicht ganz — richtig ist:', en: 'Not quite — correct answer:' },
+  lessonExamplesSub: {
+    ru: 'Аяты с новыми словами этого урока (прочитай их в контексте):',
+    de: 'Verse mit den neuen Wörtern dieser Lektion (im Zusammenhang lesen):',
+    en: 'Verified verses containing the new words from this lesson:',
+  },
 
   // Word metadata
   rootLabel: { ru: 'Корень', de: 'Wurzel', en: 'Root' },
   freqLabel: {
-    ru: (f) => `встречается ${f.toLocaleString('ru-RU')} раз`,
+    ru: (f) => `встречается ${f.toLocaleString('ru-RU')} ${pluralRu(f, 'раз', 'раза', 'раз')}`,
     de: (f) => `kommt ${f.toLocaleString('de-DE')}-mal vor`,
-    en: (f) => `occurs ${f.toLocaleString('en-US')} times`,
+    en: (f) => `occurs ${f.toLocaleString('en-US')} ${f === 1 ? 'time' : 'times'}`,
   },
   inAyah: { ru: 'Пример из Корана', de: 'Beispiel aus dem Koran', en: 'Example from the Quran' },
   learnedBadge: { ru: 'Изучено', de: 'Gelernt', en: 'Learned' },
@@ -207,14 +218,14 @@ export const UI = {
   dictScopeLearned: { ru: 'Из изученных слов', de: 'Aus gelernten Wörtern', en: 'From learned words' },
   dictScopeTop: { ru: 'Из частых слов', de: 'Aus häufigen Wörtern', en: 'From frequent words' },
   dictInputPlaceholder: {
-    ru: 'Напиши арабское слово (огласовки не обязательны)',
-    de: 'Arabisches Wort eingeben (Vokalzeichen optional)',
-    en: 'Type the Arabic word (diacritics optional)',
+    ru: 'Напиши арабское слово…',
+    de: 'Arabisches Wort…',
+    en: 'Type Arabic word…',
   },
   dictCheck: { ru: 'Проверить', de: 'Prüfen', en: 'Check' },
   dictShowHint: { ru: 'Подсказать значение', de: 'Bedeutung zeigen', en: 'Show meaning hint' },
   dictCorrect: { ru: 'Верно! Слово найдено точно.', de: 'Richtig! Das Wort passt genau.', en: 'Correct! Exact match.' },
-  dictWrong: { ru: 'Правильное слово из аята:', de: 'Richtiges Wort im Vers:', en: 'Correct word in the verse:' },
+  dictWrong: { ru: 'Неверно — правильное слово из аята:', de: 'Nicht ganz — richtiges Wort:', en: 'Not quite — correct word:' },
   dictNextAyah: { ru: 'Следующий аят', de: 'Nächster Vers', en: 'Next verse' },
 
   // Context Reading
@@ -243,11 +254,11 @@ export const UI = {
   // Roots
   rootsTitle: { ru: 'Корни и семьи слов', de: 'Wurzeln und Wortfamilien', en: 'Roots & Word Families' },
   rootsDesc: {
-    ru: 'В арабском языке один корень объединяет целую семью смыслов. Выбери корень или найди его в поиске (например, ك-ت-ب или ع-ل-م).',
-    de: 'Im Arabischen verbindet eine Wurzel eine ganze Wortfamilie. Wähle eine Wurzel oder suche danach (z. B. ك-ت-ب oder ع-ل-م).',
-    en: 'In Arabic, one root unites an entire family of meanings. Pick a root or search for one (e.g. ك-ت-ب or ع-ل-م).',
+    ru: 'Один корень объединяет семью родственных слов Корана. Найди корень или выбери ниже:',
+    de: 'Eine Wurzel verbindet eine ganze Wortfamilie im Koran. Suche oder wähle unten:',
+    en: 'One root unites a whole family of Quranic words. Search or pick below:',
   },
-  rootsSearch: { ru: 'Найти корень, слово или перевод…', de: 'Wurzel, Wort oder Bedeutung suchen…', en: 'Search root, word, or meaning…' },
+  rootsSearch: { ru: 'Корень, слово или перевод…', de: 'Wurzel, Wort oder Sinn…', en: 'Root, word, or meaning…' },
   rootsCount: {
     ru: (n) => `Слов этого корня в таблице: ${n}`,
     de: (n) => `Wörter dieser Wurzel in der Tabelle: ${n}`,
@@ -285,16 +296,16 @@ export const UI = {
   },
 
   // Library tabs
-  libDict: { ru: 'Словарь', de: 'Wörterbuch', en: 'Dictionary' },
+  libDict: { ru: 'Словарь', de: 'Wörter', en: 'Dictionary' },
   libAlphabet: { ru: 'Алфавит', de: 'Alphabet', en: 'Alphabet' },
   libSurahs: { ru: '7 сур', de: '7 Suren', en: '7 Surahs' },
   libTajwid: { ru: 'Таджвид', de: 'Tadschwīd', en: 'Tajwid' },
   libGrammar: { ru: 'Грамматика', de: 'Grammatik', en: 'Grammar' },
-  libGarden: { ru: 'Мой сад', de: 'Mein Garten', en: 'My Garden' },
+  libGarden: { ru: 'Сад', de: 'Garten', en: 'Garden' },
 
   // Dictionary
-  dictSearch: { ru: 'Поиск по арабскому, корню или значению…', de: 'Nach Arabisch, Wurzel oder Bedeutung suchen…', en: 'Search Arabic, root, or meaning…' },
-  dictFormsSearch: { ru: 'Поиск среди всех 18 993 словоформ Корана…', de: 'Alle 18.993 Wortformen des Korans durchsuchen…', en: 'Search all 18,993 Quranic word forms…' },
+  dictSearch: { ru: 'Поиск слова, корня или смысла…', de: 'Wort, Wurzel oder Bedeutung…', en: 'Search word, root, meaning…' },
+  dictFormsSearch: { ru: 'Поиск среди 18 993 словоформ…', de: '18.993 Wortformen durchsuchen…', en: 'Search 18,993 word forms…' },
   dictModeLemmas: { ru: 'Леммы (5 086)', de: 'Lemmata (5.086)', en: 'Lemmas (5,086)' },
   dictModeForms: { ru: 'Словоформы (18 993)', de: 'Wortformen (18.993)', en: 'Word forms (18,993)' },
   wordFormsInQuran: { ru: 'Словоформы в Коране', de: 'Wortformen im Koran', en: 'Word forms in the Quran' },
@@ -314,9 +325,9 @@ export const UI = {
     en: 'Tap any letter to hear audio, inspect all 4 positional forms, and practice harakat syllables.',
   },
   formIsolated: { ru: 'Отдельно', de: 'Isoliert', en: 'Isolated' },
-  formInitial: { ru: 'В начале', de: 'Anfang', en: 'Initial' },
-  formMedial: { ru: 'В середине', de: 'Mitte', en: 'Medial' },
-  formFinal: { ru: 'В конце', de: 'Ende', en: 'Final' },
+  formInitial: { ru: 'Начало', de: 'Anfang', en: 'Initial' },
+  formMedial: { ru: 'Середина', de: 'Mitte', en: 'Medial' },
+  formFinal: { ru: 'Конец', de: 'Ende', en: 'Final' },
   syllablesLabel: { ru: 'Слоги с харакатами', de: 'Silben mit Vokalzeichen', en: 'Harakat syllables' },
   nonConnectorNote: {
     ru: 'Эта буква не соединяется со следующей буквой слева.',
@@ -574,6 +585,11 @@ export function transliterateArabic(ar, lang) {
       prev = ch;
       continue;
     }
+    // Skip redundant vowel mark right after hamza-bearing alif/waw/ya (e.g. أَ -> а, إِ -> и, أُ -> у)
+    if ((ch === 'َ' && (prev === 'أ' || prev === 'ٱ' || prev === 'آ')) || (ch === 'ِ' && prev === 'إ') || (ch === 'ُ' && prev === 'ؤ')) {
+      prev = ch;
+      continue;
+    }
     if ((ch === 'ا' && prev === 'َ') || (ch === 'و' && prev === 'ُ') || (ch === 'ي' && prev === 'ِ')) {
       prev = ch;
       continue;
@@ -581,12 +597,12 @@ export function transliterateArabic(ar, lang) {
     if (map[ch] !== undefined) out += map[ch];
     prev = ch;
   }
-  return out.replace(/(.)\1\1+/g, '$1$1');
+  return out.replace(/(.)\1\1+/g, '$1$1').replace(/^аа/, 'а');
 }
 
 export const GRAMMAR_I18N = [
   {
-    ru: ['Именное и глагольное предложение', 'В арабском предложение строится иначе, чем в русском: оно может начинаться с имени (подлежащего) или с глагола.'],
+    ru: ['Именное и глагольное предложение', 'В арабском языке предложение строится иначе, чем в русском: оно может начинаться с имени (подлежащего) или с глагола.'],
     de: ['Nominal- und Verbalsatz', 'Im Arabischen kann ein Satz mit einem Nomen (Nominalsatz) oder mit einem Verb (Verbalsatz) beginnen.'],
     en: ['Nominal and Verbal Sentences', 'In Arabic, a sentence can begin with a noun (nominal sentence) or with a verb (verbal sentence).'],
   },

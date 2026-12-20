@@ -56,11 +56,23 @@ export function getSurahWordStats(state, data) {
       const n = normalizeArabic(w[0]);
       if (n && !arMap.has(n)) arMap.set(n, idx);
     });
+    const lookupToken = (tok) => {
+      const n = normalizeArabic(tok);
+      if (!n) return undefined;
+      if (arMap.has(n)) return arMap.get(n);
+      for (const p of ['ال', 'وال', 'فال', 'بال', 'لل', 'و', 'ف', 'ب', 'ل']) {
+        if (n.startsWith(p) && n.length > p.length + 1) {
+          const stripped = n.slice(p.length);
+          if (arMap.has(stripped)) return arMap.get(stripped);
+        }
+      }
+      return undefined;
+    };
     surahWordIndexCache = data.surahs.map((s) => {
       const wordSet = new Set();
       for (const a of s.ay || []) {
         for (const tok of String(a.ar || '').split(/\s+/)) {
-          const wi = arMap.get(normalizeArabic(tok));
+          const wi = lookupToken(tok);
           if (wi !== undefined) wordSet.add(wi);
         }
       }
